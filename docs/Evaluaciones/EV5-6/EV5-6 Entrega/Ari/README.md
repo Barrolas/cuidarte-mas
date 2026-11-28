@@ -10,4 +10,6 @@
 
 Arranque del ciclo: Docker Compose (`cuidarte-frontend` :3333, `cuidarte-api` :4444, `cuidarte-db` :15442).
 
-**Lab cerrado (no merge a `main`):** EV56-04 INC-04 · EV56-08 INC-05 · EV56-13 JMeter 5000 · EV56-17 Wireshark. Siguiente: EV56-15 ZAP (headers ya puestos); EV56-14 John y EV56-10 lockout con Nico.
+**Lab cerrado (no merge a `main`):** EV56-04 INC-04 · EV56-08 INC-05 · EV56-13 JMeter 5000 · EV56-17 Wireshark · EV56-15 ZAP baseline AFTER (no autenticado).  
+**Ejecutado, INC abierto:** EV56-14 John → CP-15 **Falla** (`No password hashes loaded`).  
+**Pendiente:** EV56-10 lockout con Nico · handoff KPIs a Ninna · (opcional) ZAP con Bearer.
