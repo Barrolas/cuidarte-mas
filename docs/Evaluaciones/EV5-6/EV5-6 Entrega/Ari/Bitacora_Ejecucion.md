@@ -107,3 +107,24 @@ Formato: fecha · ítem · resultado · evidencia.
 - **Resultado:** HTTP `GET /pacientes` 200 en lista. I/O Graph ~2–3,5 k pkt/s ~380 s; **errores TCP** ~200–280 s (JMeter sigue 0 % HTTP).
 - **Evidencia:** `Evidencias/EV56-17/EV56-17-faseE-5000.pcapng`, `Wireshark-5000VU.png`, `EV56-17-faseE-5000.png`. Índice: [`Evidencias/EV56-17/README.md`](./Evidencias/EV56-17/README.md).
 - **Siguiente:** EV56-15 ZAP; EV56-14 / EV56-10 con Nico; ping Ninna con tabla JMeter. No merge a `main`.
+
+---
+
+## 2026-11-28 — EV56-14 John retest (INC-01 sigue abierto)
+
+- **Qué:** `docker run --rm -v "…/EV56-14:/work" -w /work ghcr.io/openwall/john:latest hashes.txt`.
+- **Ambiente:** dump de laboratorio montado en `/work`. `hashes.txt` no versionado.
+- **Resultado:** **No password hashes loaded (see FAQ)**. John no reconoció bcrypt. Contraseñas siguen en texto plano (mismo síntoma EV2 CP-15). DoD “hashes bcrypt / no plain” **no** cumplido.
+- **Evidencia:** `Evidencias/EV56-14/EV56-14-john-inc01-abierto.png`. Índice: [`Evidencias/EV56-14/README.md`](./Evidencias/EV56-14/README.md).
+- **Siguiente:** esperar EV56-01 de Nicolás y repetir John. No marcar INC-01 mitigado.
+
+---
+
+## 2026-11-28 ~17:16–17:17 UTC-3 — EV56-15 ZAP baseline AFTER (INC-05)
+
+- **Qué:** `zap-baseline.py -t http://host.docker.internal:4444 -r EV56-15-zap-baseline-after.html` con `ghcr.io/zaproxy/zaproxy:stable` (ZAP 2.17.0). Compose API `:4444` Up. Sin Bearer.
+- **Resultado:** FAIL-NEW **0** · WARN-NEW **3** · PASS **65**. 3 URLs: `/` 200, `/robots.txt` 404, `/sitemap.xml` 404. Salida ≠ 0 = WARN-NEW (esperado; no es crash del contenedor).
+- **INC-05 cerrado vs EV56-08:** 10020 clickjacking, 10021 nosniff, 10037 X-Powered-By y 10098 CORS **no** reaparecen como WARN (PASS).
+- **Residual (HTML):** CSP 10055 Medium ×2; Permissions-Policy 10063 Low ×2; cache 10049 Info ×3.
+- **Evidencia:** `Evidencias/EV56-15/Zap-1.png`, `Zap-2.png`, `EV56-15-zap-baseline-after.html` (Generated Sat, 28 Nov 2026 20:02:56), `zap.yaml`, `EV56-15-zap-resumen.txt`. Índice: [`Evidencias/EV56-15/README.md`](./Evidencias/EV56-15/README.md).
+- **Siguiente:** EV56-10 lockout con Nico; ping Ninna (JMeter + ZAP + John + headers). Scan autenticado opcional. No merge a `main`.

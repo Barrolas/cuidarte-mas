@@ -16,6 +16,6 @@ No subir JWT completos ni `.env`. Recortar tokens en capturas.
 | `EV56-10/` | Fuerza bruta / lockout | pendiente (sync Nico) |
 | `EV56-13/` | JMeter fases A–D (100–2500 VU, error 0 %) | capturado 2026-11-27 02:37–03:14 |
 | `EV56-13/` | JMeter fase E 5000 VU (5000 logins, GET p95 ~14,5 s) | capturado 2026-11-27 03:31–03:38 |
-| `EV56-14/` | John retest | pendiente (tras bcrypt Nico) |
-| `EV56-15/` | ZAP before/after | pendiente |
+| `EV56-14/` | John retest: **No password hashes loaded** (INC-01 abierto) | capturado 2026-11-28 |
+| `EV56-15/` | ZAP baseline AFTER: PASS 65 · FAIL 0 · WARN-NEW 3 (no autenticado) | capturado 2026-11-28 ~17:16–17:17 |
 | `EV56-17/` | Wireshark D 2500 + E 5000 (pcap + I/O Graph) | capturado 2026-11-27 |
