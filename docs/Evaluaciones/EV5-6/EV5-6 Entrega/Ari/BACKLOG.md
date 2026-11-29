@@ -14,8 +14,8 @@ Estándares: **25010** (desempeño, seguridad), **27001** (hardening), **29119**
 - [x] EV56-08 INC-05 CORS + headers *(curl + humo FE + /docs 2026-11-27)*  
 - [ ] EV56-10 Fuerza bruta / lockout (evidencia + sync Nico)  
 - [x] EV56-13 JMeter → 5000 VU *(A–E 2026-11-27; E = 5000 logins, error HTTP 0 %)*  
-- [ ] EV56-14 John retest  
-- [ ] EV56-15 ZAP before/after  
+- [x] EV56-14 John retest *(2026-11-28; INC-01 **sigue abierto** — No password hashes loaded)*  
+- [x] EV56-15 ZAP baseline AFTER *(2026-11-28; no autenticado; INC-05 PASS; residual CSP/Permissions-Policy/cache)*  
 - [x] EV56-17 Wireshark carga *(pcap + I/O Graph D 2500 y E 5000)*  
 - [ ] Handoff KPIs a Ninna  
 
@@ -75,24 +75,24 @@ Estándares: **25010** (desempeño, seguridad), **27001** (hardening), **29119**
 
 ## EV56-14 — John retest (post-bcrypt)
 
-1. Esperar EV56-01 de Nicolás.  
-2. Extraer hashes a archivo de laboratorio.  
-3. Ejecutar John: debe reconocer bcrypt (no “No password hashes loaded” por plain).  
-4. Evidencia terminal + conclusión CP-15.
+1. Esperar EV56-01 de Nicolás. **Pendiente** — bcrypt no está en esta BD.  
+2. Extraer hashes a archivo de laboratorio. **Hecho** (montado en el contenedor; `hashes.txt` no versionado).  
+3. Ejecutar John: debe reconocer bcrypt (no “No password hashes loaded” por plain). **Ejecutado 2026-11-28** — John respondió **No password hashes loaded (see FAQ)**. Sigue texto plano.  
+4. Evidencia terminal + conclusión CP-15. **Hecho** — [`Evidencias/EV56-14/`](./Evidencias/EV56-14/README.md).
 
-**DoD:** INC-01 verificado desde lado hashes.
+**DoD:** INC-01 verificado desde lado hashes. **No cumplido.** Retest hecho; INC-01 **abierto**. Repetir cuando Nico aplique EV56-01.
 
 ---
 
 ## EV56-15 — ZAP autenticado
 
-1. Baseline o reuso EV2: alertas High/Medium/Low.  
-2. Tras EV56-08 (y mitigaciones): ZAP con Bearer médico/paciente.  
-3. Exportar reporte HTML/PDF.  
-4. En informe: tabla alerta → severidad → estado (mitigado/residual) — pizarrón: evidencias + **≥1 solución**.  
-5. Cruzar con headers curl.
+1. Baseline o reuso EV2: alertas High/Medium/Low. **Hecho** (AFTER 2026-11-28; baseline EV2 ya existía).  
+2. Tras EV56-08: ZAP con Bearer médico/paciente. **Parcial** — `zap-baseline.py` **sin** Bearer; 3 URLs (`/`, robots, sitemap).  
+3. Exportar reporte HTML/PDF. **Hecho** — `EV56-15-zap-baseline-after.html` (ZAP 2.17.0).  
+4. Tabla alerta → severidad → estado + **≥1 solución**. **Hecho** — INC-05: 10020 / 10021 / 10037 / 10098 **PASS**. Residual: CSP 10055 Medium, Permissions-Policy 10063 Low, cache 10049 Info.  
+5. Cruzar con headers curl. **Hecho** vs [`Evidencias/EV56-08/`](./Evidencias/EV56-08/README.md).
 
-**DoD:** reporte + al menos un hallazgo cerrado con evidencia.
+**DoD:** reporte + ≥1 hallazgo cerrado. **Cumplido** (headers INC-05). Scan autenticado **no** corrido. FAIL 0 · WARN-NEW 3 · PASS 65. Carpeta [`Evidencias/EV56-15/`](./Evidencias/EV56-15/README.md).
 
 ---
 
@@ -108,11 +108,13 @@ Estándares: **25010** (desempeño, seguridad), **27001** (hardening), **29119**
 
 ## Handoff a Ninna
 
-1. Tabla fases JMeter completa.  
-2. Paths ZAP / John / headers / Wireshark.  
-3. Estado CP-04, CP-05, CP-15 (+ SEG fuerza bruta).  
-4. Bullets remediación: INC-04, INC-05, INC-01 (verificación).  
-5. Gráficos sugeridos: latencia vs VU; error % vs VU; before/after delay.
+Insumos listos en evidencias (pendiente el ping):
+
+1. Tabla fases JMeter — [`Evidencias/EV56-13/README.md`](./Evidencias/EV56-13/README.md).  
+2. Paths: ZAP [`EV56-15`](./Evidencias/EV56-15/README.md) · John [`EV56-14`](./Evidencias/EV56-14/README.md) · headers [`EV56-08`](./Evidencias/EV56-08/README.md) · Wireshark [`EV56-17`](./Evidencias/EV56-17/README.md).  
+3. CP-04 (delay) mitigado · CP-05 (headers) mitigado · CP-15 **Falla** (John: no hashes) · SEG fuerza bruta pendiente (EV56-10).  
+4. Remediación: INC-04 cerrado · INC-05 cerrado · INC-01 **abierto**.  
+5. Gráficos: latencia vs VU y error % en dashboards JMeter; before/after delay en EV56-04.
 
 ---
 

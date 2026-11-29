@@ -1,0 +1,12 @@
+EV56-15 / ZAP baseline AFTER — 2026-11-28 ~17:16–17:17 UTC-3
+Ejecutora: Ari Araya
+Imagen: ghcr.io/zaproxy/zaproxy:stable (ZAP 2.17.0)
+HTML Generated on Sat, 28 Nov 2026 20:02:56
+Comando: docker run --rm -v ".../EV56-15:/zap/wrk:rw" -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://host.docker.internal:4444 -r EV56-15-zap-baseline-after.html
+
+FAIL-NEW: 0  WARN-NEW: 3  PASS: 65  URLs: 3 (no autenticado)
+/, /robots.txt (404), /sitemap.xml (404)
+
+PASS INC-05 (no reaparecen como WARN): 10020 clickjacking, 10021 nosniff, 10037 X-Powered-By, 10098 CORS
+WARN residual: 10049 cache (Info x3), 10055 CSP (Medium x2), 10063 Permissions-Policy (Low x2)
+Salida ≠ 0 = WARN-NEW (esperado). HTML: EV56-15-zap-baseline-after.html
