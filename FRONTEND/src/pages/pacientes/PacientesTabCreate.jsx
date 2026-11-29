@@ -64,6 +64,11 @@ export default function PacientesTabCreate({
           ...values,
           rut: normalizeRut(values.rut),
         };
+        Object.keys(normalizedValues).forEach((key) => {
+          if (normalizedValues[key] === "") {
+            delete normalizedValues[key];
+          }
+        });
         if (pacienteId) {
           await api.put(`/pacientes/${pacienteId}`, normalizedValues);
           toast.success("Paciente actualizado exitosamente");

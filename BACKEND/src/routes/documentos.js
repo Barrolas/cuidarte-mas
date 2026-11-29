@@ -1,10 +1,23 @@
 const express = require("express");
 const multer = require("multer");
 const { pool } = require("../db");
-const jwt = require("jsonwebtoken");
 const delayMiddleware = require("../middleware/delay");
+const { getUserFromAuthHeader, getUserRoles } = require("../middleware/authenticate");
 const router = express.Router();
-const JWT_SECRET = process.env.JWT_SECRET || "inseguro";
+
+async function requireRole(req, allowedRoles) {
+  const authUser = await getUserFromAuthHeader(req);
+  if (!authUser) {
+    return { error: "No autorizado", status: 401 };
+  }
+
+  const userRoles = await getUserRoles(authUser.usuarioId);
+  const hasRole = allowedRoles.some((role) => userRoles.includes(role));
+  if (!hasRole) {
+    return { error: "No autorizado", status: 403 };
+  }
+  return { authUser, userRoles };
+}
 
 // Configurar multer para almacenar en memoria
 const upload = multer({
@@ -27,42 +40,8 @@ const upload = multer({
   },
 });
 
-function getUserFromAuthHeader(req) {
-  const auth = req.headers.authorization || "";
-  if (!auth.startsWith("Bearer ")) return null;
-  try {
-    const token = auth.substring(7);
-    return jwt.verify(token, JWT_SECRET);
-  } catch {
-    return null;
-  }
-}
+// Subir documento de examen (medico y admin)
 
-function requireRole(req, allowedRoles) {
-  const authUser = getUserFromAuthHeader(req);
-  if (!authUser) {
-    return Promise.resolve({ error: "No autorizado", status: 401 });
-  }
-  
-  return pool.query(
-    `SELECT r.nombre 
-     FROM usuario_roles ur
-     JOIN roles r ON r.id = ur.rol_id
-     WHERE ur.usuario_id = $1`,
-    [authUser.usuarioId]
-  ).then(result => {
-    const userRoles = result.rows.map(r => r.nombre);
-    const hasRole = allowedRoles.some(role => userRoles.includes(role));
-    if (!hasRole) {
-      return { error: "No autorizado", status: 403 };
-    }
-    return { authUser, userRoles };
-  }).catch(err => {
-    return { error: "Error al verificar roles", status: 500 };
-  });
-}
-
-// Subir documento de examen (médico y admin)
 router.post("/", delayMiddleware(5000), upload.single("documento"), async (req, res) => {
   try {
     const authCheck = await requireRole(req, ["medico", "admin"]);
@@ -120,7 +99,7 @@ router.post("/", delayMiddleware(5000), upload.single("documento"), async (req, 
 // Obtener documentos de un examen (médico, admin y paciente)
 router.get("/examen/:examen_id", async (req, res) => {
   try {
-    const authUser = getUserFromAuthHeader(req);
+    const authUser = await getUserFromAuthHeader(req);
     
     if (!authUser) {
       return res.status(401).json({
@@ -130,14 +109,7 @@ router.get("/examen/:examen_id", async (req, res) => {
     }
 
     // Verificar roles
-    const userRolesResult = await pool.query(
-      `SELECT r.nombre 
-       FROM usuario_roles ur
-       JOIN roles r ON r.id = ur.rol_id
-       WHERE ur.usuario_id = $1`,
-      [authUser.usuarioId]
-    );
-    const userRoles = userRolesResult.rows.map(r => r.nombre);
+    const userRoles = await getUserRoles(authUser.usuarioId);
 
     // Si es paciente, verificar que el examen sea suyo
     if (userRoles.includes("paciente")) {
@@ -183,7 +155,7 @@ router.get("/examen/:examen_id", async (req, res) => {
 // Descargar documento (médico, admin y paciente)
 router.get("/:id", async (req, res) => {
   try {
-    const authUser = getUserFromAuthHeader(req);
+    const authUser = await getUserFromAuthHeader(req);
     
     if (!authUser) {
       return res.status(401).json({
@@ -193,14 +165,7 @@ router.get("/:id", async (req, res) => {
     }
 
     // Verificar roles
-    const userRolesResult = await pool.query(
-      `SELECT r.nombre 
-       FROM usuario_roles ur
-       JOIN roles r ON r.id = ur.rol_id
-       WHERE ur.usuario_id = $1`,
-      [authUser.usuarioId]
-    );
-    const userRoles = userRolesResult.rows.map(r => r.nombre);
+    const userRoles = await getUserRoles(authUser.usuarioId);
 
     // Obtener documento
     const docResult = await pool.query(
@@ -244,6 +209,14 @@ router.get("/:id", async (req, res) => {
       contentType = "application/pdf";
     }
     
+    await pool.query(
+      "INSERT INTO auditoria (usuario_id, accion) VALUES ($1, $2)",
+      [
+        authUser?.usuarioId || null,
+        `DOCUMENTOS_DESCARGAR: descargo documento "${documento.nombre_archivo}" (ID ${documento.id})`,
+      ]
+    );
+
     res.setHeader("Content-Type", contentType);
     res.setHeader(
       "Content-Disposition",

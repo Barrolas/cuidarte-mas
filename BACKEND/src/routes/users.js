@@ -1,29 +1,15 @@
 const express = require("express");
 const { pool } = require("../db");
-const jwt = require("jsonwebtoken");
 const validate = require("../middleware/validate");
 const { createUserSchema, updateUserSchema } = require("../validations/users");
+const { getUserFromAuthHeader } = require("../middleware/authenticate");
 
 const router = express.Router();
-const JWT_SECRET = process.env.JWT_SECRET || "inseguro";
-
-function getUserFromAuthHeader(req) {
-  const auth = req.headers.authorization || "";
-  if (!auth.startsWith("Bearer ")) return null;
-  try {
-    const token = auth.substring(7);
-    const decoded = jwt.verify(token, JWT_SECRET);
-    return decoded;
-  } catch (error) {
-    console.error(error);
-    return null;
-  }
-}
 
 router.post("/", validate(createUserSchema), async (req, res) => {
   const { nombre_usuario, contrasena_hash, correo, rol_id } = req.body;
   try {
-    const authUser = getUserFromAuthHeader(req);
+    const authUser = await getUserFromAuthHeader(req);
     if (!authUser) {
       return res.status(401).json({
         error: "No autorizado",
@@ -73,7 +59,7 @@ router.post("/", validate(createUserSchema), async (req, res) => {
 
 router.get("/", async (req, res) => {
   try {
-    const authUser = getUserFromAuthHeader(req);
+    const authUser = await getUserFromAuthHeader(req);
     if (!authUser) {
       return res.status(401).json({
         error: "No autorizado",
@@ -139,7 +125,7 @@ router.get("/", async (req, res) => {
 
 router.get("/:id", async (req, res) => {
   try {
-    const authUser = getUserFromAuthHeader(req);
+    const authUser = await getUserFromAuthHeader(req);
     if (!authUser) {
       return res.status(401).json({
         error: "No autorizado",
@@ -246,7 +232,7 @@ router.get("/:id", async (req, res) => {
 router.put("/:id", validate(updateUserSchema), async (req, res) => {
   const { nombre_usuario, contrasena_hash, correo, rol_id } = req.body;
   try {
-    const authUser = getUserFromAuthHeader(req);
+    const authUser = await getUserFromAuthHeader(req);
     if (!authUser) {
       return res.status(401).json({
         error: "No autorizado",
@@ -577,7 +563,7 @@ router.delete("/:id", async (req, res) => {
     if (result.rows.length === 0)
       return res.status(404).json({ error: "No encontrado" });
 
-    const authUser = getUserFromAuthHeader(req);
+    const authUser = await getUserFromAuthHeader(req);
     await pool.query(
       "INSERT INTO auditoria (usuario_id, accion) VALUES ($1, $2)",
       [

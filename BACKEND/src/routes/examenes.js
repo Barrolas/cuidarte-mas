@@ -1,45 +1,23 @@
 const express = require("express");
 const { pool } = require("../db");
-const jwt = require("jsonwebtoken");
 const validate = require("../middleware/validate");
 const delayMiddleware = require("../middleware/delay");
+const { authenticateJWT, authorizeRoles, getUserFromAuthHeader, getUserRoles } = require("../middleware/authenticate");
 const { examenMedicoSchema, updateExamenMedicoSchema } = require("../validations/examenes");
 const router = express.Router();
-const JWT_SECRET = process.env.JWT_SECRET || "inseguro";
 
-function getUserFromAuthHeader(req) {
-  const auth = req.headers.authorization || "";
-  if (!auth.startsWith("Bearer ")) return null;
-  try {
-    const token = auth.substring(7);
-    return jwt.verify(token, JWT_SECRET);
-  } catch {
-    return null;
-  }
-}
-
-function requireRole(req, allowedRoles) {
-  const authUser = getUserFromAuthHeader(req);
+async function requireRole(req, allowedRoles) {
+  const authUser = await getUserFromAuthHeader(req);
   if (!authUser) {
-    return Promise.resolve({ error: "No autorizado", status: 401 });
+    return { error: "No autorizado", status: 401 };
   }
-  
-  return pool.query(
-    `SELECT r.nombre 
-     FROM usuario_roles ur
-     JOIN roles r ON r.id = ur.rol_id
-     WHERE ur.usuario_id = $1`,
-    [authUser.usuarioId]
-  ).then(result => {
-    const userRoles = result.rows.map(r => r.nombre);
-    const hasRole = allowedRoles.some(role => userRoles.includes(role));
-    if (!hasRole) {
-      return { error: "No autorizado", status: 403 };
-    }
-    return { authUser, userRoles };
-  }).catch(err => {
-    return { error: "Error al verificar roles", status: 500 };
-  });
+
+  const userRoles = await getUserRoles(authUser.usuarioId);
+  const hasRole = allowedRoles.some((role) => userRoles.includes(role));
+  if (!hasRole) {
+    return { error: "No autorizado", status: 403 };
+  }
+  return { authUser, userRoles };
 }
 
 // Crear examen médico (solo médico y admin)
@@ -98,7 +76,7 @@ router.post("/", delayMiddleware(5000), validate(examenMedicoSchema), async (req
 // Listar exámenes médicos (médico, admin y paciente)
 router.get("/", delayMiddleware(5000), async (req, res) => {
   try {
-    const authUser = getUserFromAuthHeader(req);
+    const authUser = await getUserFromAuthHeader(req);
     if (!authUser) {
       return res.status(401).json({
         error: "No autorizado",
@@ -107,14 +85,7 @@ router.get("/", delayMiddleware(5000), async (req, res) => {
     }
 
     // Obtener roles del usuario
-    const userRolesResult = await pool.query(
-      `SELECT r.nombre 
-       FROM usuario_roles ur
-       JOIN roles r ON r.id = ur.rol_id
-       WHERE ur.usuario_id = $1`,
-      [authUser.usuarioId]
-    );
-    const userRoles = userRolesResult.rows.map(r => r.nombre);
+    const userRoles = await getUserRoles(authUser.usuarioId);
 
     // Verificar que tenga un rol válido
     const validRoles = ["medico", "admin", "paciente"];
@@ -178,7 +149,7 @@ router.get("/", delayMiddleware(5000), async (req, res) => {
 // Obtener examen médico por ID (médico, admin y paciente)
 router.get("/:id", async (req, res) => {
   try {
-    const authUser = getUserFromAuthHeader(req);
+    const authUser = await getUserFromAuthHeader(req);
     if (!authUser) {
       return res.status(401).json({
         error: "No autorizado",
@@ -187,14 +158,7 @@ router.get("/:id", async (req, res) => {
     }
 
     // Obtener roles del usuario
-    const userRolesResult = await pool.query(
-      `SELECT r.nombre 
-       FROM usuario_roles ur
-       JOIN roles r ON r.id = ur.rol_id
-       WHERE ur.usuario_id = $1`,
-      [authUser.usuarioId]
-    );
-    const userRoles = userRolesResult.rows.map(r => r.nombre);
+    const userRoles = await getUserRoles(authUser.usuarioId);
 
     // Verificar que tenga un rol válido
     const validRoles = ["medico", "admin", "paciente"];
@@ -261,7 +225,7 @@ router.get("/:id", async (req, res) => {
 // Obtener exámenes médicos por paciente (médico, admin y paciente)
 router.get("/paciente/:paciente_id", async (req, res) => {
   try {
-    const authUser = getUserFromAuthHeader(req);
+    const authUser = await getUserFromAuthHeader(req);
     
     // Si es paciente, verificar que el paciente_id coincida con su usuario
     if (authUser) {

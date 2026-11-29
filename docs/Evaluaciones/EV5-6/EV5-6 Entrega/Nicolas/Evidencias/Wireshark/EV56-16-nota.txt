@@ -1,0 +1,4 @@
+tshark no está disponible en este host.
+Captura manual requerida en Wireshark GUI (loopback, puertos 3333/4444).
+Pasos: ver 05_Wireshark_EV56-16.md.
+Limitación documentada para defensa: tráfico HTTP en claro en laboratorio Docker.

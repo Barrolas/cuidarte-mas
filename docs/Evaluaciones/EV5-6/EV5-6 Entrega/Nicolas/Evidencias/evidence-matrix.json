@@ -1,0 +1,33 @@
+﻿{
+    "INC-01":  {
+                   "evidence":  [
+                                    "Evidencias/INC-01/retest-output.txt",
+                                    "Evidencias/INC-01/db-hash-sample.txt"
+                                ],
+                   "status":  "passed"
+               },
+    "INC-02":  {
+                   "evidence":  [
+                                    "Evidencias/INC-02/grep-after.txt"
+                                ],
+                   "status":  "passed"
+               },
+    "INC-07":  {
+                   "evidence":  [
+                                    "Evidencias/INC-07/retest-output.txt"
+                                ],
+                   "status":  "passed"
+               },
+    "INC-14":  {
+                   "evidence":  [
+                                    "Evidencias/INC-14/retest-output.txt"
+                                ],
+                   "status":  "passed"
+               },
+    "INC-13":  {
+                   "evidence":  [
+                                    "Evidencias/INC-13/retest-output.txt"
+                                ],
+                   "status":  "passed"
+               }
+}

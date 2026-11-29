@@ -1,0 +1,13 @@
+﻿      nombre_usuario       | prefijo | largo 
+---------------------------+---------+-------
+ admin                     | $2b$10$ |    60
+ medico                    | $2b$10$ |    60
+ paciente                  | $2b$10$ |    60
+ Test                      | 123456  |     6
+ paciente-prueba           | 123456  |     6
+ paciente.selenium.9871321 | Seleniu |    13
+ paciente.selenium.439680  | Seleniu |    13
+ paciente.selenium.899750  | Seleniu |    13
+ paciente.selenium.2133445 | Seleniu |    13
+(9 rows)
+

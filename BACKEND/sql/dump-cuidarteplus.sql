@@ -285,9 +285,9 @@ ALTER TABLE public.auditoria ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
     CACHE 1
 );
 
-INSERT INTO public.usuarios OVERRIDING SYSTEM VALUE VALUES (1, 'admin', 'admin', 'admin@cuidarteplus.com');
-INSERT INTO public.usuarios OVERRIDING SYSTEM VALUE VALUES (2, 'medico', 'medico', 'medico@cuidarteplus.com');
-INSERT INTO public.usuarios OVERRIDING SYSTEM VALUE VALUES (3, 'paciente', 'paciente', 'paciente@cuidarteplus.com');
+INSERT INTO public.usuarios OVERRIDING SYSTEM VALUE VALUES (1, 'admin', '$2b$10$rnTcD2CDy7lA.YMzem5Xq.F5WU7cmHHjAIF4YeLXPg/4IElQJkkN.', 'admin@cuidarteplus.com');
+INSERT INTO public.usuarios OVERRIDING SYSTEM VALUE VALUES (2, 'medico', '$2b$10$NNFw6yftfUwPtAG8liBcQ.CajRJovsXKvPGDo4l9/S2XbAej8bCc2', 'medico@cuidarteplus.com');
+INSERT INTO public.usuarios OVERRIDING SYSTEM VALUE VALUES (3, 'paciente', '$2b$10$S/a/CGrLGiYpwNOknk/x1.CboZNU2GX/uVmd.O4AUXIZSVtXpg4Bq', 'paciente@cuidarteplus.com');
 
 --
 -- Data for Name: roles; Type: TABLE DATA; Schema: public; Owner: postgres
