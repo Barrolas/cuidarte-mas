@@ -2,6 +2,8 @@ const express = require("express");
 
 const { pool } = require("../db");
 const { authenticateJWT, authorizeRoles, getUserRoles } = require("../middleware/authenticate");
+const jwt = require("jsonwebtoken");
+const { sendInternalError } = require("../utils/httpErrors");
 
 const router = express.Router();
 
@@ -15,11 +17,7 @@ router.post("/", authenticateJWT, authorizeRoles(["admin"]), async (req, res) =>
     );
     res.status(201).json(result.rows[0]);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({
-      error: "Error al registrar log",
-      glosa: err.message || err.toString(),
-    });
+    sendInternalError(res, err, "Error al registrar log");
   }
 });
 
@@ -57,11 +55,7 @@ router.get("/", authenticateJWT, async (req, res) => {
 
     res.json(result.rows);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({
-      error: "Error al listar logs",
-      glosa: err.message || err.toString(),
-    });
+    sendInternalError(res, err, "Error al listar logs");
   }
 });
 

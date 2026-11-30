@@ -3,6 +3,8 @@ const multer = require("multer");
 const { pool } = require("../db");
 const delayMiddleware = require("../middleware/delay");
 const { getUserFromAuthHeader, getUserRoles } = require("../middleware/authenticate");
+const jwt = require("jsonwebtoken");
+const { sendInternalError } = require("../utils/httpErrors");
 const router = express.Router();
 
 async function requireRole(req, allowedRoles) {
@@ -42,7 +44,32 @@ const upload = multer({
 
 // Subir documento de examen (medico y admin)
 
-router.post("/", delayMiddleware(5000), upload.single("documento"), async (req, res) => {
+function requireRole(req, allowedRoles) {
+  const authUser = getUserFromAuthHeader(req);
+  if (!authUser) {
+    return Promise.resolve({ error: "No autorizado", status: 401 });
+  }
+  
+  return pool.query(
+    `SELECT r.nombre 
+     FROM usuario_roles ur
+     JOIN roles r ON r.id = ur.rol_id
+     WHERE ur.usuario_id = $1`,
+    [authUser.usuarioId]
+  ).then(result => {
+    const userRoles = result.rows.map(r => r.nombre);
+    const hasRole = allowedRoles.some(role => userRoles.includes(role));
+    if (!hasRole) {
+      return { error: "No autorizado", status: 403 };
+    }
+    return { authUser, userRoles };
+  }).catch(err => {
+    return { error: "Error al verificar roles", status: 500 };
+  });
+}
+
+// Subir documento de examen (médico y admin)
+router.post("/", upload.single("documento"), async (req, res) => {
   try {
     const authCheck = await requireRole(req, ["medico", "admin"]);
     if (authCheck.error) {
@@ -88,11 +115,7 @@ router.post("/", delayMiddleware(5000), upload.single("documento"), async (req, 
 
     res.status(201).json({ documento });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({
-      error: "Error al subir documentos",
-      glosa: err.message || err.toString(),
-    });
+    sendInternalError(res, err, "Error al subir documentos");
   }
 });
 
@@ -144,11 +167,7 @@ router.get("/examen/:examen_id", async (req, res) => {
 
     res.json(result.rows);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({
-      error: "Error al obtener documentos",
-      glosa: err.message || err.toString(),
-    });
+    sendInternalError(res, err, "Error al obtener documentos");
   }
 });
 
@@ -224,11 +243,7 @@ router.get("/:id", async (req, res) => {
     );
     res.send(documento.documento);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({
-      error: "Error al descargar documento",
-      glosa: err.message || err.toString(),
-    });
+    sendInternalError(res, err, "Error al descargar documento");
   }
 });
 
@@ -262,11 +277,7 @@ router.delete("/:id", async (req, res) => {
 
     res.json({ deleted: true });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({
-      error: "Error al eliminar documento",
-      glosa: err.message || err.toString(),
-    });
+    sendInternalError(res, err, "Error al eliminar documento");
   }
 });
 

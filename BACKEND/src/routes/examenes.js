@@ -4,6 +4,7 @@ const validate = require("../middleware/validate");
 const delayMiddleware = require("../middleware/delay");
 const { authenticateJWT, authorizeRoles, getUserFromAuthHeader, getUserRoles } = require("../middleware/authenticate");
 const { examenMedicoSchema, updateExamenMedicoSchema } = require("../validations/examenes");
+const { sendInternalError } = require("../utils/httpErrors");
 const router = express.Router();
 
 async function requireRole(req, allowedRoles) {
@@ -21,7 +22,7 @@ async function requireRole(req, allowedRoles) {
 }
 
 // Crear examen médico (solo médico y admin)
-router.post("/", delayMiddleware(5000), validate(examenMedicoSchema), async (req, res) => {
+router.post("/", validate(examenMedicoSchema), async (req, res) => {
   try {
     const authCheck = await requireRole(req, ["medico", "admin"]);
     if (authCheck.error) {
@@ -65,16 +66,12 @@ router.post("/", delayMiddleware(5000), validate(examenMedicoSchema), async (req
 
     res.status(201).json(result.rows[0]);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({
-      error: "Error al crear examen médico",
-      glosa: err.message || err.toString(),
-    });
+    sendInternalError(res, err, "Error al crear examen médico");
   }
 });
 
 // Listar exámenes médicos (médico, admin y paciente)
-router.get("/", delayMiddleware(5000), async (req, res) => {
+router.get("/", async (req, res) => {
   try {
     const authUser = await getUserFromAuthHeader(req);
     if (!authUser) {
@@ -138,11 +135,7 @@ router.get("/", delayMiddleware(5000), async (req, res) => {
 
     res.json(result.rows);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({
-      error: "Error al listar exámenes médicos",
-      glosa: err.message || err.toString(),
-    });
+    sendInternalError(res, err, "Error al listar exámenes médicos");
   }
 });
 
@@ -214,11 +207,7 @@ router.get("/:id", async (req, res) => {
 
     res.json(result.rows[0]);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({
-      error: "Error al obtener examen médico",
-      glosa: err.message || err.toString(),
-    });
+    sendInternalError(res, err, "Error al obtener examen médico");
   }
 });
 
@@ -282,16 +271,12 @@ router.get("/paciente/:paciente_id", async (req, res) => {
 
     res.json(result.rows);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({
-      error: "Error al obtener exámenes médicos",
-      glosa: err.message || err.toString(),
-    });
+    sendInternalError(res, err, "Error al obtener exámenes médicos");
   }
 });
 
 // Actualizar examen médico (médico y admin)
-router.put("/:id", delayMiddleware(5000), validate(updateExamenMedicoSchema), async (req, res) => {
+router.put("/:id", validate(updateExamenMedicoSchema), async (req, res) => {
   try {
     const authCheck = await requireRole(req, ["medico", "admin"]);
     if (authCheck.error) {
@@ -348,11 +333,7 @@ router.put("/:id", delayMiddleware(5000), validate(updateExamenMedicoSchema), as
 
     res.json(result.rows[0]);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({
-      error: "Error al actualizar examen médico",
-      glosa: err.message || err.toString(),
-    });
+    sendInternalError(res, err, "Error al actualizar examen médico");
   }
 });
 
@@ -386,11 +367,7 @@ router.delete("/:id", async (req, res) => {
 
     res.json({ deleted: true });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({
-      error: "Error al eliminar examen médico",
-      glosa: err.message || err.toString(),
-    });
+    sendInternalError(res, err, "Error al eliminar examen médico");
   }
 });
 
