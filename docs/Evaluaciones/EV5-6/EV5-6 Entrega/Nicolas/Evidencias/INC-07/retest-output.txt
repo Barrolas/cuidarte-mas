@@ -1,0 +1,3 @@
+﻿sin token -> HTTP 401
+medico -> HTTP 403
+admin -> HTTP 200

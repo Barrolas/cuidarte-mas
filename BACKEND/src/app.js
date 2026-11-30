@@ -15,8 +15,11 @@ const documentosRoutes = require("./routes/documentos");
 const tipoExamenRoutes = require("./routes/tipo-examen");
 const auditRoutes = require("./routes/audit");
 const rolesRoutes = require("./routes/roles");
+const { getJwtSecret } = require("./config/jwt");
 
 const app = express();
+
+getJwtSecret();
 
 app.disable("x-powered-by");
 
@@ -67,6 +70,22 @@ app.get("/", (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`cuidarteplus API escuchando en puerto ${PORT}`);
+
+async function start() {
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS token_revocados (
+      token_hash text PRIMARY KEY,
+      exp timestamptz NOT NULL,
+      created_at timestamptz NOT NULL DEFAULT NOW()
+    )
+  `);
+
+  app.listen(PORT, () => {
+    console.log(`cuidarteplus API escuchando en puerto ${PORT}`);
+  });
+}
+
+start().catch((err) => {
+  console.error("No se pudo iniciar la API:", err);
+  process.exit(1);
 });

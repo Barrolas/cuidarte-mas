@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/>
+<title>Informe de evidencias Selenium — EV56-11</title>
+<style>
+body { font-family: 'Segoe UI', Arial, sans-serif; margin: 32px; color: #212121; line-height: 1.55; max-width: 1100px; }
+h1 { font-size: 1.6rem; border-bottom: 2px solid #1565c0; padding-bottom: 8px; }
+table.resumen td, table.resumen th { border: 1px solid #ccc; padding: 8px 12px; }
+table.resumen th { background: #e3f2fd; text-align: left; }
+.evidencia-thumb:hover { outline: 2px solid #1565c0; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.lightbox {
+  display: none; position: fixed; inset: 0; z-index: 9999;
+  background: rgba(0,0,0,.88); align-items: center; justify-content: center;
+  flex-direction: column; padding: 24px; box-sizing: border-box;
+}
+.lightbox.open { display: flex; }
+.lightbox img#lb-img {
+  max-width: min(95vw, 1400px); max-height: 78vh; object-fit: contain;
+  border: 2px solid #fff; border-radius: 4px; background: #111;
+}
+.lb-caption { color: #eee; margin-top: 12px; max-width: 90vw; text-align: center; font-size: 0.95rem; }
+.lb-counter { color: #aaa; margin-top: 6px; font-size: 0.85rem; }
+.lb-btn {
+  position: fixed; background: rgba(255,255,255,.15); color: #fff; border: none;
+  font-size: 1.5rem; padding: 12px 16px; cursor: pointer; border-radius: 4px;
+  user-select: none;
+}
+.lb-btn:hover { background: rgba(255,255,255,.3); }
+.lb-close { top: 16px; right: 20px; font-size: 2rem; line-height: 1; padding: 4px 12px; }
+.lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+</style></head><body>
+<h1>Informe de ejecución automatizada — Cuidarte+ (EV56-11)</h1>
+<p><strong>Responsable:</strong> Nicolás Barra · <strong>Proyecto:</strong> Cuidarte+ ·
+<strong>Evaluación:</strong> EV5-6 MITIGAR</p>
+<p><strong>Generado:</strong> 29-11-2026 19:49</p>
+<p><strong>Descripción:</strong> Documento consolidado para lectura humana. Incluye tablas de resumen,
+descripción explícita de cada escenario Gherkin, secuencia de pasos y capturas de pantalla
+generadas automáticamente durante la ejecución Selenium.</p>
+<h2>Resumen de la corrida</h2>
+<table class="resumen">
+<tr><th>Indicador</th><th>Valor</th><th>Significado</th></tr>
+<tr><td>URL probada</td><td>http://localhost:3333</td><td>Frontend bajo prueba</td></tr>
+<tr><td>Escenarios totales</td><td>17</td><td>Escenarios BDD ejecutados</td></tr>
+<tr><td>Aprobados</td><td>17</td><td>Cumplieron criterios UI</td></tr>
+<tr><td>Fallidos</td><td>0</td><td>Requieren análisis</td></tr>
+<tr><td>Tasa de éxito</td><td>100.0%</td><td>KPI §5 informe DUOC</td></tr>
+<tr><td>Duración total</td><td>2.38 min</td><td>Suma de escenarios</td></tr>
+</table>
+<h2>Resumen de resultados</h2>
+<p>Lo que se vio en la aplicación en esta ejecución, en palabras simples. Las capturas más abajo lo respaldan.</p>
+<table class="resumen" style="margin-bottom:24px">
+<tr><th>Escenario</th><th>CP</th><th>Estado</th><th>Qué ocurrió</th></tr>
+<tr><td><strong>AUTH-01</strong></td><td>CP-01</td><td>Aprobado</td><td>Con credenciales incorrectas, la app permaneció en login y mostró mensaje de rechazo.</td></tr><tr><td><strong>AUTH-02</strong></td><td>CP-01</td><td>Aprobado</td><td>El médico ingresó con éxito y accedió al home con su rol visible.</td></tr><tr><td><strong>AUTH-03</strong></td><td>CP-07</td><td>Aprobado</td><td>Tras cerrar sesión en la interfaz, el usuario volvió a la pantalla de login. No valida revocación JWT (ver REPORTE_CP07_API.md).</td></tr><tr><td><strong>AUTH-05 (médico)</strong></td><td>CP-01</td><td>Aprobado</td><td>El médico inició sesión y llegó al inicio con su rol reconocido.</td></tr><tr><td><strong>AUTH-05 (administrador)</strong></td><td>CP-01</td><td>Aprobado</td><td>El administrador inició sesión y llegó al inicio con su rol reconocido.</td></tr><tr><td><strong>AUTH-05 (paciente)</strong></td><td>CP-01</td><td>Aprobado</td><td>El paciente inició sesión y llegó al inicio con su rol reconocido.</td></tr><tr><td><strong>EXA-01</strong></td><td>CP-02 / CP-11</td><td>Aprobado</td><td>El médico listó exámenes y abrió el formulario de edición de uno de ellos.</td></tr><tr><td><strong>EXA-02</strong></td><td>CP-11</td><td>Aprobado</td><td>Modificó las observaciones de un examen y el sistema confirmó el guardado.</td></tr><tr><td><strong>EXA-04</strong></td><td>CP-11</td><td>Aprobado</td><td>Como admin, creó un examen de prueba y lo eliminó confirmando el diálogo.</td></tr><tr><td><strong>PAC-01</strong></td><td>CP-10</td><td>Aprobado</td><td>El médico abrió el listado de pacientes y este cargó con registros editables.</td></tr><tr><td><strong>PAC-02</strong></td><td>CP-10</td><td>Aprobado</td><td>Pudo abrir la ficha de un paciente, editar y regresar al listado sin problemas.</td></tr><tr><td><strong>PAC-03</strong></td><td>CP-10</td><td>Aprobado</td><td>El médico registró un paciente sintético y apareció en el listado.</td></tr><tr><td><strong>RBAC-01</strong></td><td>CP-08</td><td>Aprobado</td><td>Como médico, al ir a usuarios no se mostró el panel de administración.</td></tr><tr><td><strong>RBAC-02</strong></td><td>CP-08</td><td>Aprobado</td><td>Como admin, pudo ver el listado de usuarios del seed en la aplicación.</td></tr><tr><td><strong>RBAC-03</strong></td><td>CP-12</td><td>Aprobado</td><td>Como paciente, ve sus resultados sin opciones de menú de administración.</td></tr><tr><td><strong>REG-01</strong></td><td>CP-09</td><td>Aprobado</td><td>Un visitante se registró como paciente e inició sesión correctamente.</td></tr><tr><td><strong>RES-01</strong></td><td>CP-12</td><td>Aprobado</td><td>El paciente entró a «Mis resultados» y la vista respondió correctamente.</td></tr>
+</table>
+
+<h2>Cobertura CP e INC (qué prueba Selenium y qué no)</h2>
+<p>La corrida EV56-11 <strong>no reemplaza</strong> todos los casos del playbook EP2/EP3.
+Solo ejecuta escenarios con feature Gherkin en <code>cucumber_suite/</code>. El resto debe documentarse con Postman, SQLMap o Wireshark.</p>
+<h3>Matriz por caso de prueba (CP)</h3>
+<table class="resumen" style="margin-bottom:20px;font-size:0.92rem">
+<tr>
+  <th>CP</th><th>Descripción</th><th>INC</th><th>¿Selenium?</th>
+  <th>Escenarios</th><th>Otra herramienta</th><th>Nota</th><th>UI corrida actual</th>
+</tr>
+<tr><td><strong>CP-01</strong></td><td>Autenticación válida e inválida</td><td>INC-01, INC-02</td><td>Sí (parcial)</td><td><code>AUTH-01, AUTH-02, AUTH-05</code></td><td>Postman + revisión DB/hash</td><td style='font-size:0.9rem'>La UI no prueba bcrypt ni JWT en repositorio.</td><td>UI aprobada (corrida EV56-11)</td></tr><tr><td><strong>CP-02</strong></td><td>Médico registra examen</td><td>—</td><td>Parcial</td><td><code>EXA-01 (listado/edición; no crea examen nuevo)</code></td><td>UI manual o Postman POST /examenes</td><td style='font-size:0.9rem'>Falta escenario Gherkin de alta de examen.</td><td>UI aprobada (corrida EV56-11)</td></tr><tr><td><strong>CP-03</strong></td><td>Auditoría de acciones críticas</td><td>INC-13, INC-14</td><td>No</td><td><code>—</code></td><td>Postman (upload, auditoría, POST /auditoría)</td><td style='font-size:0.9rem'>Evidencia en Evidencias/INC-13, INC-14.</td><td>— (sin escenario UI)</td></tr><tr><td><strong>CP-04</strong></td><td>SQLi en login (laboratorio)</td><td>—</td><td>No</td><td><code>—</code></td><td>SQLMap (EV56-12)</td><td style='font-size:0.9rem'>Prueba de seguridad, no automatización UI.</td><td>— (sin escenario UI)</td></tr><tr><td><strong>CP-07</strong></td><td>Cierre de sesión y revocación JWT</td><td>INC-03</td><td>Parcial</td><td><code>AUTH-03 (solo UI /login)</code></td><td>Script Postman `retest_cp07_api.ps1`</td><td style='font-size:0.9rem'>Revocación token es API; ver REPORTE_CP07_API.md. Ver retest-api-output.txt.</td><td>UI aprobada (corrida EV56-11)</td></tr><tr><td><strong>CP-08</strong></td><td>Administración de usuarios (RBAC)</td><td>INC-07</td><td>Sí</td><td><code>RBAC-01, RBAC-02</code></td><td>Postman GET /usuarios, /roles</td><td style='font-size:0.9rem'>Ruta /roles y mutaciones API fuera de la suite UI.</td><td>UI aprobada (corrida EV56-11)</td></tr><tr><td><strong>CP-09</strong></td><td>Registro rápido paciente</td><td>INC-10 (si aplica)</td><td>Sí</td><td><code>REG-01</code></td><td>UI /registro (+ clave débil manual)</td><td style='font-size:0.9rem'>Usuario único por corrida; validación de clave débil no automatizada.</td><td>UI aprobada (corrida EV56-11)</td></tr><tr><td><strong>CP-10</strong></td><td>Gestión de pacientes</td><td>—</td><td>Sí (parcial)</td><td><code>PAC-01, PAC-02, PAC-03</code></td><td>—</td><td style='font-size:0.9rem'>PAC-03 usa formulario mínimo; no borrado de paciente.</td><td>UI aprobada (corrida EV56-11)</td></tr><tr><td><strong>CP-11</strong></td><td>Editar / baja lógica exámenes</td><td>—</td><td>Parcial</td><td><code>EXA-01, EXA-02, EXA-04</code></td><td>—</td><td style='font-size:0.9rem'>EXA-04 requiere sesión admin; examen sintético.</td><td>UI aprobada (corrida EV56-11)</td></tr><tr><td><strong>CP-12</strong></td><td>Paciente ve solo sus resultados</td><td>—</td><td>Sí</td><td><code>RBAC-03, RES-01</code></td><td>Postman IDOR (GET ajenos)</td><td style='font-size:0.9rem'>Selenium valida menú/vista; IDOR es API.</td><td>UI aprobada (corrida EV56-11)</td></tr><tr><td><strong>CP-13</strong></td><td>Documentos (formatos, storage)</td><td>INC-15, INC-16</td><td>No</td><td><code>—</code></td><td>UI upload + inspección storage</td><td style='font-size:0.9rem'>Sin pasos de adjuntar PDF en Gherkin.</td><td>— (sin escenario UI)</td></tr><tr><td><strong>CP-14</strong></td><td>Tráfico / TLS (Wireshark)</td><td>—</td><td>No</td><td><code>—</code></td><td>Wireshark (EV56-16)</td><td style='font-size:0.9rem'>Dueño Skarlett; no es prueba Selenium.</td><td>— (sin escenario UI)</td></tr>
+</table>
+<h3>Incidentes asignados (INC)</h3>
+<table class="resumen" style="margin-bottom:24px;font-size:0.92rem">
+<tr>
+  <th>INC</th><th>CP</th><th>Descripción</th><th>Rol de Selenium</th>
+  <th>Tarea EV56</th><th>Evidencia esperada</th>
+</tr>
+<tr><td><strong>INC-01</strong></td><td>CP-01</td><td>Contraseñas sin bcrypt</td><td>No sustituye retest</td><td>EV56-01</td><td>Postman + DB</td></tr><tr><td><strong>INC-02</strong></td><td>CP-01</td><td>JWT secreto expuesto</td><td>No sustituye retest</td><td>EV56-02</td><td>grep + login</td></tr><tr><td><strong>INC-03</strong></td><td>CP-07</td><td>Token válido tras logout</td><td>AUTH-03 solo UI</td><td>EV56-03</td><td>CP-07 API (parcial en corrida actual)</td></tr><tr><td><strong>INC-07</strong></td><td>CP-08</td><td>Ruta /roles sin protección</td><td>No cubre /roles API</td><td>EV56-05</td><td>Postman matriz</td></tr><tr><td><strong>INC-13</strong></td><td>CP-03</td><td>Descarga sin auditoría</td><td>No</td><td>EV56-07</td><td>GET /auditoria</td></tr><tr><td><strong>INC-14</strong></td><td>CP-03</td><td>POST /auditoría abierto</td><td>No</td><td>EV56-06</td><td>Postman negativo</td></tr>
+</table>
+
+<h2>Detalle por escenario</h2>
+
+<section class="evidencia-caso" data-gallery-id="AUTH-01" style="margin-bottom:28px;border:1px solid #e0e0e0;padding:16px;border-radius:6px">
+  <h2 style="margin-top:0;color:#1b5e20">AUTH-01 — Rechazo de credenciales inválidas</h2>
+  <h3 style="color:#1565c0;margin-top:0">Identificación y diseño</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Estado</td><td>Aprobado</td></tr>
+    <tr><td style="font-weight:bold">Caso de prueba (CP)</td><td>CP-01</td></tr>
+    <tr><td style="font-weight:bold">Criticidad</td><td>Alta</td></tr>
+    <tr><td style="font-weight:bold">Feature Gherkin</td><td><code>auth.feature</code></td></tr>
+    <tr><td style="font-weight:bold">Precondición</td><td>Aplicación disponible; sin sesión previa.</td></tr>
+    <tr><td style="font-weight:bold">Objetivo de la prueba</td><td>Ingreso de usuario y clave incorrectos. Se espera permanecer en /login y mostrar mensaje de credenciales inválidas (NFR-SEG / RF autenticación).</td></tr>
+    <tr><td style="font-weight:bold">Datos de prueba</td><td>usuario=usuarioinvalido; clave=ClaveIncorrecta#1</td></tr>
+    <tr><td style="font-weight:bold">Duración</td><td>968 ms</td></tr>
+  </table>
+  <h3 style="color:#1565c0">Resultados</h3>
+  <div style="background:#f5f9ff;border-left:4px solid #1565c0;padding:12px 16px;margin-bottom:16px">
+    <p style="margin:0"><strong>Qué se obtuvo:</strong> Con credenciales incorrectas, la app permaneció en login y mostró mensaje de rechazo.</p>
+  </div>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Resultado esperado</td><td>URL contiene /login; mensaje visible con texto de credenciales inválidas; no se crea sesión válida en el cliente.</td></tr>
+    <tr><td style="font-weight:bold">Resultado obtenido</td><td>La pantalla respondió como se esperaba en este caso de prueba.</td></tr>
+    <tr><td style="font-weight:bold">Criterio de aprobación</td><td>Aserciones Gherkin en pantalla de login sin redirección a /home.</td></tr>
+    <tr><td style="font-weight:bold">Evidencia captura final</td><td><code>AUTH-01-passed.png</code></td></tr>
+    <tr><td style="font-weight:bold">Capturas por paso</td><td>4 archivo(s) en <code>steps/</code></td></tr>
+    
+  </table>
+  <h3>Ejecución (pasos)</h3>
+  <ul><li>aplicación disponible (hook @before abre URL base)</li><li>intentar login usuarioinvalido</li><li>assert /login</li><li>assert mensaje credenciales</li></ul>
+  <p><strong>Captura final</strong> (clic para ampliar):<br/><img class="evidencia-thumb" src="AUTH-01-passed.png" alt="AUTH-01 — captura final" data-gallery-id="AUTH-01" data-idx="0" title="Clic para ampliar" style="max-width:100%;max-height:360px;border:1px solid #ccc;cursor:pointer"/></p>
+  <div><strong>Capturas por paso:</strong><br/><img class="evidencia-thumb" src="steps/AUTH-01-step01-aplicación_disponible_hook_before_abre_U.png" alt="AUTH-01 — paso: AUTH-01-step01-aplicación_disponible_hook_before_abre_U.png" data-gallery-id="AUTH-01" data-idx="1" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/AUTH-01-step02-intentar_login_usuarioinvalido.png" alt="AUTH-01 — paso: AUTH-01-step02-intentar_login_usuarioinvalido.png" data-gallery-id="AUTH-01" data-idx="2" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/AUTH-01-step03-assert_login.png" alt="AUTH-01 — paso: AUTH-01-step03-assert_login.png" data-gallery-id="AUTH-01" data-idx="3" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/AUTH-01-step04-assert_mensaje_credenciales.png" alt="AUTH-01 — paso: AUTH-01-step04-assert_mensaje_credenciales.png" data-gallery-id="AUTH-01" data-idx="4" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/></div>
+</section>
+<section class="evidencia-caso" data-gallery-id="AUTH-02" style="margin-bottom:28px;border:1px solid #e0e0e0;padding:16px;border-radius:6px">
+  <h2 style="margin-top:0;color:#1b5e20">AUTH-02 — Login médico exitoso (humo)</h2>
+  <h3 style="color:#1565c0;margin-top:0">Identificación y diseño</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Estado</td><td>Aprobado</td></tr>
+    <tr><td style="font-weight:bold">Caso de prueba (CP)</td><td>CP-01</td></tr>
+    <tr><td style="font-weight:bold">Criticidad</td><td>Alta</td></tr>
+    <tr><td style="font-weight:bold">Feature Gherkin</td><td><code>auth.feature</code></td></tr>
+    <tr><td style="font-weight:bold">Precondición</td><td>Usuario médico existente en BD.</td></tr>
+    <tr><td style="font-weight:bold">Objetivo de la prueba</td><td>Credenciales seed médico/medico redirigen a /home y muestran rol Médico.</td></tr>
+    <tr><td style="font-weight:bold">Datos de prueba</td><td>usuario=medico; clave=medico</td></tr>
+    <tr><td style="font-weight:bold">Duración</td><td>1895 ms</td></tr>
+  </table>
+  <h3 style="color:#1565c0">Resultados</h3>
+  <div style="background:#f5f9ff;border-left:4px solid #1565c0;padding:12px 16px;margin-bottom:16px">
+    <p style="margin:0"><strong>Qué se obtuvo:</strong> El médico ingresó con éxito y accedió al home con su rol visible.</p>
+  </div>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Resultado esperado</td><td>Redirección a /home; etiqueta de rol compatible con «Médico».</td></tr>
+    <tr><td style="font-weight:bold">Resultado obtenido</td><td>La pantalla respondió como se esperaba en este caso de prueba.</td></tr>
+    <tr><td style="font-weight:bold">Criterio de aprobación</td><td>URL /home y rol visible en layout.</td></tr>
+    <tr><td style="font-weight:bold">Evidencia captura final</td><td><code>AUTH-02-passed.png</code></td></tr>
+    <tr><td style="font-weight:bold">Capturas por paso</td><td>4 archivo(s) en <code>steps/</code></td></tr>
+    
+  </table>
+  <h3>Ejecución (pasos)</h3>
+  <ul><li>aplicación disponible (hook @before abre URL base)</li><li>login esperando home medico</li><li>assert /home</li><li>assert rol Medico</li></ul>
+  <p><strong>Captura final</strong> (clic para ampliar):<br/><img class="evidencia-thumb" src="AUTH-02-passed.png" alt="AUTH-02 — captura final" data-gallery-id="AUTH-02" data-idx="0" title="Clic para ampliar" style="max-width:100%;max-height:360px;border:1px solid #ccc;cursor:pointer"/></p>
+  <div><strong>Capturas por paso:</strong><br/><img class="evidencia-thumb" src="steps/AUTH-02-step01-aplicación_disponible_hook_before_abre_U.png" alt="AUTH-02 — paso: AUTH-02-step01-aplicación_disponible_hook_before_abre_U.png" data-gallery-id="AUTH-02" data-idx="1" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/AUTH-02-step02-login_esperando_home_medico.png" alt="AUTH-02 — paso: AUTH-02-step02-login_esperando_home_medico.png" data-gallery-id="AUTH-02" data-idx="2" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/AUTH-02-step03-assert_home.png" alt="AUTH-02 — paso: AUTH-02-step03-assert_home.png" data-gallery-id="AUTH-02" data-idx="3" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/AUTH-02-step04-assert_rol_Medico.png" alt="AUTH-02 — paso: AUTH-02-step04-assert_rol_Medico.png" data-gallery-id="AUTH-02" data-idx="4" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/></div>
+</section>
+<section class="evidencia-caso" data-gallery-id="AUTH-03" style="margin-bottom:28px;border:1px solid #e0e0e0;padding:16px;border-radius:6px">
+  <h2 style="margin-top:0;color:#1b5e20">AUTH-03 — Cierre de sesión desde la UI</h2>
+  <h3 style="color:#1565c0;margin-top:0">Identificación y diseño</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Estado</td><td>Aprobado</td></tr>
+    <tr><td style="font-weight:bold">Caso de prueba (CP)</td><td>CP-07</td></tr>
+    <tr><td style="font-weight:bold">Criticidad</td><td>Alta</td></tr>
+    <tr><td style="font-weight:bold">Feature Gherkin</td><td><code>auth.feature</code></td></tr>
+    <tr><td style="font-weight:bold">Precondición</td><td>Sesión médico activa.</td></tr>
+    <tr><td style="font-weight:bold">Objetivo de la prueba</td><td>Tras login médico, cerrar sesión desde menú usuario. La UI debe volver a /login (complementar con CP-07 API para INC-03).</td></tr>
+    <tr><td style="font-weight:bold">Datos de prueba</td><td>usuario=medico; clave=medico</td></tr>
+    <tr><td style="font-weight:bold">Duración</td><td>4307 ms</td></tr>
+  </table>
+  <h3 style="color:#1565c0">Resultados</h3>
+  <div style="background:#f5f9ff;border-left:4px solid #1565c0;padding:12px 16px;margin-bottom:16px">
+    <p style="margin:0"><strong>Qué se obtuvo:</strong> Tras cerrar sesión en la interfaz, el usuario volvió a la pantalla de login. No valida revocación JWT (ver REPORTE_CP07_API.md).</p>
+  </div>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Resultado esperado</td><td>Tras logout, URL contiene /login; menú de sesión médico ya no aplica.</td></tr>
+    <tr><td style="font-weight:bold">Resultado obtenido</td><td>La pantalla respondió como se esperaba en este caso de prueba.</td></tr>
+    <tr><td style="font-weight:bold">Criterio de aprobación</td><td>assert URL /login tras cerrar sesión en UI.</td></tr>
+    <tr><td style="font-weight:bold">Evidencia captura final</td><td><code>AUTH-03-passed.png</code></td></tr>
+    <tr><td style="font-weight:bold">Capturas por paso</td><td>4 archivo(s) en <code>steps/</code></td></tr>
+    <tr><td style="font-weight:bold">Observación</td><td>No valida revocación JWT (ver REPORTE_CP07_API.md).</td></tr>
+  </table>
+  <h3>Ejecución (pasos)</h3>
+  <ul><li>aplicación disponible (hook @before abre URL base)</li><li>login medico</li><li>cerrar sesión</li><li>assert /login</li></ul>
+  <p><strong>Captura final</strong> (clic para ampliar):<br/><img class="evidencia-thumb" src="AUTH-03-passed.png" alt="AUTH-03 — captura final" data-gallery-id="AUTH-03" data-idx="0" title="Clic para ampliar" style="max-width:100%;max-height:360px;border:1px solid #ccc;cursor:pointer"/></p>
+  <div><strong>Capturas por paso:</strong><br/><img class="evidencia-thumb" src="steps/AUTH-03-step01-aplicación_disponible_hook_before_abre_U.png" alt="AUTH-03 — paso: AUTH-03-step01-aplicación_disponible_hook_before_abre_U.png" data-gallery-id="AUTH-03" data-idx="1" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/AUTH-03-step02-login_medico.png" alt="AUTH-03 — paso: AUTH-03-step02-login_medico.png" data-gallery-id="AUTH-03" data-idx="2" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/AUTH-03-step03-cerrar_sesión.png" alt="AUTH-03 — paso: AUTH-03-step03-cerrar_sesión.png" data-gallery-id="AUTH-03" data-idx="3" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/AUTH-03-step04-assert_login.png" alt="AUTH-03 — paso: AUTH-03-step04-assert_login.png" data-gallery-id="AUTH-03" data-idx="4" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/></div>
+</section>
+<section class="evidencia-caso" data-gallery-id="AUTH-05-médico" style="margin-bottom:28px;border:1px solid #e0e0e0;padding:16px;border-radius:6px">
+  <h2 style="margin-top:0;color:#1b5e20">AUTH-05 (médico) — Humo de login por rol (admin, médico, paciente)</h2>
+  <h3 style="color:#1565c0;margin-top:0">Identificación y diseño</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Estado</td><td>Aprobado</td></tr>
+    <tr><td style="font-weight:bold">Caso de prueba (CP)</td><td>CP-01</td></tr>
+    <tr><td style="font-weight:bold">Criticidad</td><td>Media</td></tr>
+    <tr><td style="font-weight:bold">Feature Gherkin</td><td><code>auth.feature</code></td></tr>
+    <tr><td style="font-weight:bold">Precondición</td><td>Usuarios seed sin bloqueo.</td></tr>
+    <tr><td style="font-weight:bold">Objetivo de la prueba</td><td>Valida que cada rol seed accede a /home y muestra etiqueta de rol coherente.</td></tr>
+    <tr><td style="font-weight:bold">Datos de prueba</td><td>medico/medico; admin/admin; paciente/paciente</td></tr>
+    <tr><td style="font-weight:bold">Duración</td><td>1909 ms</td></tr>
+  </table>
+  <h3 style="color:#1565c0">Resultados</h3>
+  <div style="background:#f5f9ff;border-left:4px solid #1565c0;padding:12px 16px;margin-bottom:16px">
+    <p style="margin:0"><strong>Qué se obtuvo:</strong> El médico inició sesión y llegó al inicio con su rol reconocido.</p>
+  </div>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Resultado esperado</td><td>Para cada fila del esquema: /home y rol Admin, Médico o Paciente según usuario.</td></tr>
+    <tr><td style="font-weight:bold">Resultado obtenido</td><td>La pantalla respondió como se esperaba en este caso de prueba.</td></tr>
+    <tr><td style="font-weight:bold">Criterio de aprobación</td><td>Tres ejecuciones del esquema BDD (Examples) en verde.</td></tr>
+    <tr><td style="font-weight:bold">Evidencia captura final</td><td><code>AUTH-05-passed.png</code></td></tr>
+    <tr><td style="font-weight:bold">Capturas por paso</td><td>4 archivo(s) en <code>steps/</code></td></tr>
+    
+  </table>
+  <h3>Ejecución (pasos)</h3>
+  <ul><li>aplicación disponible (hook @before abre URL base)</li><li>login esperando home medico</li><li>assert /home</li><li>assert rol Medico</li></ul>
+  <p><strong>Captura final</strong> (clic para ampliar):<br/><img class="evidencia-thumb" src="AUTH-05-passed.png" alt="AUTH-05 (médico) — captura final" data-gallery-id="AUTH-05-médico" data-idx="0" title="Clic para ampliar" style="max-width:100%;max-height:360px;border:1px solid #ccc;cursor:pointer"/></p>
+  <div><strong>Capturas por paso:</strong><br/><img class="evidencia-thumb" src="steps/AUTH-05-step01-aplicación_disponible_hook_before_abre_U.png" alt="AUTH-05 (médico) — paso: AUTH-05-step01-aplicación_disponible_hook_before_abre_U.png" data-gallery-id="AUTH-05-médico" data-idx="1" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/AUTH-05-step02-login_esperando_home_medico.png" alt="AUTH-05 (médico) — paso: AUTH-05-step02-login_esperando_home_medico.png" data-gallery-id="AUTH-05-médico" data-idx="2" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/AUTH-05-step03-assert_home.png" alt="AUTH-05 (médico) — paso: AUTH-05-step03-assert_home.png" data-gallery-id="AUTH-05-médico" data-idx="3" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/AUTH-05-step04-assert_rol_Medico.png" alt="AUTH-05 (médico) — paso: AUTH-05-step04-assert_rol_Medico.png" data-gallery-id="AUTH-05-médico" data-idx="4" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/></div>
+</section>
+<section class="evidencia-caso" data-gallery-id="AUTH-05-administrador" style="margin-bottom:28px;border:1px solid #e0e0e0;padding:16px;border-radius:6px">
+  <h2 style="margin-top:0;color:#1b5e20">AUTH-05 (administrador) — Humo de login por rol (admin, médico, paciente)</h2>
+  <h3 style="color:#1565c0;margin-top:0">Identificación y diseño</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Estado</td><td>Aprobado</td></tr>
+    <tr><td style="font-weight:bold">Caso de prueba (CP)</td><td>CP-01</td></tr>
+    <tr><td style="font-weight:bold">Criticidad</td><td>Media</td></tr>
+    <tr><td style="font-weight:bold">Feature Gherkin</td><td><code>auth.feature</code></td></tr>
+    <tr><td style="font-weight:bold">Precondición</td><td>Usuarios seed sin bloqueo.</td></tr>
+    <tr><td style="font-weight:bold">Objetivo de la prueba</td><td>Valida que cada rol seed accede a /home y muestra etiqueta de rol coherente.</td></tr>
+    <tr><td style="font-weight:bold">Datos de prueba</td><td>medico/medico; admin/admin; paciente/paciente</td></tr>
+    <tr><td style="font-weight:bold">Duración</td><td>1968 ms</td></tr>
+  </table>
+  <h3 style="color:#1565c0">Resultados</h3>
+  <div style="background:#f5f9ff;border-left:4px solid #1565c0;padding:12px 16px;margin-bottom:16px">
+    <p style="margin:0"><strong>Qué se obtuvo:</strong> El administrador inició sesión y llegó al inicio con su rol reconocido.</p>
+  </div>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Resultado esperado</td><td>Para cada fila del esquema: /home y rol Admin, Médico o Paciente según usuario.</td></tr>
+    <tr><td style="font-weight:bold">Resultado obtenido</td><td>La pantalla respondió como se esperaba en este caso de prueba.</td></tr>
+    <tr><td style="font-weight:bold">Criterio de aprobación</td><td>Tres ejecuciones del esquema BDD (Examples) en verde.</td></tr>
+    <tr><td style="font-weight:bold">Evidencia captura final</td><td><code>AUTH-05-passed.png</code></td></tr>
+    <tr><td style="font-weight:bold">Capturas por paso</td><td>4 archivo(s) en <code>steps/</code></td></tr>
+    
+  </table>
+  <h3>Ejecución (pasos)</h3>
+  <ul><li>aplicación disponible (hook @before abre URL base)</li><li>login esperando home admin</li><li>assert /home</li><li>assert rol Admin</li></ul>
+  <p><strong>Captura final</strong> (clic para ampliar):<br/><img class="evidencia-thumb" src="AUTH-05-passed.png" alt="AUTH-05 (administrador) — captura final" data-gallery-id="AUTH-05-administrador" data-idx="0" title="Clic para ampliar" style="max-width:100%;max-height:360px;border:1px solid #ccc;cursor:pointer"/></p>
+  <div><strong>Capturas por paso:</strong><br/><img class="evidencia-thumb" src="steps/AUTH-05-step01-aplicación_disponible_hook_before_abre_U.png" alt="AUTH-05 (administrador) — paso: AUTH-05-step01-aplicación_disponible_hook_before_abre_U.png" data-gallery-id="AUTH-05-administrador" data-idx="1" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/AUTH-05-step02-login_esperando_home_admin.png" alt="AUTH-05 (administrador) — paso: AUTH-05-step02-login_esperando_home_admin.png" data-gallery-id="AUTH-05-administrador" data-idx="2" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/AUTH-05-step03-assert_home.png" alt="AUTH-05 (administrador) — paso: AUTH-05-step03-assert_home.png" data-gallery-id="AUTH-05-administrador" data-idx="3" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/AUTH-05-step04-assert_rol_Admin.png" alt="AUTH-05 (administrador) — paso: AUTH-05-step04-assert_rol_Admin.png" data-gallery-id="AUTH-05-administrador" data-idx="4" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/></div>
+</section>
+<section class="evidencia-caso" data-gallery-id="AUTH-05-paciente" style="margin-bottom:28px;border:1px solid #e0e0e0;padding:16px;border-radius:6px">
+  <h2 style="margin-top:0;color:#1b5e20">AUTH-05 (paciente) — Humo de login por rol (admin, médico, paciente)</h2>
+  <h3 style="color:#1565c0;margin-top:0">Identificación y diseño</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Estado</td><td>Aprobado</td></tr>
+    <tr><td style="font-weight:bold">Caso de prueba (CP)</td><td>CP-01</td></tr>
+    <tr><td style="font-weight:bold">Criticidad</td><td>Media</td></tr>
+    <tr><td style="font-weight:bold">Feature Gherkin</td><td><code>auth.feature</code></td></tr>
+    <tr><td style="font-weight:bold">Precondición</td><td>Usuarios seed sin bloqueo.</td></tr>
+    <tr><td style="font-weight:bold">Objetivo de la prueba</td><td>Valida que cada rol seed accede a /home y muestra etiqueta de rol coherente.</td></tr>
+    <tr><td style="font-weight:bold">Datos de prueba</td><td>medico/medico; admin/admin; paciente/paciente</td></tr>
+    <tr><td style="font-weight:bold">Duración</td><td>2121 ms</td></tr>
+  </table>
+  <h3 style="color:#1565c0">Resultados</h3>
+  <div style="background:#f5f9ff;border-left:4px solid #1565c0;padding:12px 16px;margin-bottom:16px">
+    <p style="margin:0"><strong>Qué se obtuvo:</strong> El paciente inició sesión y llegó al inicio con su rol reconocido.</p>
+  </div>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Resultado esperado</td><td>Para cada fila del esquema: /home y rol Admin, Médico o Paciente según usuario.</td></tr>
+    <tr><td style="font-weight:bold">Resultado obtenido</td><td>La pantalla respondió como se esperaba en este caso de prueba.</td></tr>
+    <tr><td style="font-weight:bold">Criterio de aprobación</td><td>Tres ejecuciones del esquema BDD (Examples) en verde.</td></tr>
+    <tr><td style="font-weight:bold">Evidencia captura final</td><td><code>AUTH-05-passed.png</code></td></tr>
+    <tr><td style="font-weight:bold">Capturas por paso</td><td>4 archivo(s) en <code>steps/</code></td></tr>
+    
+  </table>
+  <h3>Ejecución (pasos)</h3>
+  <ul><li>aplicación disponible (hook @before abre URL base)</li><li>login esperando home paciente</li><li>assert /home</li><li>assert rol Paciente</li></ul>
+  <p><strong>Captura final</strong> (clic para ampliar):<br/><img class="evidencia-thumb" src="AUTH-05-passed.png" alt="AUTH-05 (paciente) — captura final" data-gallery-id="AUTH-05-paciente" data-idx="0" title="Clic para ampliar" style="max-width:100%;max-height:360px;border:1px solid #ccc;cursor:pointer"/></p>
+  <div><strong>Capturas por paso:</strong><br/><img class="evidencia-thumb" src="steps/AUTH-05-step01-aplicación_disponible_hook_before_abre_U.png" alt="AUTH-05 (paciente) — paso: AUTH-05-step01-aplicación_disponible_hook_before_abre_U.png" data-gallery-id="AUTH-05-paciente" data-idx="1" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/AUTH-05-step02-login_esperando_home_paciente.png" alt="AUTH-05 (paciente) — paso: AUTH-05-step02-login_esperando_home_paciente.png" data-gallery-id="AUTH-05-paciente" data-idx="2" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/AUTH-05-step03-assert_home.png" alt="AUTH-05 (paciente) — paso: AUTH-05-step03-assert_home.png" data-gallery-id="AUTH-05-paciente" data-idx="3" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/AUTH-05-step04-assert_rol_Paciente.png" alt="AUTH-05 (paciente) — paso: AUTH-05-step04-assert_rol_Paciente.png" data-gallery-id="AUTH-05-paciente" data-idx="4" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/></div>
+</section>
+<section class="evidencia-caso" data-gallery-id="EXA-01" style="margin-bottom:28px;border:1px solid #e0e0e0;padding:16px;border-radius:6px">
+  <h2 style="margin-top:0;color:#1b5e20">EXA-01 — Listado de exámenes y apertura de edición</h2>
+  <h3 style="color:#1565c0;margin-top:0">Identificación y diseño</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Estado</td><td>Aprobado</td></tr>
+    <tr><td style="font-weight:bold">Caso de prueba (CP)</td><td>CP-02 / CP-11</td></tr>
+    <tr><td style="font-weight:bold">Criticidad</td><td>Media</td></tr>
+    <tr><td style="font-weight:bold">Feature Gherkin</td><td><code>examenes.feature</code></td></tr>
+    <tr><td style="font-weight:bold">Precondición</td><td>Sesión médico.</td></tr>
+    <tr><td style="font-weight:bold">Objetivo de la prueba</td><td>Médico lista exámenes y abre formulario de edición del primero.</td></tr>
+    <tr><td style="font-weight:bold">Datos de prueba</td><td>Sesión medico; /examenes</td></tr>
+    <tr><td style="font-weight:bold">Duración</td><td>13548 ms</td></tr>
+  </table>
+  <h3 style="color:#1565c0">Resultados</h3>
+  <div style="background:#f5f9ff;border-left:4px solid #1565c0;padding:12px 16px;margin-bottom:16px">
+    <p style="margin:0"><strong>Qué se obtuvo:</strong> El médico listó exámenes y abrió el formulario de edición de uno de ellos.</p>
+  </div>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Resultado esperado</td><td>Listado listo; formulario de edición de examen abierto.</td></tr>
+    <tr><td style="font-weight:bold">Resultado obtenido</td><td>La pantalla respondió como se esperaba en este caso de prueba.</td></tr>
+    <tr><td style="font-weight:bold">Criterio de aprobación</td><td>assert_list_ready y assert_edit_form.</td></tr>
+    <tr><td style="font-weight:bold">Evidencia captura final</td><td><code>EXA-01-passed.png</code></td></tr>
+    <tr><td style="font-weight:bold">Capturas por paso</td><td>6 archivo(s) en <code>steps/</code></td></tr>
+    
+  </table>
+  <h3>Ejecución (pasos)</h3>
+  <ul><li>aplicación disponible (hook @before abre URL base)</li><li>login medico</li><li>/examenes</li><li>assert listado examenes</li><li>editar primer examen</li><li>assert form examen</li></ul>
+  <p><strong>Captura final</strong> (clic para ampliar):<br/><img class="evidencia-thumb" src="EXA-01-passed.png" alt="EXA-01 — captura final" data-gallery-id="EXA-01" data-idx="0" title="Clic para ampliar" style="max-width:100%;max-height:360px;border:1px solid #ccc;cursor:pointer"/></p>
+  <div><strong>Capturas por paso:</strong><br/><img class="evidencia-thumb" src="steps/EXA-01-step01-aplicación_disponible_hook_before_abre_U.png" alt="EXA-01 — paso: EXA-01-step01-aplicación_disponible_hook_before_abre_U.png" data-gallery-id="EXA-01" data-idx="1" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/EXA-01-step02-login_medico.png" alt="EXA-01 — paso: EXA-01-step02-login_medico.png" data-gallery-id="EXA-01" data-idx="2" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/EXA-01-step03-_examenes.png" alt="EXA-01 — paso: EXA-01-step03-_examenes.png" data-gallery-id="EXA-01" data-idx="3" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/EXA-01-step04-assert_listado_examenes.png" alt="EXA-01 — paso: EXA-01-step04-assert_listado_examenes.png" data-gallery-id="EXA-01" data-idx="4" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/EXA-01-step05-editar_primer_examen.png" alt="EXA-01 — paso: EXA-01-step05-editar_primer_examen.png" data-gallery-id="EXA-01" data-idx="5" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/EXA-01-step06-assert_form_examen.png" alt="EXA-01 — paso: EXA-01-step06-assert_form_examen.png" data-gallery-id="EXA-01" data-idx="6" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/></div>
+</section>
+<section class="evidencia-caso" data-gallery-id="EXA-02" style="margin-bottom:28px;border:1px solid #e0e0e0;padding:16px;border-radius:6px">
+  <h2 style="margin-top:0;color:#1b5e20">EXA-02 — Editar observaciones y guardar</h2>
+  <h3 style="color:#1565c0;margin-top:0">Identificación y diseño</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Estado</td><td>Aprobado</td></tr>
+    <tr><td style="font-weight:bold">Caso de prueba (CP)</td><td>CP-11</td></tr>
+    <tr><td style="font-weight:bold">Criticidad</td><td>Media</td></tr>
+    <tr><td style="font-weight:bold">Feature Gherkin</td><td><code>examenes.feature</code></td></tr>
+    <tr><td style="font-weight:bold">Precondición</td><td>Al menos un examen editable.</td></tr>
+    <tr><td style="font-weight:bold">Objetivo de la prueba</td><td>Modifica campo observaciones con marcador de prueba y confirma guardado.</td></tr>
+    <tr><td style="font-weight:bold">Datos de prueba</td><td>Observaciones=Selenium CP-11 auto Gherkin</td></tr>
+    <tr><td style="font-weight:bold">Duración</td><td>15100 ms</td></tr>
+  </table>
+  <h3 style="color:#1565c0">Resultados</h3>
+  <div style="background:#f5f9ff;border-left:4px solid #1565c0;padding:12px 16px;margin-bottom:16px">
+    <p style="margin:0"><strong>Qué se obtuvo:</strong> Modificó las observaciones de un examen y el sistema confirmó el guardado.</p>
+  </div>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Resultado esperado</td><td>Toast/listado confirma guardado o texto «Selenium CP-11 auto Gherkin» persistido.</td></tr>
+    <tr><td style="font-weight:bold">Resultado obtenido</td><td>La pantalla respondió como se esperaba en este caso de prueba.</td></tr>
+    <tr><td style="font-weight:bold">Criterio de aprobación</td><td>Mensaje de éxito o retorno a listado tras guardar.</td></tr>
+    <tr><td style="font-weight:bold">Evidencia captura final</td><td><code>EXA-02-passed.png</code></td></tr>
+    <tr><td style="font-weight:bold">Capturas por paso</td><td>7 archivo(s) en <code>steps/</code></td></tr>
+    
+  </table>
+  <h3>Ejecución (pasos)</h3>
+  <ul><li>aplicación disponible (hook @before abre URL base)</li><li>login medico</li><li>/examenes</li><li>editar primer examen</li><li>observaciones: Selenium CP-11 auto Gherkin</li><li>guardar examen</li><li>assert guardado examen</li></ul>
+  <p><strong>Captura final</strong> (clic para ampliar):<br/><img class="evidencia-thumb" src="EXA-02-passed.png" alt="EXA-02 — captura final" data-gallery-id="EXA-02" data-idx="0" title="Clic para ampliar" style="max-width:100%;max-height:360px;border:1px solid #ccc;cursor:pointer"/></p>
+  <div><strong>Capturas por paso:</strong><br/><img class="evidencia-thumb" src="steps/EXA-02-step01-aplicación_disponible_hook_before_abre_U.png" alt="EXA-02 — paso: EXA-02-step01-aplicación_disponible_hook_before_abre_U.png" data-gallery-id="EXA-02" data-idx="1" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/EXA-02-step02-login_medico.png" alt="EXA-02 — paso: EXA-02-step02-login_medico.png" data-gallery-id="EXA-02" data-idx="2" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/EXA-02-step03-_examenes.png" alt="EXA-02 — paso: EXA-02-step03-_examenes.png" data-gallery-id="EXA-02" data-idx="3" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/EXA-02-step04-editar_primer_examen.png" alt="EXA-02 — paso: EXA-02-step04-editar_primer_examen.png" data-gallery-id="EXA-02" data-idx="4" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/EXA-02-step05-observaciones_Selenium_CP-11_auto_Gherki.png" alt="EXA-02 — paso: EXA-02-step05-observaciones_Selenium_CP-11_auto_Gherki.png" data-gallery-id="EXA-02" data-idx="5" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/EXA-02-step06-guardar_examen.png" alt="EXA-02 — paso: EXA-02-step06-guardar_examen.png" data-gallery-id="EXA-02" data-idx="6" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/EXA-02-step07-assert_guardado_examen.png" alt="EXA-02 — paso: EXA-02-step07-assert_guardado_examen.png" data-gallery-id="EXA-02" data-idx="7" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/></div>
+</section>
+<section class="evidencia-caso" data-gallery-id="EXA-04" style="margin-bottom:28px;border:1px solid #e0e0e0;padding:16px;border-radius:6px">
+  <h2 style="margin-top:0;color:#1b5e20">EXA-04 — Eliminar examen con confirmación</h2>
+  <h3 style="color:#1565c0;margin-top:0">Identificación y diseño</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Estado</td><td>Aprobado</td></tr>
+    <tr><td style="font-weight:bold">Caso de prueba (CP)</td><td>CP-11</td></tr>
+    <tr><td style="font-weight:bold">Criticidad</td><td>Media</td></tr>
+    <tr><td style="font-weight:bold">Feature Gherkin</td><td><code>examenes_delete.feature</code></td></tr>
+    <tr><td style="font-weight:bold">Precondición</td><td>Sesión admin.</td></tr>
+    <tr><td style="font-weight:bold">Objetivo de la prueba</td><td>Admin crea examen marcado, lo elimina desde listado con diálogo MUI.</td></tr>
+    <tr><td style="font-weight:bold">Datos de prueba</td><td>Marcador SELENIUM-EXA-04 en diagnóstico</td></tr>
+    <tr><td style="font-weight:bold">Duración</td><td>47103 ms</td></tr>
+  </table>
+  <h3 style="color:#1565c0">Resultados</h3>
+  <div style="background:#f5f9ff;border-left:4px solid #1565c0;padding:12px 16px;margin-bottom:16px">
+    <p style="margin:0"><strong>Qué se obtuvo:</strong> Como admin, creó un examen de prueba y lo eliminó confirmando el diálogo.</p>
+  </div>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Resultado esperado</td><td>Diálogo Confirmar eliminación; examen ya no en listado.</td></tr>
+    <tr><td style="font-weight:bold">Resultado obtenido</td><td>La pantalla respondió como se esperaba en este caso de prueba.</td></tr>
+    <tr><td style="font-weight:bold">Criterio de aprobación</td><td>EXA-04 en verde; solo admin ve eliminar.</td></tr>
+    <tr><td style="font-weight:bold">Evidencia captura final</td><td><code>EXA-04-passed.png</code></td></tr>
+    <tr><td style="font-weight:bold">Capturas por paso</td><td>9 archivo(s) en <code>steps/</code></td></tr>
+    
+  </table>
+  <h3>Ejecución (pasos)</h3>
+  <ul><li>aplicación disponible (hook @before abre URL base)</li><li>login admin</li><li>/examenes</li><li>tab nuevo examen</li><li>crear examen SELENIUM-EXA-04-4881707</li><li>listar examenes</li><li>eliminar solicitud SELENIUM-EXA-04-4881707</li><li>confirmar eliminación</li><li>assert sin SELENIUM-EXA-04-4881707</li></ul>
+  <p><strong>Captura final</strong> (clic para ampliar):<br/><img class="evidencia-thumb" src="EXA-04-passed.png" alt="EXA-04 — captura final" data-gallery-id="EXA-04" data-idx="0" title="Clic para ampliar" style="max-width:100%;max-height:360px;border:1px solid #ccc;cursor:pointer"/></p>
+  <div><strong>Capturas por paso:</strong><br/><img class="evidencia-thumb" src="steps/EXA-04-step01-aplicación_disponible_hook_before_abre_U.png" alt="EXA-04 — paso: EXA-04-step01-aplicación_disponible_hook_before_abre_U.png" data-gallery-id="EXA-04" data-idx="1" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/EXA-04-step02-login_admin.png" alt="EXA-04 — paso: EXA-04-step02-login_admin.png" data-gallery-id="EXA-04" data-idx="2" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/EXA-04-step03-_examenes.png" alt="EXA-04 — paso: EXA-04-step03-_examenes.png" data-gallery-id="EXA-04" data-idx="3" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/EXA-04-step04-tab_nuevo_examen.png" alt="EXA-04 — paso: EXA-04-step04-tab_nuevo_examen.png" data-gallery-id="EXA-04" data-idx="4" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/EXA-04-step05-crear_examen_SELENIUM-EXA-04-4881707.png" alt="EXA-04 — paso: EXA-04-step05-crear_examen_SELENIUM-EXA-04-4881707.png" data-gallery-id="EXA-04" data-idx="5" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/EXA-04-step06-listar_examenes.png" alt="EXA-04 — paso: EXA-04-step06-listar_examenes.png" data-gallery-id="EXA-04" data-idx="6" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/EXA-04-step07-eliminar_solicitud_SELENIUM-EXA-04-48817.png" alt="EXA-04 — paso: EXA-04-step07-eliminar_solicitud_SELENIUM-EXA-04-48817.png" data-gallery-id="EXA-04" data-idx="7" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/EXA-04-step08-confirmar_eliminación.png" alt="EXA-04 — paso: EXA-04-step08-confirmar_eliminación.png" data-gallery-id="EXA-04" data-idx="8" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/EXA-04-step09-assert_sin_SELENIUM-EXA-04-4881707.png" alt="EXA-04 — paso: EXA-04-step09-assert_sin_SELENIUM-EXA-04-4881707.png" data-gallery-id="EXA-04" data-idx="9" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/></div>
+</section>
+<section class="evidencia-caso" data-gallery-id="PAC-01" style="margin-bottom:28px;border:1px solid #e0e0e0;padding:16px;border-radius:6px">
+  <h2 style="margin-top:0;color:#1b5e20">PAC-01 — Listado de pacientes cargado</h2>
+  <h3 style="color:#1565c0;margin-top:0">Identificación y diseño</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Estado</td><td>Aprobado</td></tr>
+    <tr><td style="font-weight:bold">Caso de prueba (CP)</td><td>CP-10</td></tr>
+    <tr><td style="font-weight:bold">Criticidad</td><td>Media</td></tr>
+    <tr><td style="font-weight:bold">Feature Gherkin</td><td><code>pacientes.feature</code></td></tr>
+    <tr><td style="font-weight:bold">Precondición</td><td>Sesión médico; datos seed.</td></tr>
+    <tr><td style="font-weight:bold">Objetivo de la prueba</td><td>Médico abre /pacientes; tabla lista con al menos un registro editable.</td></tr>
+    <tr><td style="font-weight:bold">Datos de prueba</td><td>Sesión medico; ruta /pacientes</td></tr>
+    <tr><td style="font-weight:bold">Duración</td><td>7680 ms</td></tr>
+  </table>
+  <h3 style="color:#1565c0">Resultados</h3>
+  <div style="background:#f5f9ff;border-left:4px solid #1565c0;padding:12px 16px;margin-bottom:16px">
+    <p style="margin:0"><strong>Qué se obtuvo:</strong> El médico abrió el listado de pacientes y este cargó con registros editables.</p>
+  </div>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Resultado esperado</td><td>Tabla de pacientes visible; ≥1 botón editar.</td></tr>
+    <tr><td style="font-weight:bold">Resultado obtenido</td><td>La pantalla respondió como se esperaba en este caso de prueba.</td></tr>
+    <tr><td style="font-weight:bold">Criterio de aprobación</td><td>assert_table_ready y count_edit_buttons ≥ 1.</td></tr>
+    <tr><td style="font-weight:bold">Evidencia captura final</td><td><code>PAC-01-passed.png</code></td></tr>
+    <tr><td style="font-weight:bold">Capturas por paso</td><td>4 archivo(s) en <code>steps/</code></td></tr>
+    
+  </table>
+  <h3>Ejecución (pasos)</h3>
+  <ul><li>aplicación disponible (hook @before abre URL base)</li><li>login medico</li><li>/pacientes</li><li>assert tabla pacientes</li></ul>
+  <p><strong>Captura final</strong> (clic para ampliar):<br/><img class="evidencia-thumb" src="PAC-01-passed.png" alt="PAC-01 — captura final" data-gallery-id="PAC-01" data-idx="0" title="Clic para ampliar" style="max-width:100%;max-height:360px;border:1px solid #ccc;cursor:pointer"/></p>
+  <div><strong>Capturas por paso:</strong><br/><img class="evidencia-thumb" src="steps/PAC-01-step01-aplicación_disponible_hook_before_abre_U.png" alt="PAC-01 — paso: PAC-01-step01-aplicación_disponible_hook_before_abre_U.png" data-gallery-id="PAC-01" data-idx="1" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/PAC-01-step02-login_medico.png" alt="PAC-01 — paso: PAC-01-step02-login_medico.png" data-gallery-id="PAC-01" data-idx="2" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/PAC-01-step03-_pacientes.png" alt="PAC-01 — paso: PAC-01-step03-_pacientes.png" data-gallery-id="PAC-01" data-idx="3" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/PAC-01-step04-assert_tabla_pacientes.png" alt="PAC-01 — paso: PAC-01-step04-assert_tabla_pacientes.png" data-gallery-id="PAC-01" data-idx="4" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/></div>
+</section>
+<section class="evidencia-caso" data-gallery-id="PAC-02" style="margin-bottom:28px;border:1px solid #e0e0e0;padding:16px;border-radius:6px">
+  <h2 style="margin-top:0;color:#1b5e20">PAC-02 — Abrir edición de paciente y volver</h2>
+  <h3 style="color:#1565c0;margin-top:0">Identificación y diseño</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Estado</td><td>Aprobado</td></tr>
+    <tr><td style="font-weight:bold">Caso de prueba (CP)</td><td>CP-10</td></tr>
+    <tr><td style="font-weight:bold">Criticidad</td><td>Media</td></tr>
+    <tr><td style="font-weight:bold">Feature Gherkin</td><td><code>pacientes.feature</code></td></tr>
+    <tr><td style="font-weight:bold">Precondición</td><td>Listado con pacientes.</td></tr>
+    <tr><td style="font-weight:bold">Objetivo de la prueba</td><td>Flujo abrir primer paciente en edición, validar formulario y regresar al listado.</td></tr>
+    <tr><td style="font-weight:bold">Datos de prueba</td><td>Primer registro del listado</td></tr>
+    <tr><td style="font-weight:bold">Duración</td><td>14351 ms</td></tr>
+  </table>
+  <h3 style="color:#1565c0">Resultados</h3>
+  <div style="background:#f5f9ff;border-left:4px solid #1565c0;padding:12px 16px;margin-bottom:16px">
+    <p style="margin:0"><strong>Qué se obtuvo:</strong> Pudo abrir la ficha de un paciente, editar y regresar al listado sin problemas.</p>
+  </div>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Resultado esperado</td><td>Formulario de edición visible; regreso al listado o cancelación OK.</td></tr>
+    <tr><td style="font-weight:bold">Resultado obtenido</td><td>La pantalla respondió como se esperaba en este caso de prueba.</td></tr>
+    <tr><td style="font-weight:bold">Criterio de aprobación</td><td>Formulario visible y acción volver/cancelar ejecutada.</td></tr>
+    <tr><td style="font-weight:bold">Evidencia captura final</td><td><code>PAC-02-passed.png</code></td></tr>
+    <tr><td style="font-weight:bold">Capturas por paso</td><td>6 archivo(s) en <code>steps/</code></td></tr>
+    
+  </table>
+  <h3>Ejecución (pasos)</h3>
+  <ul><li>aplicación disponible (hook @before abre URL base)</li><li>login medico</li><li>/pacientes</li><li>editar primer paciente</li><li>assert form paciente</li><li>volver listado pacientes</li></ul>
+  <p><strong>Captura final</strong> (clic para ampliar):<br/><img class="evidencia-thumb" src="PAC-02-passed.png" alt="PAC-02 — captura final" data-gallery-id="PAC-02" data-idx="0" title="Clic para ampliar" style="max-width:100%;max-height:360px;border:1px solid #ccc;cursor:pointer"/></p>
+  <div><strong>Capturas por paso:</strong><br/><img class="evidencia-thumb" src="steps/PAC-02-step01-aplicación_disponible_hook_before_abre_U.png" alt="PAC-02 — paso: PAC-02-step01-aplicación_disponible_hook_before_abre_U.png" data-gallery-id="PAC-02" data-idx="1" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/PAC-02-step02-login_medico.png" alt="PAC-02 — paso: PAC-02-step02-login_medico.png" data-gallery-id="PAC-02" data-idx="2" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/PAC-02-step03-_pacientes.png" alt="PAC-02 — paso: PAC-02-step03-_pacientes.png" data-gallery-id="PAC-02" data-idx="3" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/PAC-02-step04-editar_primer_paciente.png" alt="PAC-02 — paso: PAC-02-step04-editar_primer_paciente.png" data-gallery-id="PAC-02" data-idx="4" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/PAC-02-step05-assert_form_paciente.png" alt="PAC-02 — paso: PAC-02-step05-assert_form_paciente.png" data-gallery-id="PAC-02" data-idx="5" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/PAC-02-step06-volver_listado_pacientes.png" alt="PAC-02 — paso: PAC-02-step06-volver_listado_pacientes.png" data-gallery-id="PAC-02" data-idx="6" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/></div>
+</section>
+<section class="evidencia-caso" data-gallery-id="PAC-03" style="margin-bottom:28px;border:1px solid #e0e0e0;padding:16px;border-radius:6px">
+  <h2 style="margin-top:0;color:#1b5e20">PAC-03 — Registrar paciente sintético (CP-10 completo)</h2>
+  <h3 style="color:#1565c0;margin-top:0">Identificación y diseño</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Estado</td><td>Aprobado</td></tr>
+    <tr><td style="font-weight:bold">Caso de prueba (CP)</td><td>CP-10</td></tr>
+    <tr><td style="font-weight:bold">Criticidad</td><td>Media</td></tr>
+    <tr><td style="font-weight:bold">Feature Gherkin</td><td><code>pacientes.feature</code></td></tr>
+    <tr><td style="font-weight:bold">Precondición</td><td>Sesión médico.</td></tr>
+    <tr><td style="font-weight:bold">Objetivo de la prueba</td><td>Pestaña Registrar Paciente, formulario mínimo y confirmación en listado.</td></tr>
+    <tr><td style="font-weight:bold">Datos de prueba</td><td>Marcador CP10 Selenium; RUT/email únicos</td></tr>
+    <tr><td style="font-weight:bold">Duración</td><td>16417 ms</td></tr>
+  </table>
+  <h3 style="color:#1565c0">Resultados</h3>
+  <div style="background:#f5f9ff;border-left:4px solid #1565c0;padding:12px 16px;margin-bottom:16px">
+    <p style="margin:0"><strong>Qué se obtuvo:</strong> El médico registró un paciente sintético y apareció en el listado.</p>
+  </div>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Resultado esperado</td><td>Toast de éxito; fila con marcador CP10 Selenium visible.</td></tr>
+    <tr><td style="font-weight:bold">Resultado obtenido</td><td>La pantalla respondió como se esperaba en este caso de prueba.</td></tr>
+    <tr><td style="font-weight:bold">Criterio de aprobación</td><td>PAC-03 aprobado con datos únicos.</td></tr>
+    <tr><td style="font-weight:bold">Evidencia captura final</td><td><code>PAC-03-passed.png</code></td></tr>
+    <tr><td style="font-weight:bold">Capturas por paso</td><td>8 archivo(s) en <code>steps/</code></td></tr>
+    
+  </table>
+  <h3>Ejecución (pasos)</h3>
+  <ul><li>aplicación disponible (hook @before abre URL base)</li><li>login medico</li><li>/pacientes</li><li>tab registrar paciente</li><li>formulario paciente CP10 Selenium</li><li>enviar registro paciente</li><li>assert paciente creado</li><li>assert listado CP10 Selenium</li></ul>
+  <p><strong>Captura final</strong> (clic para ampliar):<br/><img class="evidencia-thumb" src="PAC-03-passed.png" alt="PAC-03 — captura final" data-gallery-id="PAC-03" data-idx="0" title="Clic para ampliar" style="max-width:100%;max-height:360px;border:1px solid #ccc;cursor:pointer"/></p>
+  <div><strong>Capturas por paso:</strong><br/><img class="evidencia-thumb" src="steps/PAC-03-step01-aplicación_disponible_hook_before_abre_U.png" alt="PAC-03 — paso: PAC-03-step01-aplicación_disponible_hook_before_abre_U.png" data-gallery-id="PAC-03" data-idx="1" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/PAC-03-step02-login_medico.png" alt="PAC-03 — paso: PAC-03-step02-login_medico.png" data-gallery-id="PAC-03" data-idx="2" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/PAC-03-step03-_pacientes.png" alt="PAC-03 — paso: PAC-03-step03-_pacientes.png" data-gallery-id="PAC-03" data-idx="3" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/PAC-03-step04-tab_registrar_paciente.png" alt="PAC-03 — paso: PAC-03-step04-tab_registrar_paciente.png" data-gallery-id="PAC-03" data-idx="4" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/PAC-03-step05-formulario_paciente_CP10_Selenium.png" alt="PAC-03 — paso: PAC-03-step05-formulario_paciente_CP10_Selenium.png" data-gallery-id="PAC-03" data-idx="5" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/PAC-03-step06-enviar_registro_paciente.png" alt="PAC-03 — paso: PAC-03-step06-enviar_registro_paciente.png" data-gallery-id="PAC-03" data-idx="6" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/PAC-03-step07-assert_paciente_creado.png" alt="PAC-03 — paso: PAC-03-step07-assert_paciente_creado.png" data-gallery-id="PAC-03" data-idx="7" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/PAC-03-step08-assert_listado_CP10_Selenium.png" alt="PAC-03 — paso: PAC-03-step08-assert_listado_CP10_Selenium.png" data-gallery-id="PAC-03" data-idx="8" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/></div>
+</section>
+<section class="evidencia-caso" data-gallery-id="RBAC-01" style="margin-bottom:28px;border:1px solid #e0e0e0;padding:16px;border-radius:6px">
+  <h2 style="margin-top:0;color:#1b5e20">RBAC-01 — Médico no ve panel admin de usuarios</h2>
+  <h3 style="color:#1565c0;margin-top:0">Identificación y diseño</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Estado</td><td>Aprobado</td></tr>
+    <tr><td style="font-weight:bold">Caso de prueba (CP)</td><td>CP-08</td></tr>
+    <tr><td style="font-weight:bold">Criticidad</td><td>Alta</td></tr>
+    <tr><td style="font-weight:bold">Feature Gherkin</td><td><code>rbac.feature</code></td></tr>
+    <tr><td style="font-weight:bold">Precondición</td><td>Sesión médico.</td></tr>
+    <tr><td style="font-weight:bold">Objetivo de la prueba</td><td>Navegación a /usuarios como médico no debe mostrar gestión admin LISTAR USUARIOS.</td></tr>
+    <tr><td style="font-weight:bold">Datos de prueba</td><td>Sesión medico; ruta /usuarios</td></tr>
+    <tr><td style="font-weight:bold">Duración</td><td>2826 ms</td></tr>
+  </table>
+  <h3 style="color:#1565c0">Resultados</h3>
+  <div style="background:#f5f9ff;border-left:4px solid #1565c0;padding:12px 16px;margin-bottom:16px">
+    <p style="margin:0"><strong>Qué se obtuvo:</strong> Como médico, al ir a usuarios no se mostró el panel de administración.</p>
+  </div>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Resultado esperado</td><td>No aparece «Gestión de Usuarios» + LISTAR USUARIOS como panel admin.</td></tr>
+    <tr><td style="font-weight:bold">Resultado obtenido</td><td>La pantalla respondió como se esperaba en este caso de prueba.</td></tr>
+    <tr><td style="font-weight:bold">Criterio de aprobación</td><td>Contenido de página sin panel de administración de usuarios.</td></tr>
+    <tr><td style="font-weight:bold">Evidencia captura final</td><td><code>RBAC-01-passed.png</code></td></tr>
+    <tr><td style="font-weight:bold">Capturas por paso</td><td>4 archivo(s) en <code>steps/</code></td></tr>
+    
+  </table>
+  <h3>Ejecución (pasos)</h3>
+  <ul><li>aplicación disponible (hook @before abre URL base)</li><li>login medico</li><li>ir a /usuarios</li><li>assert sin panel admin usuarios</li></ul>
+  <p><strong>Captura final</strong> (clic para ampliar):<br/><img class="evidencia-thumb" src="RBAC-01-passed.png" alt="RBAC-01 — captura final" data-gallery-id="RBAC-01" data-idx="0" title="Clic para ampliar" style="max-width:100%;max-height:360px;border:1px solid #ccc;cursor:pointer"/></p>
+  <div><strong>Capturas por paso:</strong><br/><img class="evidencia-thumb" src="steps/RBAC-01-step01-aplicación_disponible_hook_before_abre_U.png" alt="RBAC-01 — paso: RBAC-01-step01-aplicación_disponible_hook_before_abre_U.png" data-gallery-id="RBAC-01" data-idx="1" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/RBAC-01-step02-login_medico.png" alt="RBAC-01 — paso: RBAC-01-step02-login_medico.png" data-gallery-id="RBAC-01" data-idx="2" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/RBAC-01-step03-ir_a_usuarios.png" alt="RBAC-01 — paso: RBAC-01-step03-ir_a_usuarios.png" data-gallery-id="RBAC-01" data-idx="3" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/RBAC-01-step04-assert_sin_panel_admin_usuarios.png" alt="RBAC-01 — paso: RBAC-01-step04-assert_sin_panel_admin_usuarios.png" data-gallery-id="RBAC-01" data-idx="4" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/></div>
+</section>
+<section class="evidencia-caso" data-gallery-id="RBAC-02" style="margin-bottom:28px;border:1px solid #e0e0e0;padding:16px;border-radius:6px">
+  <h2 style="margin-top:0;color:#1b5e20">RBAC-02 — Admin lista usuarios del seed</h2>
+  <h3 style="color:#1565c0;margin-top:0">Identificación y diseño</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Estado</td><td>Aprobado</td></tr>
+    <tr><td style="font-weight:bold">Caso de prueba (CP)</td><td>CP-08</td></tr>
+    <tr><td style="font-weight:bold">Criticidad</td><td>Alta</td></tr>
+    <tr><td style="font-weight:bold">Feature Gherkin</td><td><code>rbac.feature</code></td></tr>
+    <tr><td style="font-weight:bold">Precondición</td><td>Sesión admin.</td></tr>
+    <tr><td style="font-weight:bold">Objetivo de la prueba</td><td>Usuario admin accede a /usuarios y visualiza filas seed (admin, médico, paciente).</td></tr>
+    <tr><td style="font-weight:bold">Datos de prueba</td><td>Sesión admin; ruta /usuarios</td></tr>
+    <tr><td style="font-weight:bold">Duración</td><td>3821 ms</td></tr>
+  </table>
+  <h3 style="color:#1565c0">Resultados</h3>
+  <div style="background:#f5f9ff;border-left:4px solid #1565c0;padding:12px 16px;margin-bottom:16px">
+    <p style="margin:0"><strong>Qué se obtuvo:</strong> Como admin, pudo ver el listado de usuarios del seed en la aplicación.</p>
+  </div>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Resultado esperado</td><td>Vista con gestión de usuarios y nombres admin, medico y/o paciente en tabla.</td></tr>
+    <tr><td style="font-weight:bold">Resultado obtenido</td><td>La pantalla respondió como se esperaba en este caso de prueba.</td></tr>
+    <tr><td style="font-weight:bold">Criterio de aprobación</td><td>Texto de página incluye gestión de usuarios y filas seed.</td></tr>
+    <tr><td style="font-weight:bold">Evidencia captura final</td><td><code>RBAC-02-passed.png</code></td></tr>
+    <tr><td style="font-weight:bold">Capturas por paso</td><td>4 archivo(s) en <code>steps/</code></td></tr>
+    
+  </table>
+  <h3>Ejecución (pasos)</h3>
+  <ul><li>aplicación disponible (hook @before abre URL base)</li><li>login admin</li><li>ir a /usuarios</li><li>assert lista usuarios seed</li></ul>
+  <p><strong>Captura final</strong> (clic para ampliar):<br/><img class="evidencia-thumb" src="RBAC-02-passed.png" alt="RBAC-02 — captura final" data-gallery-id="RBAC-02" data-idx="0" title="Clic para ampliar" style="max-width:100%;max-height:360px;border:1px solid #ccc;cursor:pointer"/></p>
+  <div><strong>Capturas por paso:</strong><br/><img class="evidencia-thumb" src="steps/RBAC-02-step01-aplicación_disponible_hook_before_abre_U.png" alt="RBAC-02 — paso: RBAC-02-step01-aplicación_disponible_hook_before_abre_U.png" data-gallery-id="RBAC-02" data-idx="1" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/RBAC-02-step02-login_admin.png" alt="RBAC-02 — paso: RBAC-02-step02-login_admin.png" data-gallery-id="RBAC-02" data-idx="2" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/RBAC-02-step03-ir_a_usuarios.png" alt="RBAC-02 — paso: RBAC-02-step03-ir_a_usuarios.png" data-gallery-id="RBAC-02" data-idx="3" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/RBAC-02-step04-assert_lista_usuarios_seed.png" alt="RBAC-02 — paso: RBAC-02-step04-assert_lista_usuarios_seed.png" data-gallery-id="RBAC-02" data-idx="4" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/></div>
+</section>
+<section class="evidencia-caso" data-gallery-id="RBAC-03" style="margin-bottom:28px;border:1px solid #e0e0e0;padding:16px;border-radius:6px">
+  <h2 style="margin-top:0;color:#1b5e20">RBAC-03 — Paciente: Mis Resultados sin menú admin</h2>
+  <h3 style="color:#1565c0;margin-top:0">Identificación y diseño</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Estado</td><td>Aprobado</td></tr>
+    <tr><td style="font-weight:bold">Caso de prueba (CP)</td><td>CP-12</td></tr>
+    <tr><td style="font-weight:bold">Criticidad</td><td>Media</td></tr>
+    <tr><td style="font-weight:bold">Feature Gherkin</td><td><code>rbac.feature</code></td></tr>
+    <tr><td style="font-weight:bold">Precondición</td><td>Sesión paciente.</td></tr>
+    <tr><td style="font-weight:bold">Objetivo de la prueba</td><td>Paciente ve resultados; no debe ver Auditoría ni Gestión de Usuarios.</td></tr>
+    <tr><td style="font-weight:bold">Datos de prueba</td><td>Sesión paciente</td></tr>
+    <tr><td style="font-weight:bold">Duración</td><td>1823 ms</td></tr>
+  </table>
+  <h3 style="color:#1565c0">Resultados</h3>
+  <div style="background:#f5f9ff;border-left:4px solid #1565c0;padding:12px 16px;margin-bottom:16px">
+    <p style="margin:0"><strong>Qué se obtuvo:</strong> Como paciente, ve sus resultados sin opciones de menú de administración.</p>
+  </div>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Resultado esperado</td><td>«Mis Resultados» o equivalente visible; sin Auditoría ni Gestión de Usuarios.</td></tr>
+    <tr><td style="font-weight:bold">Resultado obtenido</td><td>La pantalla respondió como se esperaba en este caso de prueba.</td></tr>
+    <tr><td style="font-weight:bold">Criterio de aprobación</td><td>Navegación acotada al rol paciente.</td></tr>
+    <tr><td style="font-weight:bold">Evidencia captura final</td><td><code>RBAC-03-passed.png</code></td></tr>
+    <tr><td style="font-weight:bold">Capturas por paso</td><td>3 archivo(s) en <code>steps/</code></td></tr>
+    
+  </table>
+  <h3>Ejecución (pasos)</h3>
+  <ul><li>aplicación disponible (hook @before abre URL base)</li><li>login paciente</li><li>assert nav paciente</li></ul>
+  <p><strong>Captura final</strong> (clic para ampliar):<br/><img class="evidencia-thumb" src="RBAC-03-passed.png" alt="RBAC-03 — captura final" data-gallery-id="RBAC-03" data-idx="0" title="Clic para ampliar" style="max-width:100%;max-height:360px;border:1px solid #ccc;cursor:pointer"/></p>
+  <div><strong>Capturas por paso:</strong><br/><img class="evidencia-thumb" src="steps/RBAC-03-step01-aplicación_disponible_hook_before_abre_U.png" alt="RBAC-03 — paso: RBAC-03-step01-aplicación_disponible_hook_before_abre_U.png" data-gallery-id="RBAC-03" data-idx="1" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/RBAC-03-step02-login_paciente.png" alt="RBAC-03 — paso: RBAC-03-step02-login_paciente.png" data-gallery-id="RBAC-03" data-idx="2" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/RBAC-03-step03-assert_nav_paciente.png" alt="RBAC-03 — paso: RBAC-03-step03-assert_nav_paciente.png" data-gallery-id="RBAC-03" data-idx="3" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/></div>
+</section>
+<section class="evidencia-caso" data-gallery-id="REG-01" style="margin-bottom:28px;border:1px solid #e0e0e0;padding:16px;border-radius:6px">
+  <h2 style="margin-top:0;color:#1b5e20">REG-01 — Registro de paciente e inicio de sesión</h2>
+  <h3 style="color:#1565c0;margin-top:0">Identificación y diseño</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Estado</td><td>Aprobado</td></tr>
+    <tr><td style="font-weight:bold">Caso de prueba (CP)</td><td>CP-09</td></tr>
+    <tr><td style="font-weight:bold">Criticidad</td><td></td></tr>
+    <tr><td style="font-weight:bold">Feature Gherkin</td><td><code>registro.feature</code></td></tr>
+    <tr><td style="font-weight:bold">Precondición</td><td></td></tr>
+    <tr><td style="font-weight:bold">Objetivo de la prueba</td><td>—</td></tr>
+    <tr><td style="font-weight:bold">Datos de prueba</td><td>—</td></tr>
+    <tr><td style="font-weight:bold">Duración</td><td>3814 ms</td></tr>
+  </table>
+  <h3 style="color:#1565c0">Resultados</h3>
+  <div style="background:#f5f9ff;border-left:4px solid #1565c0;padding:12px 16px;margin-bottom:16px">
+    <p style="margin:0"><strong>Qué se obtuvo:</strong> Un visitante se registró como paciente e inició sesión correctamente.</p>
+  </div>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Resultado esperado</td><td>—</td></tr>
+    <tr><td style="font-weight:bold">Resultado obtenido</td><td>La pantalla respondió como se esperaba en este caso de prueba.</td></tr>
+    <tr><td style="font-weight:bold">Criterio de aprobación</td><td>—</td></tr>
+    <tr><td style="font-weight:bold">Evidencia captura final</td><td><code>test_reg01_registro_exitoso_e_inicio_de_sesión-passed.png</code></td></tr>
+    <tr><td style="font-weight:bold">Capturas por paso</td><td>7 archivo(s) en <code>steps/</code></td></tr>
+    
+  </table>
+  <h3>Ejecución (pasos)</h3>
+  <ul><li>aplicación disponible (hook @before abre URL base)</li><li>/registro</li><li>registro usuario paciente.selenium.4981487</li><li>assert registro OK</li><li>login post-registro paciente.selenium.4981487</li><li>assert /home</li><li>assert rol Paciente</li></ul>
+  <p><strong>Captura final</strong> (clic para ampliar):<br/><img class="evidencia-thumb" src="test_reg01_registro_exitoso_e_inicio_de_sesión-passed.png" alt="REG-01 — captura final" data-gallery-id="REG-01" data-idx="0" title="Clic para ampliar" style="max-width:100%;max-height:360px;border:1px solid #ccc;cursor:pointer"/></p>
+  <div><strong>Capturas por paso:</strong><br/><img class="evidencia-thumb" src="steps/test_reg01_registro_exitoso_e_inicio_de_sesión-step01-aplicación_disponible_hook_before_abre_U.png" alt="REG-01 — paso: test_reg01_registro_exitoso_e_inicio_de_sesión-step01-aplicación_disponible_hook_before_abre_U.png" data-gallery-id="REG-01" data-idx="1" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/test_reg01_registro_exitoso_e_inicio_de_sesión-step02-_registro.png" alt="REG-01 — paso: test_reg01_registro_exitoso_e_inicio_de_sesión-step02-_registro.png" data-gallery-id="REG-01" data-idx="2" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/test_reg01_registro_exitoso_e_inicio_de_sesión-step03-registro_usuario_paciente_selenium_49814.png" alt="REG-01 — paso: test_reg01_registro_exitoso_e_inicio_de_sesión-step03-registro_usuario_paciente_selenium_49814.png" data-gallery-id="REG-01" data-idx="3" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/test_reg01_registro_exitoso_e_inicio_de_sesión-step04-assert_registro_OK.png" alt="REG-01 — paso: test_reg01_registro_exitoso_e_inicio_de_sesión-step04-assert_registro_OK.png" data-gallery-id="REG-01" data-idx="4" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/test_reg01_registro_exitoso_e_inicio_de_sesión-step05-login_post-registro_paciente_selenium_49.png" alt="REG-01 — paso: test_reg01_registro_exitoso_e_inicio_de_sesión-step05-login_post-registro_paciente_selenium_49.png" data-gallery-id="REG-01" data-idx="5" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/test_reg01_registro_exitoso_e_inicio_de_sesión-step06-assert_home.png" alt="REG-01 — paso: test_reg01_registro_exitoso_e_inicio_de_sesión-step06-assert_home.png" data-gallery-id="REG-01" data-idx="6" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/test_reg01_registro_exitoso_e_inicio_de_sesión-step07-assert_rol_Paciente.png" alt="REG-01 — paso: test_reg01_registro_exitoso_e_inicio_de_sesión-step07-assert_rol_Paciente.png" data-gallery-id="REG-01" data-idx="7" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/></div>
+</section>
+<section class="evidencia-caso" data-gallery-id="RES-01" style="margin-bottom:28px;border:1px solid #e0e0e0;padding:16px;border-radius:6px">
+  <h2 style="margin-top:0;color:#1b5e20">RES-01 — Vista Mis Resultados del paciente</h2>
+  <h3 style="color:#1565c0;margin-top:0">Identificación y diseño</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Estado</td><td>Aprobado</td></tr>
+    <tr><td style="font-weight:bold">Caso de prueba (CP)</td><td>CP-12</td></tr>
+    <tr><td style="font-weight:bold">Criticidad</td><td>Media</td></tr>
+    <tr><td style="font-weight:bold">Feature Gherkin</td><td><code>resultados.feature</code></td></tr>
+    <tr><td style="font-weight:bold">Precondición</td><td>Sesión paciente.</td></tr>
+    <tr><td style="font-weight:bold">Objetivo de la prueba</td><td>Paciente accede a /mis-resultados con vista válida o empty state aceptable.</td></tr>
+    <tr><td style="font-weight:bold">Datos de prueba</td><td>Sesión paciente; /mis-resultados</td></tr>
+    <tr><td style="font-weight:bold">Duración</td><td>3061 ms</td></tr>
+  </table>
+  <h3 style="color:#1565c0">Resultados</h3>
+  <div style="background:#f5f9ff;border-left:4px solid #1565c0;padding:12px 16px;margin-bottom:16px">
+    <p style="margin:0"><strong>Qué se obtuvo:</strong> El paciente entró a «Mis resultados» y la vista respondió correctamente.</p>
+  </div>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px">
+    <tr><td style="width:180px;font-weight:bold">Resultado esperado</td><td>Vista de resultados del paciente renderizada (datos o estado vacío válido).</td></tr>
+    <tr><td style="font-weight:bold">Resultado obtenido</td><td>La pantalla respondió como se esperaba en este caso de prueba.</td></tr>
+    <tr><td style="font-weight:bold">Criterio de aprobación</td><td>assert_patient_results_view sin error.</td></tr>
+    <tr><td style="font-weight:bold">Evidencia captura final</td><td><code>RES-01-passed.png</code></td></tr>
+    <tr><td style="font-weight:bold">Capturas por paso</td><td>4 archivo(s) en <code>steps/</code></td></tr>
+    
+  </table>
+  <h3>Ejecución (pasos)</h3>
+  <ul><li>aplicación disponible (hook @before abre URL base)</li><li>login paciente</li><li>/mis-resultados</li><li>assert mis resultados</li></ul>
+  <p><strong>Captura final</strong> (clic para ampliar):<br/><img class="evidencia-thumb" src="RES-01-passed.png" alt="RES-01 — captura final" data-gallery-id="RES-01" data-idx="0" title="Clic para ampliar" style="max-width:100%;max-height:360px;border:1px solid #ccc;cursor:pointer"/></p>
+  <div><strong>Capturas por paso:</strong><br/><img class="evidencia-thumb" src="steps/RES-01-step01-aplicación_disponible_hook_before_abre_U.png" alt="RES-01 — paso: RES-01-step01-aplicación_disponible_hook_before_abre_U.png" data-gallery-id="RES-01" data-idx="1" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/RES-01-step02-login_paciente.png" alt="RES-01 — paso: RES-01-step02-login_paciente.png" data-gallery-id="RES-01" data-idx="2" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/RES-01-step03-_mis-resultados.png" alt="RES-01 — paso: RES-01-step03-_mis-resultados.png" data-gallery-id="RES-01" data-idx="3" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/><img class="evidencia-thumb" src="steps/RES-01-step04-assert_mis_resultados.png" alt="RES-01 — paso: RES-01-step04-assert_mis_resultados.png" data-gallery-id="RES-01" data-idx="4" title="Clic para ampliar" style="max-width:140px;margin:4px;border:1px solid #ddd;cursor:pointer"/></div>
+</section>
+<p style="margin-top:32px;font-size:0.9rem;color:#555">
+Exporte este archivo a PDF desde el navegador (Imprimir → Guardar como PDF) para anexarlo al informe EP5.
+Archivo Markdown hermano: <code>EV56-11-REPORTE_DETALLADO.md</code>.
+Clic en una captura para ampliar; el carrusel (← →) recorre solo las imágenes de ese escenario (103 capturas en total).
+</p>
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Visor de evidencias">
+  <button type="button" class="lb-btn lb-close" id="lb-close" title="Cerrar (Esc)">×</button>
+  <button type="button" class="lb-btn lb-prev" id="lb-prev" title="Anterior">‹</button>
+  <button type="button" class="lb-btn lb-next" id="lb-next" title="Siguiente">›</button>
+  <img id="lb-img" src="" alt="Evidencia ampliada"/>
+  <p class="lb-caption" id="lb-caption"></p>
+  <p class="lb-counter" id="lb-counter"></p>
+</div>
+<script type="application/json" id="galleries-data">{"AUTH-01": [{"src": "AUTH-01-passed.png", "caption": "AUTH-01 — captura final"}, {"src": "steps/AUTH-01-step01-aplicación_disponible_hook_before_abre_U.png", "caption": "AUTH-01 — paso: AUTH-01-step01-aplicación_disponible_hook_before_abre_U.png"}, {"src": "steps/AUTH-01-step02-intentar_login_usuarioinvalido.png", "caption": "AUTH-01 — paso: AUTH-01-step02-intentar_login_usuarioinvalido.png"}, {"src": "steps/AUTH-01-step03-assert_login.png", "caption": "AUTH-01 — paso: AUTH-01-step03-assert_login.png"}, {"src": "steps/AUTH-01-step04-assert_mensaje_credenciales.png", "caption": "AUTH-01 — paso: AUTH-01-step04-assert_mensaje_credenciales.png"}], "AUTH-02": [{"src": "AUTH-02-passed.png", "caption": "AUTH-02 — captura final"}, {"src": "steps/AUTH-02-step01-aplicación_disponible_hook_before_abre_U.png", "caption": "AUTH-02 — paso: AUTH-02-step01-aplicación_disponible_hook_before_abre_U.png"}, {"src": "steps/AUTH-02-step02-login_esperando_home_medico.png", "caption": "AUTH-02 — paso: AUTH-02-step02-login_esperando_home_medico.png"}, {"src": "steps/AUTH-02-step03-assert_home.png", "caption": "AUTH-02 — paso: AUTH-02-step03-assert_home.png"}, {"src": "steps/AUTH-02-step04-assert_rol_Medico.png", "caption": "AUTH-02 — paso: AUTH-02-step04-assert_rol_Medico.png"}], "AUTH-03": [{"src": "AUTH-03-passed.png", "caption": "AUTH-03 — captura final"}, {"src": "steps/AUTH-03-step01-aplicación_disponible_hook_before_abre_U.png", "caption": "AUTH-03 — paso: AUTH-03-step01-aplicación_disponible_hook_before_abre_U.png"}, {"src": "steps/AUTH-03-step02-login_medico.png", "caption": "AUTH-03 — paso: AUTH-03-step02-login_medico.png"}, {"src": "steps/AUTH-03-step03-cerrar_sesión.png", "caption": "AUTH-03 — paso: AUTH-03-step03-cerrar_sesión.png"}, {"src": "steps/AUTH-03-step04-assert_login.png", "caption": "AUTH-03 — paso: AUTH-03-step04-assert_login.png"}], "AUTH-05-médico": [{"src": "AUTH-05-passed.png", "caption": "AUTH-05 (médico) — captura final"}, {"src": "steps/AUTH-05-step01-aplicación_disponible_hook_before_abre_U.png", "caption": "AUTH-05 (médico) — paso: AUTH-05-step01-aplicación_disponible_hook_before_abre_U.png"}, {"src": "steps/AUTH-05-step02-login_esperando_home_medico.png", "caption": "AUTH-05 (médico) — paso: AUTH-05-step02-login_esperando_home_medico.png"}, {"src": "steps/AUTH-05-step03-assert_home.png", "caption": "AUTH-05 (médico) — paso: AUTH-05-step03-assert_home.png"}, {"src": "steps/AUTH-05-step04-assert_rol_Medico.png", "caption": "AUTH-05 (médico) — paso: AUTH-05-step04-assert_rol_Medico.png"}], "AUTH-05-administrador": [{"src": "AUTH-05-passed.png", "caption": "AUTH-05 (administrador) — captura final"}, {"src": "steps/AUTH-05-step01-aplicación_disponible_hook_before_abre_U.png", "caption": "AUTH-05 (administrador) — paso: AUTH-05-step01-aplicación_disponible_hook_before_abre_U.png"}, {"src": "steps/AUTH-05-step02-login_esperando_home_admin.png", "caption": "AUTH-05 (administrador) — paso: AUTH-05-step02-login_esperando_home_admin.png"}, {"src": "steps/AUTH-05-step03-assert_home.png", "caption": "AUTH-05 (administrador) — paso: AUTH-05-step03-assert_home.png"}, {"src": "steps/AUTH-05-step04-assert_rol_Admin.png", "caption": "AUTH-05 (administrador) — paso: AUTH-05-step04-assert_rol_Admin.png"}], "AUTH-05-paciente": [{"src": "AUTH-05-passed.png", "caption": "AUTH-05 (paciente) — captura final"}, {"src": "steps/AUTH-05-step01-aplicación_disponible_hook_before_abre_U.png", "caption": "AUTH-05 (paciente) — paso: AUTH-05-step01-aplicación_disponible_hook_before_abre_U.png"}, {"src": "steps/AUTH-05-step02-login_esperando_home_paciente.png", "caption": "AUTH-05 (paciente) — paso: AUTH-05-step02-login_esperando_home_paciente.png"}, {"src": "steps/AUTH-05-step03-assert_home.png", "caption": "AUTH-05 (paciente) — paso: AUTH-05-step03-assert_home.png"}, {"src": "steps/AUTH-05-step04-assert_rol_Paciente.png", "caption": "AUTH-05 (paciente) — paso: AUTH-05-step04-assert_rol_Paciente.png"}], "EXA-01": [{"src": "EXA-01-passed.png", "caption": "EXA-01 — captura final"}, {"src": "steps/EXA-01-step01-aplicación_disponible_hook_before_abre_U.png", "caption": "EXA-01 — paso: EXA-01-step01-aplicación_disponible_hook_before_abre_U.png"}, {"src": "steps/EXA-01-step02-login_medico.png", "caption": "EXA-01 — paso: EXA-01-step02-login_medico.png"}, {"src": "steps/EXA-01-step03-_examenes.png", "caption": "EXA-01 — paso: EXA-01-step03-_examenes.png"}, {"src": "steps/EXA-01-step04-assert_listado_examenes.png", "caption": "EXA-01 — paso: EXA-01-step04-assert_listado_examenes.png"}, {"src": "steps/EXA-01-step05-editar_primer_examen.png", "caption": "EXA-01 — paso: EXA-01-step05-editar_primer_examen.png"}, {"src": "steps/EXA-01-step06-assert_form_examen.png", "caption": "EXA-01 — paso: EXA-01-step06-assert_form_examen.png"}], "EXA-02": [{"src": "EXA-02-passed.png", "caption": "EXA-02 — captura final"}, {"src": "steps/EXA-02-step01-aplicación_disponible_hook_before_abre_U.png", "caption": "EXA-02 — paso: EXA-02-step01-aplicación_disponible_hook_before_abre_U.png"}, {"src": "steps/EXA-02-step02-login_medico.png", "caption": "EXA-02 — paso: EXA-02-step02-login_medico.png"}, {"src": "steps/EXA-02-step03-_examenes.png", "caption": "EXA-02 — paso: EXA-02-step03-_examenes.png"}, {"src": "steps/EXA-02-step04-editar_primer_examen.png", "caption": "EXA-02 — paso: EXA-02-step04-editar_primer_examen.png"}, {"src": "steps/EXA-02-step05-observaciones_Selenium_CP-11_auto_Gherki.png", "caption": "EXA-02 — paso: EXA-02-step05-observaciones_Selenium_CP-11_auto_Gherki.png"}, {"src": "steps/EXA-02-step06-guardar_examen.png", "caption": "EXA-02 — paso: EXA-02-step06-guardar_examen.png"}, {"src": "steps/EXA-02-step07-assert_guardado_examen.png", "caption": "EXA-02 — paso: EXA-02-step07-assert_guardado_examen.png"}], "EXA-04": [{"src": "EXA-04-passed.png", "caption": "EXA-04 — captura final"}, {"src": "steps/EXA-04-step01-aplicación_disponible_hook_before_abre_U.png", "caption": "EXA-04 — paso: EXA-04-step01-aplicación_disponible_hook_before_abre_U.png"}, {"src": "steps/EXA-04-step02-login_admin.png", "caption": "EXA-04 — paso: EXA-04-step02-login_admin.png"}, {"src": "steps/EXA-04-step03-_examenes.png", "caption": "EXA-04 — paso: EXA-04-step03-_examenes.png"}, {"src": "steps/EXA-04-step04-tab_nuevo_examen.png", "caption": "EXA-04 — paso: EXA-04-step04-tab_nuevo_examen.png"}, {"src": "steps/EXA-04-step05-crear_examen_SELENIUM-EXA-04-4881707.png", "caption": "EXA-04 — paso: EXA-04-step05-crear_examen_SELENIUM-EXA-04-4881707.png"}, {"src": "steps/EXA-04-step06-listar_examenes.png", "caption": "EXA-04 — paso: EXA-04-step06-listar_examenes.png"}, {"src": "steps/EXA-04-step07-eliminar_solicitud_SELENIUM-EXA-04-48817.png", "caption": "EXA-04 — paso: EXA-04-step07-eliminar_solicitud_SELENIUM-EXA-04-48817.png"}, {"src": "steps/EXA-04-step08-confirmar_eliminación.png", "caption": "EXA-04 — paso: EXA-04-step08-confirmar_eliminación.png"}, {"src": "steps/EXA-04-step09-assert_sin_SELENIUM-EXA-04-4881707.png", "caption": "EXA-04 — paso: EXA-04-step09-assert_sin_SELENIUM-EXA-04-4881707.png"}], "PAC-01": [{"src": "PAC-01-passed.png", "caption": "PAC-01 — captura final"}, {"src": "steps/PAC-01-step01-aplicación_disponible_hook_before_abre_U.png", "caption": "PAC-01 — paso: PAC-01-step01-aplicación_disponible_hook_before_abre_U.png"}, {"src": "steps/PAC-01-step02-login_medico.png", "caption": "PAC-01 — paso: PAC-01-step02-login_medico.png"}, {"src": "steps/PAC-01-step03-_pacientes.png", "caption": "PAC-01 — paso: PAC-01-step03-_pacientes.png"}, {"src": "steps/PAC-01-step04-assert_tabla_pacientes.png", "caption": "PAC-01 — paso: PAC-01-step04-assert_tabla_pacientes.png"}], "PAC-02": [{"src": "PAC-02-passed.png", "caption": "PAC-02 — captura final"}, {"src": "steps/PAC-02-step01-aplicación_disponible_hook_before_abre_U.png", "caption": "PAC-02 — paso: PAC-02-step01-aplicación_disponible_hook_before_abre_U.png"}, {"src": "steps/PAC-02-step02-login_medico.png", "caption": "PAC-02 — paso: PAC-02-step02-login_medico.png"}, {"src": "steps/PAC-02-step03-_pacientes.png", "caption": "PAC-02 — paso: PAC-02-step03-_pacientes.png"}, {"src": "steps/PAC-02-step04-editar_primer_paciente.png", "caption": "PAC-02 — paso: PAC-02-step04-editar_primer_paciente.png"}, {"src": "steps/PAC-02-step05-assert_form_paciente.png", "caption": "PAC-02 — paso: PAC-02-step05-assert_form_paciente.png"}, {"src": "steps/PAC-02-step06-volver_listado_pacientes.png", "caption": "PAC-02 — paso: PAC-02-step06-volver_listado_pacientes.png"}], "PAC-03": [{"src": "PAC-03-passed.png", "caption": "PAC-03 — captura final"}, {"src": "steps/PAC-03-step01-aplicación_disponible_hook_before_abre_U.png", "caption": "PAC-03 — paso: PAC-03-step01-aplicación_disponible_hook_before_abre_U.png"}, {"src": "steps/PAC-03-step02-login_medico.png", "caption": "PAC-03 — paso: PAC-03-step02-login_medico.png"}, {"src": "steps/PAC-03-step03-_pacientes.png", "caption": "PAC-03 — paso: PAC-03-step03-_pacientes.png"}, {"src": "steps/PAC-03-step04-tab_registrar_paciente.png", "caption": "PAC-03 — paso: PAC-03-step04-tab_registrar_paciente.png"}, {"src": "steps/PAC-03-step05-formulario_paciente_CP10_Selenium.png", "caption": "PAC-03 — paso: PAC-03-step05-formulario_paciente_CP10_Selenium.png"}, {"src": "steps/PAC-03-step06-enviar_registro_paciente.png", "caption": "PAC-03 — paso: PAC-03-step06-enviar_registro_paciente.png"}, {"src": "steps/PAC-03-step07-assert_paciente_creado.png", "caption": "PAC-03 — paso: PAC-03-step07-assert_paciente_creado.png"}, {"src": "steps/PAC-03-step08-assert_listado_CP10_Selenium.png", "caption": "PAC-03 — paso: PAC-03-step08-assert_listado_CP10_Selenium.png"}], "RBAC-01": [{"src": "RBAC-01-passed.png", "caption": "RBAC-01 — captura final"}, {"src": "steps/RBAC-01-step01-aplicación_disponible_hook_before_abre_U.png", "caption": "RBAC-01 — paso: RBAC-01-step01-aplicación_disponible_hook_before_abre_U.png"}, {"src": "steps/RBAC-01-step02-login_medico.png", "caption": "RBAC-01 — paso: RBAC-01-step02-login_medico.png"}, {"src": "steps/RBAC-01-step03-ir_a_usuarios.png", "caption": "RBAC-01 — paso: RBAC-01-step03-ir_a_usuarios.png"}, {"src": "steps/RBAC-01-step04-assert_sin_panel_admin_usuarios.png", "caption": "RBAC-01 — paso: RBAC-01-step04-assert_sin_panel_admin_usuarios.png"}], "RBAC-02": [{"src": "RBAC-02-passed.png", "caption": "RBAC-02 — captura final"}, {"src": "steps/RBAC-02-step01-aplicación_disponible_hook_before_abre_U.png", "caption": "RBAC-02 — paso: RBAC-02-step01-aplicación_disponible_hook_before_abre_U.png"}, {"src": "steps/RBAC-02-step02-login_admin.png", "caption": "RBAC-02 — paso: RBAC-02-step02-login_admin.png"}, {"src": "steps/RBAC-02-step03-ir_a_usuarios.png", "caption": "RBAC-02 — paso: RBAC-02-step03-ir_a_usuarios.png"}, {"src": "steps/RBAC-02-step04-assert_lista_usuarios_seed.png", "caption": "RBAC-02 — paso: RBAC-02-step04-assert_lista_usuarios_seed.png"}], "RBAC-03": [{"src": "RBAC-03-passed.png", "caption": "RBAC-03 — captura final"}, {"src": "steps/RBAC-03-step01-aplicación_disponible_hook_before_abre_U.png", "caption": "RBAC-03 — paso: RBAC-03-step01-aplicación_disponible_hook_before_abre_U.png"}, {"src": "steps/RBAC-03-step02-login_paciente.png", "caption": "RBAC-03 — paso: RBAC-03-step02-login_paciente.png"}, {"src": "steps/RBAC-03-step03-assert_nav_paciente.png", "caption": "RBAC-03 — paso: RBAC-03-step03-assert_nav_paciente.png"}], "REG-01": [{"src": "test_reg01_registro_exitoso_e_inicio_de_sesión-passed.png", "caption": "REG-01 — captura final"}, {"src": "steps/test_reg01_registro_exitoso_e_inicio_de_sesión-step01-aplicación_disponible_hook_before_abre_U.png", "caption": "REG-01 — paso: test_reg01_registro_exitoso_e_inicio_de_sesión-step01-aplicación_disponible_hook_before_abre_U.png"}, {"src": "steps/test_reg01_registro_exitoso_e_inicio_de_sesión-step02-_registro.png", "caption": "REG-01 — paso: test_reg01_registro_exitoso_e_inicio_de_sesión-step02-_registro.png"}, {"src": "steps/test_reg01_registro_exitoso_e_inicio_de_sesión-step03-registro_usuario_paciente_selenium_49814.png", "caption": "REG-01 — paso: test_reg01_registro_exitoso_e_inicio_de_sesión-step03-registro_usuario_paciente_selenium_49814.png"}, {"src": "steps/test_reg01_registro_exitoso_e_inicio_de_sesión-step04-assert_registro_OK.png", "caption": "REG-01 — paso: test_reg01_registro_exitoso_e_inicio_de_sesión-step04-assert_registro_OK.png"}, {"src": "steps/test_reg01_registro_exitoso_e_inicio_de_sesión-step05-login_post-registro_paciente_selenium_49.png", "caption": "REG-01 — paso: test_reg01_registro_exitoso_e_inicio_de_sesión-step05-login_post-registro_paciente_selenium_49.png"}, {"src": "steps/test_reg01_registro_exitoso_e_inicio_de_sesión-step06-assert_home.png", "caption": "REG-01 — paso: test_reg01_registro_exitoso_e_inicio_de_sesión-step06-assert_home.png"}, {"src": "steps/test_reg01_registro_exitoso_e_inicio_de_sesión-step07-assert_rol_Paciente.png", "caption": "REG-01 — paso: test_reg01_registro_exitoso_e_inicio_de_sesión-step07-assert_rol_Paciente.png"}], "RES-01": [{"src": "RES-01-passed.png", "caption": "RES-01 — captura final"}, {"src": "steps/RES-01-step01-aplicación_disponible_hook_before_abre_U.png", "caption": "RES-01 — paso: RES-01-step01-aplicación_disponible_hook_before_abre_U.png"}, {"src": "steps/RES-01-step02-login_paciente.png", "caption": "RES-01 — paso: RES-01-step02-login_paciente.png"}, {"src": "steps/RES-01-step03-_mis-resultados.png", "caption": "RES-01 — paso: RES-01-step03-_mis-resultados.png"}, {"src": "steps/RES-01-step04-assert_mis_resultados.png", "caption": "RES-01 — paso: RES-01-step04-assert_mis_resultados.png"}]}</script>
+<script>
+(function () {
+  const GALLERIES = JSON.parse(document.getElementById('galleries-data').textContent);
+  const box = document.getElementById('lightbox');
+  const img = document.getElementById('lb-img');
+  const cap = document.getElementById('lb-caption');
+  const ctr = document.getElementById('lb-counter');
+  const btnPrev = document.getElementById('lb-prev');
+  const btnNext = document.getElementById('lb-next');
+  let active = [];
+  let cur = 0;
+  function setNavVisible(on) {
+    const disp = on ? '' : 'none';
+    btnPrev.style.display = disp;
+    btnNext.style.display = disp;
+  }
+  function show(i) {
+    if (!active.length) return;
+    cur = (i + active.length) % active.length;
+    const item = active[cur];
+    img.src = item.src;
+    img.alt = item.caption;
+    cap.textContent = item.caption;
+    ctr.textContent = (cur + 1) + ' / ' + active.length + ' (este escenario)';
+    setNavVisible(active.length > 1);
+  }
+  function open(galleryId, i) {
+    active = GALLERIES[galleryId] || [];
+    if (!active.length) return;
+    show(i);
+    box.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    box.classList.remove('open');
+    document.body.style.overflow = '';
+    img.src = '';
+    active = [];
+  }
+  document.querySelectorAll('.evidencia-thumb').forEach(function (el) {
+    el.addEventListener('click', function () {
+      const gid = el.getAttribute('data-gallery-id');
+      const idx = parseInt(el.getAttribute('data-idx'), 10);
+      open(gid, idx);
+    });
+  });
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function () { show(cur - 1); });
+  document.getElementById('lb-next').addEventListener('click', function () { show(cur + 1); });
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!box.classList.contains('open') || !active.length) return;
+    if (e.key === 'Escape') close();
+    if (active.length > 1 && e.key === 'ArrowLeft') show(cur - 1);
+    if (active.length > 1 && e.key === 'ArrowRight') show(cur + 1);
+  });
+})();
+</script>
+</body></html>

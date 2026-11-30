@@ -1,30 +1,22 @@
-const express = require('express');
-const { pool } = require('../db');
-const jwt = require('jsonwebtoken');
-const { sendInternalError } = require('../utils/httpErrors');
+const express = require("express");
+const { sendInternalError } = require("../utils/httpErrors");
+
+const { pool } = require("../db");
+const { authenticateJWT, authorizeRoles } = require("../middleware/authenticate");
+
 const router = express.Router();
-const JWT_SECRET = process.env.JWT_SECRET || 'inseguro';
 
-function getUserFromAuthHeader(req) {
-  const auth = req.headers.authorization || '';
-  if (!auth.startsWith('Bearer ')) return null;
-  try {
-    const token = auth.substring(7);
-    return jwt.verify(token, JWT_SECRET);
-  } catch {
-    return null;
-  }
-}
-
-router.post('/', async (req, res) => {
+router.post("/", authenticateJWT, authorizeRoles(["admin"]), async (req, res) => {
   const { nombre } = req.body;
   try {
-    const result = await pool.query('INSERT INTO roles (nombre) VALUES ($1) RETURNING *', [nombre]);
+    const result = await pool.query(
+      "INSERT INTO roles (nombre) VALUES ($1) RETURNING *",
+      [nombre]
+    );
 
-    const authUser = getUserFromAuthHeader(req);
-    await pool.query('INSERT INTO auditoria (usuario_id, accion) VALUES ($1, $2)', [
-      authUser?.nombreUsuario || null,
-      `ROLES_CREAR: creó rol ${nombre}`,
+    await pool.query("INSERT INTO auditoria (usuario_id, accion) VALUES ($1, $2)", [
+      req.authUser?.usuarioId || null,
+      `ROLES_CREAR: cre? rol ${nombre}`,
     ]);
 
     res.status(201).json(result.rows[0]);
@@ -33,35 +25,37 @@ router.post('/', async (req, res) => {
   }
 });
 
-router.get('/', async (req, res) => {
+router.get("/", authenticateJWT, authorizeRoles(["admin"]), async (req, res) => {
   try {
-    const result = await pool.query('SELECT * FROM roles ORDER BY id DESC');
+    const result = await pool.query("SELECT * FROM roles ORDER BY id DESC");
     res.json(result.rows);
   } catch (err) {
     sendInternalError(res, err, 'Error al listar roles');
   }
 });
 
-router.get('/:id', async (req, res) => {
+router.get("/:id", authenticateJWT, authorizeRoles(["admin"]), async (req, res) => {
   try {
-    const result = await pool.query('SELECT * FROM roles WHERE id=$1', [req.params.id]);
-    if (result.rows.length === 0) return res.status(404).json({ error: 'No encontrado' });
+    const result = await pool.query("SELECT * FROM roles WHERE id=$1", [req.params.id]);
+    if (result.rows.length === 0) return res.status(404).json({ error: "No encontrado" });
     res.json(result.rows[0]);
   } catch (err) {
     sendInternalError(res, err, 'Error al obtener rol');
   }
 });
 
-router.put('/:id', async (req, res) => {
+router.put("/:id", authenticateJWT, authorizeRoles(["admin"]), async (req, res) => {
   const { nombre } = req.body;
   try {
-    const result = await pool.query('UPDATE roles SET nombre=$1 WHERE id=$2 RETURNING *', [nombre, req.params.id]);
-    if (result.rows.length === 0) return res.status(404).json({ error: 'No encontrado' });
+    const result = await pool.query(
+      "UPDATE roles SET nombre=$1 WHERE id=$2 RETURNING *",
+      [nombre, req.params.id]
+    );
+    if (result.rows.length === 0) return res.status(404).json({ error: "No encontrado" });
 
-    const authUser = getUserFromAuthHeader(req);
-    await pool.query('INSERT INTO auditoria (usuario_id, accion) VALUES ($1, $2)', [
-      authUser?.nombreUsuario || null,
-      `ROLES_ACTUALIZAR: actualizó rol ID ${req.params.id}`,
+    await pool.query("INSERT INTO auditoria (usuario_id, accion) VALUES ($1, $2)", [
+      req.authUser?.usuarioId || null,
+      `ROLES_ACTUALIZAR: actualiz? rol ID ${req.params.id}`,
     ]);
 
     res.json(result.rows[0]);
@@ -70,15 +64,14 @@ router.put('/:id', async (req, res) => {
   }
 });
 
-router.delete('/:id', async (req, res) => {
+router.delete("/:id", authenticateJWT, authorizeRoles(["admin"]), async (req, res) => {
   try {
-    const result = await pool.query('DELETE FROM roles WHERE id=$1 RETURNING *', [req.params.id]);
-    if (result.rows.length === 0) return res.status(404).json({ error: 'No encontrado' });
+    const result = await pool.query("DELETE FROM roles WHERE id=$1 RETURNING *", [req.params.id]);
+    if (result.rows.length === 0) return res.status(404).json({ error: "No encontrado" });
 
-    const authUser = getUserFromAuthHeader(req);
-    await pool.query('INSERT INTO auditoria (usuario_id, accion) VALUES ($1, $2)', [
-      authUser?.nombreUsuario || null,
-      `ROLES_ELIMINAR: eliminó rol ID ${req.params.id}`,
+    await pool.query("INSERT INTO auditoria (usuario_id, accion) VALUES ($1, $2)", [
+      req.authUser?.usuarioId || null,
+      `ROLES_ELIMINAR: elimin? rol ID ${req.params.id}`,
     ]);
 
     res.json({ deleted: true });
@@ -88,5 +81,3 @@ router.delete('/:id', async (req, res) => {
 });
 
 module.exports = router;
-
-

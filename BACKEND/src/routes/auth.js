@@ -1,14 +1,29 @@
 const express = require("express");
+const bcrypt = require("bcrypt");
+const crypto = require("crypto");
 const jwt = require("jsonwebtoken");
+
 const { pool } = require("../db");
+const { getJwtSecret } = require("../config/jwt");
+const {
+  authenticateJWT,
+  extractBearerToken,
+  getUserRoles,
+  hashToken,
+} = require("../middleware/authenticate");
+const {
+  loginRateLimit,
+  registerLoginFailure,
+  registerLoginSuccess,
+} = require("../middleware/loginRateLimit");
 const validate = require("../middleware/validate");
 const { loginSchema, registerSchema } = require("../validations/auth");
 const { normalizeRut } = require("../utils/rut");
+
 const { sendInternalError } = require("../utils/httpErrors");
 const router = express.Router();
-const JWT_SECRET = process.env.JWT_SECRET || "inseguro";
 
-router.post("/login", validate(loginSchema), async (req, res) => {
+router.post("/login", loginRateLimit, validate(loginSchema), async (req, res) => {
   const { nombre_usuario, password } = req.body;
   try {
     const result = await pool.query(
@@ -16,48 +31,55 @@ router.post("/login", validate(loginSchema), async (req, res) => {
       [nombre_usuario]
     );
     if (result.rows.length === 0) {
-      return res.status(401).json({ error: "Credenciales inválidas" });
-    }
-    const user = result.rows[0];
-    if (user.contrasena !== password) {
-      return res.status(401).json({ error: "Credenciales inválidas" });
+      registerLoginFailure(req.loginRateLimitKey);
+      return res.status(401).json({ error: "Credenciales inv?lidas" });
     }
 
-    // Obtener roles del usuario
+    const user = result.rows[0];
+    const isValid = await bcrypt.compare(password, user.contrasena);
+    if (!isValid) {
+      registerLoginFailure(req.loginRateLimitKey);
+      return res.status(401).json({ error: "Credenciales inv?lidas" });
+    }
+    registerLoginSuccess(req.loginRateLimitKey);
+
     const rolesResult = await pool.query(
-      `SELECT r.id, r.nombre 
+      `SELECT r.id, r.nombre
        FROM usuario_roles ur
        JOIN roles r ON r.id = ur.rol_id
        WHERE ur.usuario_id = $1`,
       [user.id]
     );
-    const roles = rolesResult.rows.map(r => ({ id: r.id, nombre: r.nombre }));
+    const roles = rolesResult.rows.map((r) => ({ id: r.id, nombre: r.nombre }));
     const rolNombre = roles.length > 0 ? roles[0].nombre : null;
     const rolId = roles.length > 0 ? roles[0].id : null;
+    const userRoles = await getUserRoles(user.id);
 
-    // Obtener paciente asociado si existe
     const pacienteResult = await pool.query(
       "SELECT id FROM pacientes WHERE usuario_id = $1",
       [user.id]
     );
-    const pacienteId = pacienteResult.rows.length > 0 ? pacienteResult.rows[0].id : null;
+    const pacienteId =
+      pacienteResult.rows.length > 0 ? pacienteResult.rows[0].id : null;
 
     const token = jwt.sign(
-      { 
-        usuarioId: user.id, 
+      {
+        usuarioId: user.id,
         nombreUsuario: user.nombre_usuario,
-        rolId: rolId,
-        rolNombre: rolNombre,
-        pacienteId: pacienteId,
-        roles: roles
+        rolId,
+        rolNombre,
+        pacienteId,
+        roles,
+        userRoles,
+        jti: crypto.randomUUID(),
       },
-      JWT_SECRET,
+      getJwtSecret(),
       { expiresIn: "2h" }
     );
 
     await pool.query(
       "INSERT INTO auditoria (usuario_id, accion) VALUES ($1, $2)",
-      [user.id, "LOGIN: usuario inició sesión"]
+      [user.id, "LOGIN: usuario inici? sesi?n"]
     );
 
     res.json({ token });
@@ -69,10 +91,8 @@ router.post("/login", validate(loginSchema), async (req, res) => {
 router.post("/registro", validate(registerSchema), async (req, res) => {
   const { nombre_usuario, password, correo, rut } = req.body;
   try {
-    // Normalizar RUT antes de procesar
     const normalizedRut = rut ? normalizeRut(rut) : null;
-    
-    // Verificar si el RUT ya existe en pacientes
+
     let pacienteExistente = null;
     if (normalizedRut) {
       const rutCheck = await pool.query(
@@ -81,7 +101,6 @@ router.post("/registro", validate(registerSchema), async (req, res) => {
       );
       if (rutCheck.rows.length > 0) {
         pacienteExistente = rutCheck.rows[0];
-        // Si el paciente ya tiene un usuario asociado, rechazar
         if (pacienteExistente.usuario_id) {
           return res.status(400).json({
             error: "RUT ya registrado",
@@ -91,7 +110,6 @@ router.post("/registro", validate(registerSchema), async (req, res) => {
       }
     }
 
-    // Verificar que el nombre de usuario y correo no estén duplicados
     const usuarioCheck = await pool.query(
       "SELECT id FROM usuarios WHERE nombre_usuario = $1 OR correo = $2",
       [nombre_usuario, correo]
@@ -99,18 +117,17 @@ router.post("/registro", validate(registerSchema), async (req, res) => {
     if (usuarioCheck.rows.length > 0) {
       return res.status(400).json({
         error: "Usuario o correo duplicado",
-        glosa: "El nombre de usuario o correo electrónico ya está en uso",
+        glosa: "El nombre de usuario o correo electr?nico ya est? en uso",
       });
     }
 
-    // Crear usuario
+    const hashedPassword = await bcrypt.hash(password, 10);
     const userResult = await pool.query(
       "INSERT INTO usuarios (nombre_usuario, contrasena, correo) VALUES ($1, $2, $3) RETURNING id, nombre_usuario, correo, created_at",
-      [nombre_usuario, password, correo]
+      [nombre_usuario, hashedPassword, correo]
     );
     const user = userResult.rows[0];
 
-    // Asignar rol de paciente
     const rolPacienteResult = await pool.query(
       "SELECT id FROM roles WHERE nombre = 'paciente'"
     );
@@ -121,16 +138,13 @@ router.post("/registro", validate(registerSchema), async (req, res) => {
       );
     }
 
-    // Si se proporciona RUT, crear o actualizar paciente
     if (normalizedRut) {
       if (pacienteExistente) {
-        // Actualizar paciente existente con usuario_id (ya verificado que no tiene usuario)
         await pool.query(
           "UPDATE pacientes SET usuario_id = $1 WHERE rut = $2",
           [user.id, normalizedRut]
         );
       } else {
-        // Crear paciente básico (se completará después)
         await pool.query(
           `INSERT INTO pacientes (rut, primer_nombre, apellido_paterno, email, fecha_nacimiento, sexo, usuario_id)
            VALUES ($1, $2, $3, $4, '2000-01-01', 'M', $5)`,
@@ -156,6 +170,35 @@ router.post("/registro", validate(registerSchema), async (req, res) => {
       });
     }
     sendInternalError(res, err, "Error al registrar");
+  }
+});
+
+router.post("/logout", authenticateJWT, async (req, res) => {
+  try {
+    const token = extractBearerToken(req);
+    const decoded = req.authUser;
+    const expDate = decoded?.exp
+      ? new Date(decoded.exp * 1000)
+      : new Date(Date.now() + 2 * 60 * 60 * 1000);
+
+    await pool.query("DELETE FROM token_revocados WHERE exp <= NOW()");
+    await pool.query(
+      `INSERT INTO token_revocados (token_hash, exp)
+       VALUES ($1, $2)
+       ON CONFLICT (token_hash) DO NOTHING`,
+      [hashToken(token), expDate]
+    );
+    await pool.query(
+      "INSERT INTO auditoria (usuario_id, accion) VALUES ($1, $2)",
+      [decoded?.usuarioId || null, "LOGOUT: usuario cerr? sesi?n"]
+    );
+    res.json({ message: "Sesi?n cerrada correctamente" });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({
+      error: "Error en logout",
+      glosa: err.message || err.toString(),
+    });
   }
 });
 

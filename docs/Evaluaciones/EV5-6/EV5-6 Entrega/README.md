@@ -8,7 +8,7 @@ Paquete de **planificación y repartición**. Cada integrante ejecuta lo suyo (c
 2. [`00_Backlog_Equipo.md`](./00_Backlog_Equipo.md) — tablero EV56-00…25, dependencias, DoD  
 3. [`CRONOGRAMA_29.md`](./CRONOGRAMA_29.md) — orden, prioridades y calendario hasta el domingo 29 (grabación)  
 4. Tu backlog personal:
-   - [Nicolás](./Nicolas/BACKLOG.md)
+   - [Nicolás](./Nicolas/BACKLOG.md) · [índice operativo + Gherkin/Selenium](./Nicolas/README.md)
    - [Ari](./Ari/BACKLOG.md)
    - [Skarlett](./Skarlett/BACKLOG.md)
    - [Ninna](./Ninna/BACKLOG.md)

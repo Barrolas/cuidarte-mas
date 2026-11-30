@@ -1,0 +1,2 @@
+﻿== JWT fallback hardcode check ==
+No hardcode JWT fallback found in BACKEND/src

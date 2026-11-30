@@ -1,5 +1,8 @@
 const yup = require("yup");
 
+const emptyStringToUndefined = (value, originalValue) =>
+  originalValue === "" ? undefined : value;
+
 const pacienteSchema = yup.object().shape({
   // Información personal
   rut: yup
@@ -34,6 +37,7 @@ const pacienteSchema = yup.object().shape({
     .optional(),
   estado_civil: yup
     .string()
+    .transform(emptyStringToUndefined)
     .oneOf(["soltero", "casado", "divorciado", "viudo", "union_libre"], "Estado civil inválido")
     .optional(),
   // Información de contacto
@@ -73,6 +77,7 @@ const pacienteSchema = yup.object().shape({
   // Información médica
   grupo_sanguineo: yup
     .string()
+    .transform(emptyStringToUndefined)
     .oneOf(["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"], "Grupo sanguíneo inválido")
     .optional(),
   alergias: yup

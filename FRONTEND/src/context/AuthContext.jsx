@@ -62,12 +62,20 @@ export default function AuthProvider({ children }) {
     }
   };
 
-  const logout = () => {
-    setToken(null);
-    setUser(null);
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-    // No eliminamos "role" porque ya no se guarda en localStorage
+  const logout = async () => {
+    try {
+      if (token) {
+        await api.post("/autenticacion/logout");
+      }
+    } catch (error) {
+      console.error("Error al cerrar sesi?n en servidor:", error);
+    } finally {
+      setToken(null);
+      setUser(null);
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      setAuthToken(null);
+    }
   };
 
   const value = useMemo(
