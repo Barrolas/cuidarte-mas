@@ -23,20 +23,20 @@ Las rutas de abajo son relativas a `docs/Evaluaciones/EV5-6/EV5-6 Entrega/Skarle
 
 Corrida del **27-nov-2026 ~22:00 America/Santiago** sobre `origin/dev` `5707693` (ya tiene INC-04, INC-05 e INC-06). Motor: SonarQube Community 26.11.0.134175.
 
-**Este no es el scan final post INC-01, INC-02 e INC-07:** esos merges de Nicolás **aún no están** en `dev` (lo confirmé en el código). Cuando entren, hay que volver a escanear antes de congelar G6 el sábado 28, si alcanzan.
+**Este sí es el scan final post INC-01, INC-02 e INC-07:** se corrió el 29-nov-2026 a las 23:33 America/Santiago sobre `origin/dev` `5f0f614` (PR #10–#12; Overall idéntico a `ee653c3`). Capturas y tabla: [`Evidencias/EV56-SonarFinal/`](./Evidencias/EV56-SonarFinal/TABLA_BEFORE_AFTER.md). Motor: SonarQube Community 26.11.0.134175, misma instancia local del 27-nov.
 
 Valores para **G6** (plantilla `Ninna/Planillas/EV56-22-KPIs.md`):
 
-| Métrica | Backend EV2 (20-oct) | Backend EV5-6 (27-nov, `5707693`) | Frontend EV2 (20-oct) | Frontend EV5-6 (27-nov, `5707693`) |
+| Métrica | Backend EV2 (20-oct) | Backend EV5-6 (29-nov, `5f0f614`) | Frontend EV2 (20-oct) | Frontend EV5-6 (29-nov, `5f0f614`) |
 |---------|----------------------|-----------------------------------|------------------------|------------------------------------|
 | Bugs | 0 | 0 | 14 | 14 |
 | Vulnerabilities | 4 | 2 | 0 | 0 |
 | Security Hotspots | 0 | 0 | 0 | 0 |
 | Code smells | 2 | 2 | 3 | 3 |
 | Security rating | E | E | A | A |
-| Fecha | Capturas EV2 Skarlett | 27-nov-2026 ~22:00 America/Santiago | Ídem EV2 | Ídem 27-nov |
+| Fecha | Capturas EV2 Skarlett | 29-nov-2026 23:33 America/Santiago (Overall = `ee653c3`) | Ídem EV2 | Ídem 29-nov |
 
-Lectura corta: el backend bajó de 4 a 2 vulnerabilidades (salieron las de CORS/Express ligadas a INC-05). Sigue **E** por el secreto en `db.js:6` (BLOCKER) y el límite de `multer` en `documentos.js:13` (MAJOR). El frontend no cambió. Quality Gate Passed en instancia fresca, **sin** condiciones de New Code; eso no certifica seguridad. Cobertura 0,0 % en ambos. Duplicación backend 25,1 % (era 25,8 %); frontend 7,8 %. LoC backend 2165; frontend 7877.
+Lectura corta: el backend bajó de 4 a 2 vulnerabilidades (salieron las de CORS/Express ligadas a INC-05 el 27-nov) y se mantuvo en 2 el 29-nov, en `5f0f614`. Sigue **E** por el secreto en `db.js:6` (BLOCKER) y el límite de `multer` en `documentos.js:28` (MAJOR; el 27-nov era `:13`). El frontend no cambió: 14 bugs, Security A. Overall el 29-nov es idéntico a `ee653c3`. Quality Gate del backend **Failed** solo por New Code (cobertura 0,0 % y duplicación 8,45 %; `new_violations = 0`); el 27-nov había dado Passed porque la instancia era fresca, sin periodo de New Code. Eso no certifica seguridad. Cobertura 0,0 % en ambos. Duplicación backend **18,8 %** (era 25,1 % el 27-nov y 25,8 % en EV2); frontend 7,8 %. LoC backend 2237; frontend 7891.
 
 Fuente EV2: `docs/Evaluaciones/EV2/EV2 Contexto/Entregables/capturas-sonar/`.
 
@@ -129,8 +129,8 @@ Frases listas, en español hablado, con tiempos: [`Guion/EV56-25-Guion-Skarlett.
 
 ## 6. Qué queda pendiente (no lo cierro yo)
 
-1. **Re-scan Sonar** cuando Nicolás mergee **INC-01, INC-02 e INC-07**, y actualizar G6 si eso ocurre antes del congelamiento del sábado 28.  
-2. Retest y bitácoras de Nicolás (INC-01, 02, 03, 07, 14; Selenium; SQLMap) y de Ari (JMeter 5000, ZAP, John post-bcrypt).  
+1. **Sonar final ya corrido** el 29-nov sobre `5f0f614` (ver `Evidencias/EV56-SonarFinal/`). Falta pasar las cifras a G6 / informe de Ninna. No hace falta volver a escanear salvo un fix nuevo de `db.js` o multer.  
+2. Residuales que el dictamen sigue dejando **No certificado**: `db.js:6`, `/files/documentos` público, laboratorio sin TLS. INC-01 con reservas (`users.js` sin bcrypt en el alta) e INC-02 parcial (`.env` trackeados). Retests de Nicolás ya están en su paquete; John post-bcrypt, si Ari lo tiene, se cruza aparte.  
 3. CP-06, CP-20 y CP-22 sin evidencia nueva.  
 4. Activar o no el `security.yml` (decisión de equipo; yo no hice push).  
 5. Wireshark de CP-14, si el equipo lo considera complemento (no está en este paquete).
