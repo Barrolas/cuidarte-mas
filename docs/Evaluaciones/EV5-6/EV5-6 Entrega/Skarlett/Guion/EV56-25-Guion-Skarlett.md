@@ -3,20 +3,20 @@
 **Alineado a:** [`../Ninna/Guion/EV56-25-Outline-EP6.md`](../../Ninna/Guion/EV56-25-Outline-EP6.md)  
 **Grabación objetivo:** domingo 29-nov-2026  
 **Duración de esta voz:** ~2:00 a 2:30 minutos (el total del equipo va en ≤ 10 min)  
-**Cifras:** corte 27-nov-2026, America/Santiago. Si Nicolás mergea INC-01, 02 y 07 y se vuelve a correr Sonar **antes** de congelar el sábado 28, actualizar solo la frase de vulnerabilidades del backend y el rating.
+**Cifras:** corte 29-nov-2026, America/Santiago, `origin/dev` `5f0f614` (Sonar final post PR #10–#12; Overall idéntico a `ee653c3`).
 
-Cada voz lleva al menos una captura real. Aquí: dashboard Sonar del 27-nov (lámina 9) y el diagrama CI/CD (lámina 10). Si faltara una cifra de otro integrante, no inventarla.
+Cada voz lleva al menos una captura real. Aquí: dashboard Sonar del 29-nov sobre `5f0f614` (lámina 9) y el diagrama CI/CD (lámina 10). Si faltara una cifra de otro integrante, no inventarla.
 
 ---
 
 ## Lámina 9 — Sonar delta + errores INC-06 + norma  
 **Quién habla:** Skarlett · **IE:** IE1 / IE3 · **Tiempo:** ~1:15 a 1:20
 
-**En pantalla:** tabla G6 (EV2 vs EV5-6) + captura `Evidencias/EV56-18/2026-11-27_sonar-be-dev-final.png`. Si cabe, un recorte de `Evidencias/EV56-20/cp17-rama-final.png`.
+**En pantalla:** tabla G6 (EV2 vs EV5-6) + captura `Evidencias/EV56-SonarFinal/2026-11-29_sonar-be-dev-5f0f614.png`. Si cabe, un recorte de `Evidencias/EV56-20/cp17-rama-final.png`.
 
-«Gracias. En análisis estático corrimos SonarQube Community sobre backend y frontend, siempre en localhost. El 20 de octubre el backend tenía cuatro vulnerabilidades y calificación E en seguridad, y el frontend catorce bugs, sin vulnerabilidades. El 27 de noviembre, ya con INC-04, INC-05 e INC-06 en `dev`, el Quality Gate volvió a aparecer en verde, el backend bajó de cuatro a **dos** vulnerabilidades y el frontend no se movió: siguen los catorce bugs y seguridad A. La calificación de seguridad del backend **sigue en E**, porque todavía hay un secreto de base de datos en el código y un aviso en la carga de documentos. Todavía faltan los merges de Nicolás de INC-01, INC-02 e INC-07, así que este no es el scan final.
+«Gracias. En análisis estático corrimos SonarQube Community sobre backend y frontend, siempre en localhost. El 20 de octubre el backend tenía cuatro vulnerabilidades y calificación E en seguridad, y el frontend catorce bugs, sin vulnerabilidades. El 27 de noviembre, ya con INC-04, INC-05 e INC-06 en `dev`, el backend bajó de cuatro a **dos** vulnerabilidades. El 29 de noviembre, con los merges de Nicolás y los ajustes de Ari ya en `dev`, volvimos a escanear el commit `5f0f614`: el backend sigue con **dos** vulnerabilidades y calificación **E**, y el frontend no se movió: catorce bugs y seguridad A. La E se debe al secreto de la base de datos en el código y al aviso en la carga de documentos. La duplicación del backend bajó de 25,1 a 18,8 por ciento. El Quality Gate de esta instancia quedó en rojo solo por cobertura 0 y duplicación en código nuevo, no por vulnerabilidades nuevas; un gate en verde tampoco certificaría el producto.
 
-Un Quality Gate en verde no significa un producto seguro. Sonar no nos detectó la fuga de errores de INC-06 ni la lógica de las contraseñas en claro. INC-06, que el inventario marca como Grave, sí lo cerramos en runtime: antes, cinco endpoints devolvían al cliente el error de PostgreSQL; después, con un helper común, responden HTTP 500 genérico, el detalle `22P02` queda solo en el log del servidor, y el caso de RUT duplicado sale como 400 controlado. Esa evidencia está en EV56-20.
+Un Quality Gate en verde no significa un producto seguro. Sonar no nos detectó la fuga de errores de INC-06 ni, al comienzo, las contraseñas en claro. Hoy el login ya compara con bcrypt, pero el secreto de la base sigue en el código y el dictamen se mantiene no certificado. INC-06, que el inventario marca como Grave, sí lo cerramos en runtime: antes, cinco endpoints devolvían al cliente el error de PostgreSQL; después, con un helper común, responden HTTP 500 genérico, el detalle `22P02` queda solo en el log del servidor, y el caso de RUT duplicado sale como 400 controlado. Esa evidencia está en EV56-20.
 
 En la norma, cruzamos DS 41 artículo 8, Ley 19.628 artículo 11 y Ley 20.584. CP-14 sigue fallido con reserva: el laboratorio corre en HTTP, aunque un proxy autofirmado en el puerto 3443 sí levantó TLS 1.2 y 1.3 con HSTS; lo dejamos para el 15 de diciembre. CP-16 también falla: no hay `pgcrypto` y los documentos se bajan sin token. En CP-18 el `pg_dump` tardó 216 milisegundos, el restore 190 —406 milisegundos en total— y los conteos calzaron, pero no hay backup automático ni retención a 15 años; eso queda para el 20 de diciembre.»
 
@@ -36,7 +36,7 @@ La idea es simple. En cada pull request se revisa que no viajen secretos, se hac
 ## Preguntas probables (ensayar en voz alta)
 
 1. **¿Por qué dicen que el Quality Gate no basta, si en `dev` apareció Passed?**  
-   «Porque el gate por defecto mira sobre todo el código nuevo. En una instancia fresca, el 25 y el 27 de noviembre, ni siquiera había condiciones de New Code y igual dio Passed, con el backend en E. El 25, en la rama del fix, el mismo gate dio ERROR con cero issues nuevos, solo por duplicación y por cobertura 0. Además Community no ve SQLi, XSS ni la fuga de `err.message`; por eso lo complementamos con CP-17, ZAP, SQLMap y Selenium.»
+   «Porque el gate por defecto mira sobre todo el código nuevo. En una instancia fresca, el 25 y el 27 de noviembre, ni siquiera había condiciones de New Code y igual dio Passed, con el backend en E. El 29, al reusar esa instancia, el gate del backend quedó Failed por cobertura 0 y duplicación en código nuevo, otra vez con cero issues nuevos. Además Community no ve SQLi, XSS ni la fuga de `err.message`; por eso lo complementamos con CP-17, ZAP, SQLMap y Selenium.»
 
 2. **En el diagrama, ¿qué pasa si falla un control? ¿ZAP ya corre en el pipeline?**  
    «Si falla el audit alto, el Quality Gate de código nuevo, Selenium o —cuando se automatice— una alerta alta de ZAP, se bloquea la promoción. ZAP hoy no está en el pipeline: lo corre Ari a mano. El diagrama lo deja como paso opcional nocturno, porque no vamos a mostrar un CI que no existe.»
