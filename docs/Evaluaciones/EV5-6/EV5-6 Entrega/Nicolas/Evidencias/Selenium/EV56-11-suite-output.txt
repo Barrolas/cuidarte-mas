@@ -3,7 +3,7 @@ REPORTE DE EJECUCION — SELENIUM GHERKIN (EV56-11)
 ========================================================================
 Proyecto:        Cuidarte+
 Responsable:     Nicolás Barra
-Fecha (local):   29-11-2026 12:09
+Fecha (local):   30-11-2026 13:15
 URL bajo prueba: http://localhost:3333
 
 --- RESUMEN ---
@@ -12,7 +12,7 @@ Aprobados:       17
 Fallidos:        0
 Omitidos:        0
 Tasa de exito:   100.0%
-Duracion:        2.38 min (142712 ms)
+Duracion:        1.24 min (74391 ms)
 
 --- DETALLE POR ESCENARIO ---
 
@@ -24,7 +24,7 @@ Duracion:        2.38 min (142712 ms)
    Resultado esperado:  URL contiene /login; mensaje visible con texto de credenciales inválidas; no se crea sesión válida en el cliente.
    Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
    Criterio aprobacion: Aserciones Gherkin en pantalla de login sin redirección a /home.
-   Duracion:            968 ms
+   Duracion:            1103 ms
    Pasos ejecutados:
      • aplicación disponible (hook @before abre URL base)
      • intentar login usuarioinvalido
@@ -41,7 +41,7 @@ Duracion:        2.38 min (142712 ms)
    Resultado esperado:  Redirección a /home; etiqueta de rol compatible con «Médico».
    Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
    Criterio aprobacion: URL /home y rol visible en layout.
-   Duracion:            1895 ms
+   Duracion:            2037 ms
    Pasos ejecutados:
      • aplicación disponible (hook @before abre URL base)
      • login esperando home medico
@@ -59,7 +59,7 @@ Duracion:        2.38 min (142712 ms)
    Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
    Criterio aprobacion: assert URL /login tras cerrar sesión en UI.
    Observacion:         No valida revocación JWT (ver REPORTE_CP07_API.md).
-   Duracion:            4307 ms
+   Duracion:            4551 ms
    Pasos ejecutados:
      • aplicación disponible (hook @before abre URL base)
      • login medico
@@ -76,7 +76,7 @@ Duracion:        2.38 min (142712 ms)
    Resultado esperado:  Para cada fila del esquema: /home y rol Admin, Médico o Paciente según usuario.
    Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
    Criterio aprobacion: Tres ejecuciones del esquema BDD (Examples) en verde.
-   Duracion:            1909 ms
+   Duracion:            2158 ms
    Pasos ejecutados:
      • aplicación disponible (hook @before abre URL base)
      • login esperando home medico
@@ -93,7 +93,7 @@ Duracion:        2.38 min (142712 ms)
    Resultado esperado:  Para cada fila del esquema: /home y rol Admin, Médico o Paciente según usuario.
    Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
    Criterio aprobacion: Tres ejecuciones del esquema BDD (Examples) en verde.
-   Duracion:            1968 ms
+   Duracion:            1941 ms
    Pasos ejecutados:
      • aplicación disponible (hook @before abre URL base)
      • login esperando home admin
@@ -110,7 +110,7 @@ Duracion:        2.38 min (142712 ms)
    Resultado esperado:  Para cada fila del esquema: /home y rol Admin, Médico o Paciente según usuario.
    Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
    Criterio aprobacion: Tres ejecuciones del esquema BDD (Examples) en verde.
-   Duracion:            2121 ms
+   Duracion:            1978 ms
    Pasos ejecutados:
      • aplicación disponible (hook @before abre URL base)
      • login esperando home paciente
@@ -127,7 +127,7 @@ Duracion:        2.38 min (142712 ms)
    Resultado esperado:  Listado listo; formulario de edición de examen abierto.
    Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
    Criterio aprobacion: assert_list_ready y assert_edit_form.
-   Duracion:            13548 ms
+   Duracion:            4457 ms
    Pasos ejecutados:
      • aplicación disponible (hook @before abre URL base)
      • login medico
@@ -146,7 +146,7 @@ Duracion:        2.38 min (142712 ms)
    Resultado esperado:  Toast/listado confirma guardado o texto «Selenium CP-11 auto Gherkin» persistido.
    Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
    Criterio aprobacion: Mensaje de éxito o retorno a listado tras guardar.
-   Duracion:            15100 ms
+   Duracion:            6406 ms
    Pasos ejecutados:
      • aplicación disponible (hook @before abre URL base)
      • login medico
@@ -166,17 +166,17 @@ Duracion:        2.38 min (142712 ms)
    Resultado esperado:  Diálogo Confirmar eliminación; examen ya no en listado.
    Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
    Criterio aprobacion: EXA-04 en verde; solo admin ve eliminar.
-   Duracion:            47103 ms
+   Duracion:            18237 ms
    Pasos ejecutados:
      • aplicación disponible (hook @before abre URL base)
      • login admin
      • /examenes
      • tab nuevo examen
-     • crear examen SELENIUM-EXA-04-4881707
+     • crear examen SELENIUM-EXA-04-5230371
      • listar examenes
-     • eliminar solicitud SELENIUM-EXA-04-4881707
+     • eliminar solicitud SELENIUM-EXA-04-5230371
      • confirmar eliminación
-     • assert sin SELENIUM-EXA-04-4881707
+     • assert sin SELENIUM-EXA-04-5230371
    Captura final:       EXA-04-passed.png
    Capturas por paso:   9 archivo(s) en Evidencias/Selenium/steps/
 
@@ -188,7 +188,7 @@ Duracion:        2.38 min (142712 ms)
    Resultado esperado:  Tabla de pacientes visible; ≥1 botón editar.
    Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
    Criterio aprobacion: assert_table_ready y count_edit_buttons ≥ 1.
-   Duracion:            7680 ms
+   Duracion:            2705 ms
    Pasos ejecutados:
      • aplicación disponible (hook @before abre URL base)
      • login medico
@@ -205,7 +205,7 @@ Duracion:        2.38 min (142712 ms)
    Resultado esperado:  Formulario de edición visible; regreso al listado o cancelación OK.
    Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
    Criterio aprobacion: Formulario visible y acción volver/cancelar ejecutada.
-   Duracion:            14351 ms
+   Duracion:            4175 ms
    Pasos ejecutados:
      • aplicación disponible (hook @before abre URL base)
      • login medico
@@ -224,7 +224,7 @@ Duracion:        2.38 min (142712 ms)
    Resultado esperado:  Toast de éxito; fila con marcador CP10 Selenium visible.
    Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
    Criterio aprobacion: PAC-03 aprobado con datos únicos.
-   Duracion:            16417 ms
+   Duracion:            8279 ms
    Pasos ejecutados:
      • aplicación disponible (hook @before abre URL base)
      • login medico
@@ -245,7 +245,7 @@ Duracion:        2.38 min (142712 ms)
    Resultado esperado:  No aparece «Gestión de Usuarios» + LISTAR USUARIOS como panel admin.
    Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
    Criterio aprobacion: Contenido de página sin panel de administración de usuarios.
-   Duracion:            2826 ms
+   Duracion:            3004 ms
    Pasos ejecutados:
      • aplicación disponible (hook @before abre URL base)
      • login medico
@@ -262,7 +262,7 @@ Duracion:        2.38 min (142712 ms)
    Resultado esperado:  Vista con gestión de usuarios y nombres admin, medico y/o paciente en tabla.
    Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
    Criterio aprobacion: Texto de página incluye gestión de usuarios y filas seed.
-   Duracion:            3821 ms
+   Duracion:            4131 ms
    Pasos ejecutados:
      • aplicación disponible (hook @before abre URL base)
      • login admin
@@ -279,7 +279,7 @@ Duracion:        2.38 min (142712 ms)
    Resultado esperado:  «Mis Resultados» o equivalente visible; sin Auditoría ni Gestión de Usuarios.
    Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
    Criterio aprobacion: Navegación acotada al rol paciente.
-   Duracion:            1823 ms
+   Duracion:            1834 ms
    Pasos ejecutados:
      • aplicación disponible (hook @before abre URL base)
      • login paciente
@@ -287,24 +287,24 @@ Duracion:        2.38 min (142712 ms)
    Captura final:       RBAC-03-passed.png
    Capturas por paso:   3 archivo(s) en Evidencias/Selenium/steps/
 
-16. [APROBADO] test_reg01_registro_exitoso_e_inicio_de_sesión — test_reg01_registro_exitoso_e_inicio_de_sesión
-   Caso de prueba (CP): 
-   Feature:             
-   Criticidad:          
-   Datos de prueba:     —
-   Resultado esperado:  —
+16. [APROBADO] REG-01 — Registro de paciente e inicio de sesión
+   Caso de prueba (CP): CP-09
+   Feature:             registro.feature
+   Criticidad:          Media
+   Datos de prueba:     usuario/correo generados en test_data.registro_sintetico()
+   Resultado esperado:  Cuenta creada; redirección a login o mensaje de éxito; home con rol Paciente.
    Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
-   Criterio aprobacion: —
-   Duracion:            3814 ms
+   Criterio aprobacion: REG-01 en verde; usuario único por corrida.
+   Duracion:            4285 ms
    Pasos ejecutados:
      • aplicación disponible (hook @before abre URL base)
      • /registro
-     • registro usuario paciente.selenium.4981487
+     • registro usuario paciente.selenium.5294360
      • assert registro OK
-     • login post-registro paciente.selenium.4981487
+     • login post-registro paciente.selenium.5294360
      • assert /home
      • assert rol Paciente
-   Captura final:       test_reg01_registro_exitoso_e_inicio_de_sesión-passed.png
+   Captura final:       REG-01-passed.png
    Capturas por paso:   7 archivo(s) en Evidencias/Selenium/steps/
 
 17. [APROBADO] RES-01 — Vista Mis Resultados del paciente
@@ -315,7 +315,7 @@ Duracion:        2.38 min (142712 ms)
    Resultado esperado:  Vista de resultados del paciente renderizada (datos o estado vacío válido).
    Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
    Criterio aprobacion: assert_patient_results_view sin error.
-   Duracion:            3061 ms
+   Duracion:            3110 ms
    Pasos ejecutados:
      • aplicación disponible (hook @before abre URL base)
      • login paciente

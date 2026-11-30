@@ -10,7 +10,7 @@ Validar en la capa de presentación que los flujos críticos de **Cuidarte+** (a
 
 | Elemento | Detalle |
 |----------|---------|
-| Fecha de ejecución | 29-11-2026 12:09 |
+| Fecha de ejecución | 30-11-2026 13:15 |
 | Frontend | http://localhost:3333 |
 | API (complemento) | http://localhost:4444 |
 | Datos | Usuarios seed de laboratorio (sin datos reales) |
@@ -25,7 +25,7 @@ Validar en la capa de presentación que los flujos críticos de **Cuidarte+** (a
 | Aprobados | 17 | Aserciones UI satisfechas |
 | Fallidos | 0 | Ver detalle y capturas |
 | Tasa de éxito | 100.0% | Indicador para dashboard Ninna |
-| Duración total | 2.38 minutos | Suma de tiempos por escenario |
+| Duración total | 1.24 minutos | Suma de tiempos por escenario |
 
 ## Cobertura de casos de prueba (CP) — alcance Selenium
 
@@ -61,23 +61,23 @@ La suite **EV56-11** automatiza solo flujos con escenario Gherkin y pantallas ya
 
 | ID | Título | CP | Estado | Resultado esperado | Resultado obtenido | ms | Evidencia |
 |----|--------|-----|--------|--------------------|--------------------|-----|-----------|
-| AUTH-01 | Rechazo de credenciales inválidas | CP-01 | Aprobado | URL contiene /login; mensaje visible con texto de credenciales inválidas; no se  | La pantalla respondió como se esperaba en este caso de prueba.… | 968 | `Evidencias/Selenium/AUTH-01-passed.png` |
-| AUTH-02 | Login médico exitoso (humo) | CP-01 | Aprobado | Redirección a /home; etiqueta de rol compatible con «Médico». | La pantalla respondió como se esperaba en este caso de prueba.… | 1895 | `Evidencias/Selenium/AUTH-02-passed.png` |
-| AUTH-03 | Cierre de sesión desde la UI | CP-07 | Aprobado | Tras logout, URL contiene /login; menú de sesión médico ya no aplica. | La pantalla respondió como se esperaba en este caso de prueba.… | 4307 | `Evidencias/Selenium/AUTH-03-passed.png` |
-| AUTH-05 | Humo de login por rol (admin, médico, paciente) | CP-01 | Aprobado | Para cada fila del esquema: /home y rol Admin, Médico o Paciente según usuario. | La pantalla respondió como se esperaba en este caso de prueba.… | 1909 | `Evidencias/Selenium/AUTH-05-passed.png` |
-| AUTH-05 | Humo de login por rol (admin, médico, paciente) | CP-01 | Aprobado | Para cada fila del esquema: /home y rol Admin, Médico o Paciente según usuario. | La pantalla respondió como se esperaba en este caso de prueba.… | 1968 | `Evidencias/Selenium/AUTH-05-passed.png` |
-| AUTH-05 | Humo de login por rol (admin, médico, paciente) | CP-01 | Aprobado | Para cada fila del esquema: /home y rol Admin, Médico o Paciente según usuario. | La pantalla respondió como se esperaba en este caso de prueba.… | 2121 | `Evidencias/Selenium/AUTH-05-passed.png` |
-| EXA-01 | Listado de exámenes y apertura de edición | CP-02 / CP-11 | Aprobado | Listado listo; formulario de edición de examen abierto. | La pantalla respondió como se esperaba en este caso de prueba.… | 13548 | `Evidencias/Selenium/EXA-01-passed.png` |
-| EXA-02 | Editar observaciones y guardar | CP-11 | Aprobado | Toast/listado confirma guardado o texto «Selenium CP-11 auto Gherkin» persistido | La pantalla respondió como se esperaba en este caso de prueba.… | 15100 | `Evidencias/Selenium/EXA-02-passed.png` |
-| EXA-04 | Eliminar examen con confirmación | CP-11 | Aprobado | Diálogo Confirmar eliminación; examen ya no en listado. | La pantalla respondió como se esperaba en este caso de prueba.… | 47103 | `Evidencias/Selenium/EXA-04-passed.png` |
-| PAC-01 | Listado de pacientes cargado | CP-10 | Aprobado | Tabla de pacientes visible; ≥1 botón editar. | La pantalla respondió como se esperaba en este caso de prueba.… | 7680 | `Evidencias/Selenium/PAC-01-passed.png` |
-| PAC-02 | Abrir edición de paciente y volver | CP-10 | Aprobado | Formulario de edición visible; regreso al listado o cancelación OK. | La pantalla respondió como se esperaba en este caso de prueba.… | 14351 | `Evidencias/Selenium/PAC-02-passed.png` |
-| PAC-03 | Registrar paciente sintético (CP-10 completo) | CP-10 | Aprobado | Toast de éxito; fila con marcador CP10 Selenium visible. | La pantalla respondió como se esperaba en este caso de prueba.… | 16417 | `Evidencias/Selenium/PAC-03-passed.png` |
-| RBAC-01 | Médico no ve panel admin de usuarios | CP-08 | Aprobado | No aparece «Gestión de Usuarios» + LISTAR USUARIOS como panel admin. | La pantalla respondió como se esperaba en este caso de prueba.… | 2826 | `Evidencias/Selenium/RBAC-01-passed.png` |
-| RBAC-02 | Admin lista usuarios del seed | CP-08 | Aprobado | Vista con gestión de usuarios y nombres admin, medico y/o paciente en tabla. | La pantalla respondió como se esperaba en este caso de prueba.… | 3821 | `Evidencias/Selenium/RBAC-02-passed.png` |
-| RBAC-03 | Paciente: Mis Resultados sin menú admin | CP-12 | Aprobado | «Mis Resultados» o equivalente visible; sin Auditoría ni Gestión de Usuarios. | La pantalla respondió como se esperaba en este caso de prueba.… | 1823 | `Evidencias/Selenium/RBAC-03-passed.png` |
-| REG-01 | Registro de paciente e inicio de sesión | CP-09 | Aprobado | — | La pantalla respondió como se esperaba en este caso de prueba.… | 3814 | `Evidencias/Selenium/test_reg01_registro_exitoso_e_inicio_de_sesión-passed.png` |
-| RES-01 | Vista Mis Resultados del paciente | CP-12 | Aprobado | Vista de resultados del paciente renderizada (datos o estado vacío válido). | La pantalla respondió como se esperaba en este caso de prueba.… | 3061 | `Evidencias/Selenium/RES-01-passed.png` |
+| AUTH-01 | Rechazo de credenciales inválidas | CP-01 | Aprobado | URL contiene /login; mensaje visible con texto de credenciales inválidas; no se  | La pantalla respondió como se esperaba en este caso de prueba.… | 1103 | `Evidencias/Selenium/AUTH-01-passed.png` |
+| AUTH-02 | Login médico exitoso (humo) | CP-01 | Aprobado | Redirección a /home; etiqueta de rol compatible con «Médico». | La pantalla respondió como se esperaba en este caso de prueba.… | 2037 | `Evidencias/Selenium/AUTH-02-passed.png` |
+| AUTH-03 | Cierre de sesión desde la UI | CP-07 | Aprobado | Tras logout, URL contiene /login; menú de sesión médico ya no aplica. | La pantalla respondió como se esperaba en este caso de prueba.… | 4551 | `Evidencias/Selenium/AUTH-03-passed.png` |
+| AUTH-05 | Humo de login por rol (admin, médico, paciente) | CP-01 | Aprobado | Para cada fila del esquema: /home y rol Admin, Médico o Paciente según usuario. | La pantalla respondió como se esperaba en este caso de prueba.… | 2158 | `Evidencias/Selenium/AUTH-05-passed.png` |
+| AUTH-05 | Humo de login por rol (admin, médico, paciente) | CP-01 | Aprobado | Para cada fila del esquema: /home y rol Admin, Médico o Paciente según usuario. | La pantalla respondió como se esperaba en este caso de prueba.… | 1941 | `Evidencias/Selenium/AUTH-05-passed.png` |
+| AUTH-05 | Humo de login por rol (admin, médico, paciente) | CP-01 | Aprobado | Para cada fila del esquema: /home y rol Admin, Médico o Paciente según usuario. | La pantalla respondió como se esperaba en este caso de prueba.… | 1978 | `Evidencias/Selenium/AUTH-05-passed.png` |
+| EXA-01 | Listado de exámenes y apertura de edición | CP-02 / CP-11 | Aprobado | Listado listo; formulario de edición de examen abierto. | La pantalla respondió como se esperaba en este caso de prueba.… | 4457 | `Evidencias/Selenium/EXA-01-passed.png` |
+| EXA-02 | Editar observaciones y guardar | CP-11 | Aprobado | Toast/listado confirma guardado o texto «Selenium CP-11 auto Gherkin» persistido | La pantalla respondió como se esperaba en este caso de prueba.… | 6406 | `Evidencias/Selenium/EXA-02-passed.png` |
+| EXA-04 | Eliminar examen con confirmación | CP-11 | Aprobado | Diálogo Confirmar eliminación; examen ya no en listado. | La pantalla respondió como se esperaba en este caso de prueba.… | 18237 | `Evidencias/Selenium/EXA-04-passed.png` |
+| PAC-01 | Listado de pacientes cargado | CP-10 | Aprobado | Tabla de pacientes visible; ≥1 botón editar. | La pantalla respondió como se esperaba en este caso de prueba.… | 2705 | `Evidencias/Selenium/PAC-01-passed.png` |
+| PAC-02 | Abrir edición de paciente y volver | CP-10 | Aprobado | Formulario de edición visible; regreso al listado o cancelación OK. | La pantalla respondió como se esperaba en este caso de prueba.… | 4175 | `Evidencias/Selenium/PAC-02-passed.png` |
+| PAC-03 | Registrar paciente sintético (CP-10 completo) | CP-10 | Aprobado | Toast de éxito; fila con marcador CP10 Selenium visible. | La pantalla respondió como se esperaba en este caso de prueba.… | 8279 | `Evidencias/Selenium/PAC-03-passed.png` |
+| RBAC-01 | Médico no ve panel admin de usuarios | CP-08 | Aprobado | No aparece «Gestión de Usuarios» + LISTAR USUARIOS como panel admin. | La pantalla respondió como se esperaba en este caso de prueba.… | 3004 | `Evidencias/Selenium/RBAC-01-passed.png` |
+| RBAC-02 | Admin lista usuarios del seed | CP-08 | Aprobado | Vista con gestión de usuarios y nombres admin, medico y/o paciente en tabla. | La pantalla respondió como se esperaba en este caso de prueba.… | 4131 | `Evidencias/Selenium/RBAC-02-passed.png` |
+| RBAC-03 | Paciente: Mis Resultados sin menú admin | CP-12 | Aprobado | «Mis Resultados» o equivalente visible; sin Auditoría ni Gestión de Usuarios. | La pantalla respondió como se esperaba en este caso de prueba.… | 1834 | `Evidencias/Selenium/RBAC-03-passed.png` |
+| REG-01 | Registro de paciente e inicio de sesión | CP-09 | Aprobado | Cuenta creada; redirección a login o mensaje de éxito; home con rol Paciente. | La pantalla respondió como se esperaba en este caso de prueba.… | 4285 | `Evidencias/Selenium/REG-01-passed.png` |
+| RES-01 | Vista Mis Resultados del paciente | CP-12 | Aprobado | Vista de resultados del paciente renderizada (datos o estado vacío válido). | La pantalla respondió como se esperaba en este caso de prueba.… | 3110 | `Evidencias/Selenium/RES-01-passed.png` |
 
 ## 5.2.5 Resumen de resultados (lenguaje natural)
 
@@ -212,7 +212,7 @@ Tabla sintética para el informe. El detalle técnico queda en evidencias y en l
 - **Resultado esperado:** Diálogo Confirmar eliminación; examen ya no en listado.
 - **Resultado obtenido:** La pantalla respondió como se esperaba en este caso de prueba.
 - **Criterio de aprobación:** EXA-04 en verde; solo admin ve eliminar.
-- **Pasos (log):** aplicación disponible (hook @before abre URL base); login admin; /examenes; tab nuevo examen; crear examen SELENIUM-EXA-04-4881707; listar examenes; eliminar solicitud SELENIUM-EXA-04-4881707; confirmar eliminación; assert sin SELENIUM-EXA-04-4881707
+- **Pasos (log):** aplicación disponible (hook @before abre URL base); login admin; /examenes; tab nuevo examen; crear examen SELENIUM-EXA-04-5230371; listar examenes; eliminar solicitud SELENIUM-EXA-04-5230371; confirmar eliminación; assert sin SELENIUM-EXA-04-5230371
 
 ### PAC-01 — Listado de pacientes cargado
 
@@ -290,13 +290,13 @@ Tabla sintética para el informe. El detalle técnico queda en evidencias y en l
 
 - **Estado de ejecución:** Aprobado
 - **CP asociado:** CP-09
-- **Qué se validó:** —
-- **Precondición:** 
-- **Datos de prueba:** —
-- **Resultado esperado:** —
+- **Qué se validó:** Flujo /registro con datos sintéticos y login posterior como paciente.
+- **Precondición:** API registro disponible; sin sesión previa.
+- **Datos de prueba:** usuario/correo generados en test_data.registro_sintetico()
+- **Resultado esperado:** Cuenta creada; redirección a login o mensaje de éxito; home con rol Paciente.
 - **Resultado obtenido:** La pantalla respondió como se esperaba en este caso de prueba.
-- **Criterio de aprobación:** —
-- **Pasos (log):** aplicación disponible (hook @before abre URL base); /registro; registro usuario paciente.selenium.4981487; assert registro OK; login post-registro paciente.selenium.4981487; assert /home; assert rol Paciente
+- **Criterio de aprobación:** REG-01 en verde; usuario único por corrida.
+- **Pasos (log):** aplicación disponible (hook @before abre URL base); /registro; registro usuario paciente.selenium.5294360; assert registro OK; login post-registro paciente.selenium.5294360; assert /home; assert rol Paciente
 
 ### RES-01 — Vista Mis Resultados del paciente
 

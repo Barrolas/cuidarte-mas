@@ -3,8 +3,8 @@
   "responsable": "Nicolás Barra",
   "proyecto": "Cuidarte+",
   "suite": "Gherkin (pytest-bdd) + Selenium 4 + POM",
-  "generated_at": "2026-11-29T15:09:53.570299+00:00",
-  "generated_at_local": "29-11-2026 12:09",
+  "generated_at": "2026-11-30T16:15:07.251039+00:00",
+  "generated_at_local": "30-11-2026 13:15",
   "base_url": "http://localhost:3333",
   "resumen": {
     "escenarios_total": 17,
@@ -12,8 +12,8 @@
     "fallidos": 0,
     "omitidos": 0,
     "tasa_exito_porcentaje": 100.0,
-    "duracion_total_ms": 142712,
-    "duracion_total_minutos": 2.38
+    "duracion_total_ms": 74391,
+    "duracion_total_minutos": 1.24
   },
   "totals": {
     "total": 17,
@@ -29,7 +29,7 @@
       "cp": "CP-01",
       "nodeid": "step_defs/test_auth_bdd.py::test_auth01_login_con_credenciales_inválidas",
       "status": "passed",
-      "duration_ms": 968,
+      "duration_ms": 1103,
       "steps": [
         "aplicación disponible (hook @before abre URL base)",
         "intentar login usuarioinvalido",
@@ -66,7 +66,7 @@
       "cp": "CP-01",
       "nodeid": "step_defs/test_auth_bdd.py::test_auth02_login_médico_exitoso",
       "status": "passed",
-      "duration_ms": 1895,
+      "duration_ms": 2037,
       "steps": [
         "aplicación disponible (hook @before abre URL base)",
         "login esperando home medico",
@@ -103,7 +103,7 @@
       "cp": "CP-07",
       "nodeid": "step_defs/test_auth_bdd.py::test_auth03_logout_desde_la_ui_redirige_a_login",
       "status": "passed",
-      "duration_ms": 4307,
+      "duration_ms": 4551,
       "steps": [
         "aplicación disponible (hook @before abre URL base)",
         "login medico",
@@ -140,7 +140,7 @@
       "cp": "CP-01",
       "nodeid": "step_defs/test_auth_bdd.py::test_auth05_humo_de_login_por_rol_postmitigación[medico-medico-Medico]",
       "status": "passed",
-      "duration_ms": 1909,
+      "duration_ms": 2158,
       "steps": [
         "aplicación disponible (hook @before abre URL base)",
         "login esperando home medico",
@@ -177,7 +177,7 @@
       "cp": "CP-01",
       "nodeid": "step_defs/test_auth_bdd.py::test_auth05_humo_de_login_por_rol_postmitigación[admin-admin-Admin]",
       "status": "passed",
-      "duration_ms": 1968,
+      "duration_ms": 1941,
       "steps": [
         "aplicación disponible (hook @before abre URL base)",
         "login esperando home admin",
@@ -214,7 +214,7 @@
       "cp": "CP-01",
       "nodeid": "step_defs/test_auth_bdd.py::test_auth05_humo_de_login_por_rol_postmitigación[paciente-paciente-Paciente]",
       "status": "passed",
-      "duration_ms": 2121,
+      "duration_ms": 1978,
       "steps": [
         "aplicación disponible (hook @before abre URL base)",
         "login esperando home paciente",
@@ -251,7 +251,7 @@
       "cp": "CP-02 / CP-11",
       "nodeid": "step_defs/test_examenes_bdd.py::test_exa01_listado_de_exámenes_y_apertura_de_edición",
       "status": "passed",
-      "duration_ms": 13548,
+      "duration_ms": 4457,
       "steps": [
         "aplicación disponible (hook @before abre URL base)",
         "login medico",
@@ -292,7 +292,7 @@
       "cp": "CP-11",
       "nodeid": "step_defs/test_examenes_bdd.py::test_exa02_editar_observaciones_y_guardar",
       "status": "passed",
-      "duration_ms": 15100,
+      "duration_ms": 6406,
       "steps": [
         "aplicación disponible (hook @before abre URL base)",
         "login medico",
@@ -335,28 +335,28 @@
       "cp": "CP-11",
       "nodeid": "step_defs/test_examenes_delete_bdd.py::test_exa04_eliminar_examen_con_diálogo_de_confirmación",
       "status": "passed",
-      "duration_ms": 47103,
+      "duration_ms": 18237,
       "steps": [
         "aplicación disponible (hook @before abre URL base)",
         "login admin",
         "/examenes",
         "tab nuevo examen",
-        "crear examen SELENIUM-EXA-04-4881707",
+        "crear examen SELENIUM-EXA-04-5230371",
         "listar examenes",
-        "eliminar solicitud SELENIUM-EXA-04-4881707",
+        "eliminar solicitud SELENIUM-EXA-04-5230371",
         "confirmar eliminación",
-        "assert sin SELENIUM-EXA-04-4881707"
+        "assert sin SELENIUM-EXA-04-5230371"
       ],
       "step_screenshots": [
         "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\EXA-04-step01-aplicación_disponible_hook_before_abre_U.png",
         "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\EXA-04-step02-login_admin.png",
         "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\EXA-04-step03-_examenes.png",
         "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\EXA-04-step04-tab_nuevo_examen.png",
-        "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\EXA-04-step05-crear_examen_SELENIUM-EXA-04-4881707.png",
+        "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\EXA-04-step05-crear_examen_SELENIUM-EXA-04-5230371.png",
         "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\EXA-04-step06-listar_examenes.png",
-        "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\EXA-04-step07-eliminar_solicitud_SELENIUM-EXA-04-48817.png",
+        "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\EXA-04-step07-eliminar_solicitud_SELENIUM-EXA-04-52303.png",
         "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\EXA-04-step08-confirmar_eliminación.png",
-        "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\EXA-04-step09-assert_sin_SELENIUM-EXA-04-4881707.png"
+        "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\EXA-04-step09-assert_sin_SELENIUM-EXA-04-5230371.png"
       ],
       "screenshot": "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\EXA-04-passed.png",
       "error": "",
@@ -382,7 +382,7 @@
       "cp": "CP-10",
       "nodeid": "step_defs/test_pacientes_bdd.py::test_pac01_listado_de_pacientes_cargado",
       "status": "passed",
-      "duration_ms": 7680,
+      "duration_ms": 2705,
       "steps": [
         "aplicación disponible (hook @before abre URL base)",
         "login medico",
@@ -419,7 +419,7 @@
       "cp": "CP-10",
       "nodeid": "step_defs/test_pacientes_bdd.py::test_pac02_abrir_formulario_de_edición_y_volver",
       "status": "passed",
-      "duration_ms": 14351,
+      "duration_ms": 4175,
       "steps": [
         "aplicación disponible (hook @before abre URL base)",
         "login medico",
@@ -460,7 +460,7 @@
       "cp": "CP-10",
       "nodeid": "step_defs/test_pacientes_bdd.py::test_pac03_registrar_paciente_sintético_en_la_ui",
       "status": "passed",
-      "duration_ms": 16417,
+      "duration_ms": 8279,
       "steps": [
         "aplicación disponible (hook @before abre URL base)",
         "login medico",
@@ -505,7 +505,7 @@
       "cp": "CP-08",
       "nodeid": "step_defs/test_rbac_bdd.py::test_rbac01_médico_no_accede_al_panel_de_usuarios_admin",
       "status": "passed",
-      "duration_ms": 2826,
+      "duration_ms": 3004,
       "steps": [
         "aplicación disponible (hook @before abre URL base)",
         "login medico",
@@ -542,7 +542,7 @@
       "cp": "CP-08",
       "nodeid": "step_defs/test_rbac_bdd.py::test_rbac02_admin_lista_usuarios_del_seed",
       "status": "passed",
-      "duration_ms": 3821,
+      "duration_ms": 4131,
       "steps": [
         "aplicación disponible (hook @before abre URL base)",
         "login admin",
@@ -579,7 +579,7 @@
       "cp": "CP-12",
       "nodeid": "step_defs/test_rbac_bdd.py::test_rbac03_paciente_ve_mis_resultados_sin_menú_de_administración",
       "status": "passed",
-      "duration_ms": 1823,
+      "duration_ms": 1834,
       "steps": [
         "aplicación disponible (hook @before abre URL base)",
         "login paciente",
@@ -614,40 +614,40 @@
       "cp": "CP-09",
       "nodeid": "step_defs/test_registro_bdd.py::test_reg01_registro_exitoso_e_inicio_de_sesión",
       "status": "passed",
-      "duration_ms": 3814,
+      "duration_ms": 4285,
       "steps": [
         "aplicación disponible (hook @before abre URL base)",
         "/registro",
-        "registro usuario paciente.selenium.4981487",
+        "registro usuario paciente.selenium.5294360",
         "assert registro OK",
-        "login post-registro paciente.selenium.4981487",
+        "login post-registro paciente.selenium.5294360",
         "assert /home",
         "assert rol Paciente"
       ],
       "step_screenshots": [
-        "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\test_reg01_registro_exitoso_e_inicio_de_sesión-step01-aplicación_disponible_hook_before_abre_U.png",
-        "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\test_reg01_registro_exitoso_e_inicio_de_sesión-step02-_registro.png",
-        "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\test_reg01_registro_exitoso_e_inicio_de_sesión-step03-registro_usuario_paciente_selenium_49814.png",
-        "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\test_reg01_registro_exitoso_e_inicio_de_sesión-step04-assert_registro_OK.png",
-        "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\test_reg01_registro_exitoso_e_inicio_de_sesión-step05-login_post-registro_paciente_selenium_49.png",
-        "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\test_reg01_registro_exitoso_e_inicio_de_sesión-step06-assert_home.png",
-        "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\test_reg01_registro_exitoso_e_inicio_de_sesión-step07-assert_rol_Paciente.png"
+        "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\REG-01-step01-aplicación_disponible_hook_before_abre_U.png",
+        "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\REG-01-step02-_registro.png",
+        "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\REG-01-step03-registro_usuario_paciente_selenium_52943.png",
+        "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\REG-01-step04-assert_registro_OK.png",
+        "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\REG-01-step05-login_post-registro_paciente_selenium_52.png",
+        "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\REG-01-step06-assert_home.png",
+        "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\steps\\REG-01-step07-assert_rol_Paciente.png"
       ],
-      "screenshot": "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\test_reg01_registro_exitoso_e_inicio_de_sesión-passed.png",
+      "screenshot": "E:\\CODE\\LEARNING\\DUOC - INGENIERIA EN INFORMATICA\\Seg. y Calidad del Software\\cuidarte-mas\\docs\\Evaluaciones\\EV5-6\\EV5-6 Entrega\\Nicolas\\Evidencias\\Selenium\\REG-01-passed.png",
       "error": "",
       "titulo": "Registro de paciente e inicio de sesión",
-      "descripcion": "—",
-      "resultado_esperado": "—",
+      "descripcion": "Flujo /registro con datos sintéticos y login posterior como paciente.",
+      "resultado_esperado": "Cuenta creada; redirección a login o mensaje de éxito; home con rol Paciente.",
       "resultado_obtenido": "La pantalla respondió como se esperaba en este caso de prueba.",
-      "criterio_aprobacion": "—",
-      "datos_prueba": "—",
+      "criterio_aprobacion": "REG-01 en verde; usuario único por corrida.",
+      "datos_prueba": "usuario/correo generados en test_data.registro_sintetico()",
       "observacion": "",
       "feature_file": "registro.feature",
-      "criticidad": "",
-      "precondicion": "",
-      "evidencia_captura_final": "test_reg01_registro_exitoso_e_inicio_de_sesión-passed.png",
+      "criticidad": "Media",
+      "precondicion": "API registro disponible; sin sesión previa.",
+      "evidencia_captura_final": "REG-01-passed.png",
       "evidencia_pasos_n": 7,
-      "descripcion_resultados": "test_reg01_registro_exitoso_e_inicio_de_sesión",
+      "descripcion_resultados": "Un visitante se registró como paciente e inició sesión correctamente.",
       "etiqueta_ejecucion": "REG-01"
     },
     {
@@ -657,7 +657,7 @@
       "cp": "CP-12",
       "nodeid": "step_defs/test_resultados_bdd.py::test_res01_vista_mis_resultados",
       "status": "passed",
-      "duration_ms": 3061,
+      "duration_ms": 3110,
       "steps": [
         "aplicación disponible (hook @before abre URL base)",
         "login paciente",

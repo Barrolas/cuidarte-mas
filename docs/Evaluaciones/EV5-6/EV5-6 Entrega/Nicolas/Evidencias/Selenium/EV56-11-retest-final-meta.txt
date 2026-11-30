@@ -1,0 +1,10 @@
+EV56-11 Selenium retest post-hardening (Skarlett PR #14 + merges posteriores)
+fecha_hora_inicio=2026-11-30 13:12:40 -03:00
+fecha_hora_fin=2026-11-30 13:15:07 -03:00
+duracion=2m24s
+resultado=17 passed / 0 failed
+commit=9da03b4
+commit_full=9da03b413a5ab4f152e86a3252614f73f6e36dcf
+base=origin/dev tip al momento del retest
+entorno=Docker local FE:3333 API:4444
+comando=pytest step_defs/ -v (SELENIUM_HEADLESS=1)
