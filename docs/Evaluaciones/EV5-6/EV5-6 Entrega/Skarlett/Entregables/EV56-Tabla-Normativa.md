@@ -3,7 +3,7 @@
 **Responsable:** Skarlett Tropan  
 **Corte:** 29-nov-2026, America/Santiago  
 **Código revisado en:** `origin/dev` `5f0f614e92555eb6d09df00493a50213ebe733bd` (PR #10–#12: mitigaciones de Nicolás, fix de merge de Ari y `hash-lab-seeds` en la imagen Docker). Incluye INC-04, INC-05 e INC-06. CP-14/16/18 se ejecutaron el 25-nov sobre `dev` `2d0abc7`.  
-**Estándares y leyes:** ISO/IEC 27001:2022 (Anexo A), ISO/IEC 25010, Ley 19.628, Ley 20.584, DS 41 MINSAL, Ley 21.663, Ley 21.459. Ley 21.719 se cita como horizonte (vigencia 1-dic-2026), no como única base al 29-nov-2026.
+**Estándares y leyes:** ISO/IEC 27001:2022 (Anexo A), ISO/IEC 25010, Ley 19.628, Ley 20.584, DS 41 MINSAL, Ley 21.663, Ley 21.459. Ley 21.719 se cita como horizonte (vigencia 15-oct-2027, postergada por Ley 21.855), no como única base al 29-nov-2026.
 
 Para insertar en el informe §2.3 (reemplaza el párrafo «Pendiente handoff Skarlett»).
 
