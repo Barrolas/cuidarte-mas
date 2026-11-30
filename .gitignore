@@ -1,2 +1,9 @@
-BACKEND/node_modules
+﻿BACKEND/node_modules
 FRONTEND/node_modules
+.env
+**/.env
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+*.pyc
+.cursor/

@@ -1,0 +1,327 @@
+========================================================================
+REPORTE DE EJECUCION — SELENIUM GHERKIN (EV56-11)
+========================================================================
+Proyecto:        Cuidarte+
+Responsable:     Nicolás Barra
+Fecha (local):   29-11-2026 12:09
+URL bajo prueba: http://localhost:3333
+
+--- RESUMEN ---
+Escenarios:      17
+Aprobados:       17
+Fallidos:        0
+Omitidos:        0
+Tasa de exito:   100.0%
+Duracion:        2.38 min (142712 ms)
+
+--- DETALLE POR ESCENARIO ---
+
+1. [APROBADO] AUTH-01 — Rechazo de credenciales inválidas
+   Caso de prueba (CP): CP-01
+   Feature:             auth.feature
+   Criticidad:          Alta
+   Datos de prueba:     usuario=usuarioinvalido; clave=ClaveIncorrecta#1
+   Resultado esperado:  URL contiene /login; mensaje visible con texto de credenciales inválidas; no se crea sesión válida en el cliente.
+   Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
+   Criterio aprobacion: Aserciones Gherkin en pantalla de login sin redirección a /home.
+   Duracion:            968 ms
+   Pasos ejecutados:
+     • aplicación disponible (hook @before abre URL base)
+     • intentar login usuarioinvalido
+     • assert /login
+     • assert mensaje credenciales
+   Captura final:       AUTH-01-passed.png
+   Capturas por paso:   4 archivo(s) en Evidencias/Selenium/steps/
+
+2. [APROBADO] AUTH-02 — Login médico exitoso (humo)
+   Caso de prueba (CP): CP-01
+   Feature:             auth.feature
+   Criticidad:          Alta
+   Datos de prueba:     usuario=medico; clave=medico
+   Resultado esperado:  Redirección a /home; etiqueta de rol compatible con «Médico».
+   Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
+   Criterio aprobacion: URL /home y rol visible en layout.
+   Duracion:            1895 ms
+   Pasos ejecutados:
+     • aplicación disponible (hook @before abre URL base)
+     • login esperando home medico
+     • assert /home
+     • assert rol Medico
+   Captura final:       AUTH-02-passed.png
+   Capturas por paso:   4 archivo(s) en Evidencias/Selenium/steps/
+
+3. [APROBADO] AUTH-03 — Cierre de sesión desde la UI
+   Caso de prueba (CP): CP-07
+   Feature:             auth.feature
+   Criticidad:          Alta
+   Datos de prueba:     usuario=medico; clave=medico
+   Resultado esperado:  Tras logout, URL contiene /login; menú de sesión médico ya no aplica.
+   Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
+   Criterio aprobacion: assert URL /login tras cerrar sesión en UI.
+   Observacion:         No valida revocación JWT (ver REPORTE_CP07_API.md).
+   Duracion:            4307 ms
+   Pasos ejecutados:
+     • aplicación disponible (hook @before abre URL base)
+     • login medico
+     • cerrar sesión
+     • assert /login
+   Captura final:       AUTH-03-passed.png
+   Capturas por paso:   4 archivo(s) en Evidencias/Selenium/steps/
+
+4. [APROBADO] AUTH-05 — Humo de login por rol (admin, médico, paciente)
+   Caso de prueba (CP): CP-01
+   Feature:             auth.feature
+   Criticidad:          Media
+   Datos de prueba:     medico/medico; admin/admin; paciente/paciente
+   Resultado esperado:  Para cada fila del esquema: /home y rol Admin, Médico o Paciente según usuario.
+   Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
+   Criterio aprobacion: Tres ejecuciones del esquema BDD (Examples) en verde.
+   Duracion:            1909 ms
+   Pasos ejecutados:
+     • aplicación disponible (hook @before abre URL base)
+     • login esperando home medico
+     • assert /home
+     • assert rol Medico
+   Captura final:       AUTH-05-passed.png
+   Capturas por paso:   4 archivo(s) en Evidencias/Selenium/steps/
+
+5. [APROBADO] AUTH-05 — Humo de login por rol (admin, médico, paciente)
+   Caso de prueba (CP): CP-01
+   Feature:             auth.feature
+   Criticidad:          Media
+   Datos de prueba:     medico/medico; admin/admin; paciente/paciente
+   Resultado esperado:  Para cada fila del esquema: /home y rol Admin, Médico o Paciente según usuario.
+   Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
+   Criterio aprobacion: Tres ejecuciones del esquema BDD (Examples) en verde.
+   Duracion:            1968 ms
+   Pasos ejecutados:
+     • aplicación disponible (hook @before abre URL base)
+     • login esperando home admin
+     • assert /home
+     • assert rol Admin
+   Captura final:       AUTH-05-passed.png
+   Capturas por paso:   4 archivo(s) en Evidencias/Selenium/steps/
+
+6. [APROBADO] AUTH-05 — Humo de login por rol (admin, médico, paciente)
+   Caso de prueba (CP): CP-01
+   Feature:             auth.feature
+   Criticidad:          Media
+   Datos de prueba:     medico/medico; admin/admin; paciente/paciente
+   Resultado esperado:  Para cada fila del esquema: /home y rol Admin, Médico o Paciente según usuario.
+   Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
+   Criterio aprobacion: Tres ejecuciones del esquema BDD (Examples) en verde.
+   Duracion:            2121 ms
+   Pasos ejecutados:
+     • aplicación disponible (hook @before abre URL base)
+     • login esperando home paciente
+     • assert /home
+     • assert rol Paciente
+   Captura final:       AUTH-05-passed.png
+   Capturas por paso:   4 archivo(s) en Evidencias/Selenium/steps/
+
+7. [APROBADO] EXA-01 — Listado de exámenes y apertura de edición
+   Caso de prueba (CP): CP-02 / CP-11
+   Feature:             examenes.feature
+   Criticidad:          Media
+   Datos de prueba:     Sesión medico; /examenes
+   Resultado esperado:  Listado listo; formulario de edición de examen abierto.
+   Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
+   Criterio aprobacion: assert_list_ready y assert_edit_form.
+   Duracion:            13548 ms
+   Pasos ejecutados:
+     • aplicación disponible (hook @before abre URL base)
+     • login medico
+     • /examenes
+     • assert listado examenes
+     • editar primer examen
+     • assert form examen
+   Captura final:       EXA-01-passed.png
+   Capturas por paso:   6 archivo(s) en Evidencias/Selenium/steps/
+
+8. [APROBADO] EXA-02 — Editar observaciones y guardar
+   Caso de prueba (CP): CP-11
+   Feature:             examenes.feature
+   Criticidad:          Media
+   Datos de prueba:     Observaciones=Selenium CP-11 auto Gherkin
+   Resultado esperado:  Toast/listado confirma guardado o texto «Selenium CP-11 auto Gherkin» persistido.
+   Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
+   Criterio aprobacion: Mensaje de éxito o retorno a listado tras guardar.
+   Duracion:            15100 ms
+   Pasos ejecutados:
+     • aplicación disponible (hook @before abre URL base)
+     • login medico
+     • /examenes
+     • editar primer examen
+     • observaciones: Selenium CP-11 auto Gherkin
+     • guardar examen
+     • assert guardado examen
+   Captura final:       EXA-02-passed.png
+   Capturas por paso:   7 archivo(s) en Evidencias/Selenium/steps/
+
+9. [APROBADO] EXA-04 — Eliminar examen con confirmación
+   Caso de prueba (CP): CP-11
+   Feature:             examenes_delete.feature
+   Criticidad:          Media
+   Datos de prueba:     Marcador SELENIUM-EXA-04 en diagnóstico
+   Resultado esperado:  Diálogo Confirmar eliminación; examen ya no en listado.
+   Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
+   Criterio aprobacion: EXA-04 en verde; solo admin ve eliminar.
+   Duracion:            47103 ms
+   Pasos ejecutados:
+     • aplicación disponible (hook @before abre URL base)
+     • login admin
+     • /examenes
+     • tab nuevo examen
+     • crear examen SELENIUM-EXA-04-4881707
+     • listar examenes
+     • eliminar solicitud SELENIUM-EXA-04-4881707
+     • confirmar eliminación
+     • assert sin SELENIUM-EXA-04-4881707
+   Captura final:       EXA-04-passed.png
+   Capturas por paso:   9 archivo(s) en Evidencias/Selenium/steps/
+
+10. [APROBADO] PAC-01 — Listado de pacientes cargado
+   Caso de prueba (CP): CP-10
+   Feature:             pacientes.feature
+   Criticidad:          Media
+   Datos de prueba:     Sesión medico; ruta /pacientes
+   Resultado esperado:  Tabla de pacientes visible; ≥1 botón editar.
+   Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
+   Criterio aprobacion: assert_table_ready y count_edit_buttons ≥ 1.
+   Duracion:            7680 ms
+   Pasos ejecutados:
+     • aplicación disponible (hook @before abre URL base)
+     • login medico
+     • /pacientes
+     • assert tabla pacientes
+   Captura final:       PAC-01-passed.png
+   Capturas por paso:   4 archivo(s) en Evidencias/Selenium/steps/
+
+11. [APROBADO] PAC-02 — Abrir edición de paciente y volver
+   Caso de prueba (CP): CP-10
+   Feature:             pacientes.feature
+   Criticidad:          Media
+   Datos de prueba:     Primer registro del listado
+   Resultado esperado:  Formulario de edición visible; regreso al listado o cancelación OK.
+   Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
+   Criterio aprobacion: Formulario visible y acción volver/cancelar ejecutada.
+   Duracion:            14351 ms
+   Pasos ejecutados:
+     • aplicación disponible (hook @before abre URL base)
+     • login medico
+     • /pacientes
+     • editar primer paciente
+     • assert form paciente
+     • volver listado pacientes
+   Captura final:       PAC-02-passed.png
+   Capturas por paso:   6 archivo(s) en Evidencias/Selenium/steps/
+
+12. [APROBADO] PAC-03 — Registrar paciente sintético (CP-10 completo)
+   Caso de prueba (CP): CP-10
+   Feature:             pacientes.feature
+   Criticidad:          Media
+   Datos de prueba:     Marcador CP10 Selenium; RUT/email únicos
+   Resultado esperado:  Toast de éxito; fila con marcador CP10 Selenium visible.
+   Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
+   Criterio aprobacion: PAC-03 aprobado con datos únicos.
+   Duracion:            16417 ms
+   Pasos ejecutados:
+     • aplicación disponible (hook @before abre URL base)
+     • login medico
+     • /pacientes
+     • tab registrar paciente
+     • formulario paciente CP10 Selenium
+     • enviar registro paciente
+     • assert paciente creado
+     • assert listado CP10 Selenium
+   Captura final:       PAC-03-passed.png
+   Capturas por paso:   8 archivo(s) en Evidencias/Selenium/steps/
+
+13. [APROBADO] RBAC-01 — Médico no ve panel admin de usuarios
+   Caso de prueba (CP): CP-08
+   Feature:             rbac.feature
+   Criticidad:          Alta
+   Datos de prueba:     Sesión medico; ruta /usuarios
+   Resultado esperado:  No aparece «Gestión de Usuarios» + LISTAR USUARIOS como panel admin.
+   Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
+   Criterio aprobacion: Contenido de página sin panel de administración de usuarios.
+   Duracion:            2826 ms
+   Pasos ejecutados:
+     • aplicación disponible (hook @before abre URL base)
+     • login medico
+     • ir a /usuarios
+     • assert sin panel admin usuarios
+   Captura final:       RBAC-01-passed.png
+   Capturas por paso:   4 archivo(s) en Evidencias/Selenium/steps/
+
+14. [APROBADO] RBAC-02 — Admin lista usuarios del seed
+   Caso de prueba (CP): CP-08
+   Feature:             rbac.feature
+   Criticidad:          Alta
+   Datos de prueba:     Sesión admin; ruta /usuarios
+   Resultado esperado:  Vista con gestión de usuarios y nombres admin, medico y/o paciente en tabla.
+   Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
+   Criterio aprobacion: Texto de página incluye gestión de usuarios y filas seed.
+   Duracion:            3821 ms
+   Pasos ejecutados:
+     • aplicación disponible (hook @before abre URL base)
+     • login admin
+     • ir a /usuarios
+     • assert lista usuarios seed
+   Captura final:       RBAC-02-passed.png
+   Capturas por paso:   4 archivo(s) en Evidencias/Selenium/steps/
+
+15. [APROBADO] RBAC-03 — Paciente: Mis Resultados sin menú admin
+   Caso de prueba (CP): CP-12
+   Feature:             rbac.feature
+   Criticidad:          Media
+   Datos de prueba:     Sesión paciente
+   Resultado esperado:  «Mis Resultados» o equivalente visible; sin Auditoría ni Gestión de Usuarios.
+   Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
+   Criterio aprobacion: Navegación acotada al rol paciente.
+   Duracion:            1823 ms
+   Pasos ejecutados:
+     • aplicación disponible (hook @before abre URL base)
+     • login paciente
+     • assert nav paciente
+   Captura final:       RBAC-03-passed.png
+   Capturas por paso:   3 archivo(s) en Evidencias/Selenium/steps/
+
+16. [APROBADO] test_reg01_registro_exitoso_e_inicio_de_sesión — test_reg01_registro_exitoso_e_inicio_de_sesión
+   Caso de prueba (CP): 
+   Feature:             
+   Criticidad:          
+   Datos de prueba:     —
+   Resultado esperado:  —
+   Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
+   Criterio aprobacion: —
+   Duracion:            3814 ms
+   Pasos ejecutados:
+     • aplicación disponible (hook @before abre URL base)
+     • /registro
+     • registro usuario paciente.selenium.4981487
+     • assert registro OK
+     • login post-registro paciente.selenium.4981487
+     • assert /home
+     • assert rol Paciente
+   Captura final:       test_reg01_registro_exitoso_e_inicio_de_sesión-passed.png
+   Capturas por paso:   7 archivo(s) en Evidencias/Selenium/steps/
+
+17. [APROBADO] RES-01 — Vista Mis Resultados del paciente
+   Caso de prueba (CP): CP-12
+   Feature:             resultados.feature
+   Criticidad:          Media
+   Datos de prueba:     Sesión paciente; /mis-resultados
+   Resultado esperado:  Vista de resultados del paciente renderizada (datos o estado vacío válido).
+   Resultado obtenido:  La pantalla respondió como se esperaba en este caso de prueba.
+   Criterio aprobacion: assert_patient_results_view sin error.
+   Duracion:            3061 ms
+   Pasos ejecutados:
+     • aplicación disponible (hook @before abre URL base)
+     • login paciente
+     • /mis-resultados
+     • assert mis resultados
+   Captura final:       RES-01-passed.png
+   Capturas por paso:   4 archivo(s) en Evidencias/Selenium/steps/
+
+Fin del reporte.

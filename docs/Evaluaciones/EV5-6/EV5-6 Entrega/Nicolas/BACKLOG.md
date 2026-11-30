@@ -3,26 +3,29 @@
 **Rol:** Auth, sesión JWT, RBAC, auditoría, Selenium obligatorio, SQLMap, Wireshark sesión.  
 **Tablero:** [`../00_Backlog_Equipo.md`](../00_Backlog_Equipo.md)  
 **Análisis:** [`../00_Analisis_Encargo_Final.md`](../00_Analisis_Encargo_Final.md)  
-**Suite base:** `docs/Evaluaciones/EV3/EV3 Entrega/Nicolas/selenium_suite/` · branch `feature/nicolas-ev3`
+**Suite EV56-11 (Gherkin):** `cucumber_suite/` (Gherkin + pytest-bdd/Cucumber + Selenium POM)  
+**Suite legacy pytest:** `docs/Evaluaciones/EV2/EV2 Entrega/Nicolas/selenium_suite/` · branch `feature/nicolas-ev3`
 
 Estándares: ISO/IEC **25010**, **27001** (secretos/acceso/registro), **29119**; Leyes **20.584**, **19.628**, **DS 41**.
+
+**Índice operativo:** [`README.md`](./README.md) (mapa 00–06, bitácora, handoff, evidencias).
 
 ---
 
 ## Checklist
 
-- [ ] EV56-00 Baseline  
-- [ ] EV56-01 INC-01 bcrypt  
-- [ ] EV56-02 INC-02 JWT env  
-- [ ] EV56-03 INC-03 logout revoca  
-- [ ] EV56-05 INC-07 `/roles`  
-- [ ] EV56-06 INC-14 POST auditoría  
-- [ ] EV56-07 INC-13 descarga auditada  
-- [ ] EV56-11 Selenium post-mitigación  
-- [ ] EV56-12 SQLMap retest  
-- [ ] EV56-16 Wireshark sesión  
-- [ ] Apoyo EV56-10 lockout (si toca código)  
-- [ ] Handoff a Ninna  
+- [x] EV56-00 Baseline  
+- [x] EV56-01 INC-01 bcrypt  
+- [x] EV56-02 INC-02 JWT env  
+- [x] EV56-03 INC-03 logout revoca  
+- [x] EV56-05 INC-07 `/roles`  
+- [x] EV56-06 INC-14 POST auditoría  
+- [x] EV56-07 INC-13 descarga auditada  
+- [x] EV56-11 Selenium post-mitigación  
+- [x] EV56-12 SQLMap retest  
+- [x] EV56-16 Wireshark sesión  
+- [x] Apoyo EV56-10 lockout (si toca código)  
+- [x] Handoff a Ninna  
 
 ---
 
@@ -32,7 +35,7 @@ Estándares: ISO/IEC **25010**, **27001** (secretos/acceso/registro), **29119**;
 2. `docker compose up -d --build` → FE `:3333` / API `:4444`.  
 3. Smoke login con seeds actuales; anotar si la clave sigue en texto plano.  
 4. Guardar 2–3 capturas “antes” (login OK, token post-logout si aún falla, `/roles` sin auth si aplica).  
-5. Abrir bitácora personal (crear `Bitacora_Ejecucion.md` en esta carpeta).
+5. Abrir bitácora: [`Bitacora_Ejecucion.md`](./Bitacora_Ejecucion.md) · playbook [`06_Playbook_Mitigacion.md`](./06_Playbook_Mitigacion.md).
 
 **DoD:** ambiente usable + evidencias pre-fix referenciadas en bitácora.
 
@@ -106,24 +109,22 @@ Estándares: ISO/IEC **25010**, **27001** (secretos/acceso/registro), **29119**;
 
 ## EV56-11 — Selenium obligatorio (post-mitigación)
 
-1. Usar/actualizar suite en EV3 o copiar a esta carpeta `selenium_suite/`.  
-2. Mantener casos AUTH/RBAC/PAC/EXA/RES.  
-3. Añadir/ajustar: logout-revocado, RBAC roles, humo tres roles post-bcrypt.  
-4. Ejecutar headless; archivar `report.html`, `report.json`, capturas, log.  
-5. Anotar pass rate y duración para Ninna (KPI).
+1. Trabajar en **`cucumber_suite/`** (features Gherkin + step defs + POM). Ver `cucumber_suite/README.md`.  
+2. Mantener casos AUTH/RBAC/PAC/EXA/RES (`features/*.feature`).  
+3. Incluido: humo tres roles (AUTH-05), logout UI (AUTH-03); tras INC-03 validar CP-07 API aparte.  
+4. Ejecutar headless; archivar `Evidencias/Selenium/EV56-11-report.html`, `.json`, capturas, `EV56-11-suite-output.txt`.  
+5. Completar `Informe_Seccion5_2_Selenium_Gherkin.md` y anotar pass rate/duración para Ninna.
 
-**DoD:** suite verde o fallos residuales documentados; HTML autocontenido.
+**DoD:** suite verde o fallos residuales documentados; HTML autocontenido + JSON KPI.
 
 Comando típico:
 
 ```powershell
-cd "...\selenium_suite"
+cd "...\EV5-6 Entrega\Nicolas\cucumber_suite"
 .\.venv\Scripts\Activate.ps1
 $env:SELENIUM_HEADLESS="1"
-pytest -v --html=..\..\Evidencias\Selenium\EV56-11-report.html --self-contained-html
+pytest -v --html=..\Evidencias\Selenium\EV56-11-report.html --self-contained-html
 ```
-
-(Ajusta la ruta de evidencias a donde el equipo las guarde.)
 
 ---
 
