@@ -244,7 +244,7 @@ def gen_inventario_kpis():
         doc,
         "Insumo para las secciones 5.1 y 5.3 del informe EP5 · Cuidarte+ (Caso B) · "
         "Integrantes: Ari Araya, Nicolás Barra, Giannina Guerrero, Skarlett Tropan · "
-        "Actualización 25 de noviembre de 2026",
+        "Congelado 30 de noviembre de 2026",
     )
 
     add_heading(doc, "1. Inventario de incidentes", level=1)
@@ -252,20 +252,20 @@ def gen_inventario_kpis():
         doc,
         "Fuente baseline: informe EP3/EP4 y bitácoras EV2. "
         "Estados: Abierto · En remediación · Verificado (retest) · Residual / reserva. "
-        "No se inventan cierres sin evidencia de retest.",
+        "Cierres solo con evidencia de retest (handoffs 29–30 nov).",
         size=10,
     )
 
     add_heading(doc, "1.1 Mínimo de examen (P0)", level=2)
     fill_table(
         doc,
-        ["INC", "Severidad", "Defecto", "Dueño fix", "Retest", "Estado 25-11", "Evidencia"],
+        ["INC", "Severidad", "Defecto", "Dueño fix", "Retest", "Estado 30-11", "Evidencia"],
         [
-            ["INC-01", "Crítico", "Contraseñas en texto plano", "Nicolás / Ari", "CP-15, John, login", "Abierto", "EV2: John sin hashes"],
-            ["INC-02", "Grave", "JWT_SECRET en repo", "Nicolás", "Login + revisión repo", "Abierto", "EV2: .env / README"],
-            ["INC-03", "Grave", "Logout no revoca JWT", "Nicolás", "CP-07", "Abierto", "EV2 bitácora CP-07"],
-            ["INC-04", "Grave", "delayMiddleware(5000)", "Ari", "Timing + JMeter", "En remediación / medido AFTER", "Ari/Evidencias/EV56-04/"],
-            ["INC-07", "Grave", "/roles sin JWT+admin", "Nicolás", "curl 401/403/2xx", "Abierto", "EV2 parcial CP-08"],
+            ["INC-01", "Crítico", "Contraseñas en texto plano", "Nicolás / Ari", "CP-15, John, login", "Verificado", "Nicolas/INC-01 · Ari/EV56-14"],
+            ["INC-02", "Grave", "JWT_SECRET en repo", "Nicolás", "Login + revisión repo", "Verificado", "Nicolas/INC-02"],
+            ["INC-03", "Grave", "Logout no revoca JWT", "Nicolás", "CP-07", "Verificado", "Nicolas/CP-07"],
+            ["INC-04", "Grave", "delayMiddleware(5000)", "Ari", "Timing + JMeter", "Verificado", "Ari/EV56-04 · EV56-13"],
+            ["INC-07", "Grave", "/roles sin JWT+admin", "Nicolás", "curl 401/403/2xx", "Verificado", "Nicolas/INC-07"],
         ],
         size=8,
     )
@@ -275,10 +275,10 @@ def gen_inventario_kpis():
         doc,
         ["INC", "Severidad", "Defecto", "Dueño", "Estado", "Nota"],
         [
-            ["INC-05", "Moderado/Grave", "CORS abierto + cabeceras", "Ari", "Abierto", "Bloquea ZAP after limpio"],
-            ["INC-06", "Grave", "Fuga err.message", "Skarlett", "Abierto", "Confirmado en código EV2"],
-            ["INC-13", "Grave", "Descarga sin auditoría", "Nicolás", "Abierto", "CP-03 / RF-4.2 / RF-5.1"],
-            ["INC-14", "Grave", "POST /auditoria abierto", "Nicolás", "Abierto", "CP-03"],
+            ["INC-05", "Moderado/Grave", "CORS abierto + cabeceras", "Ari", "Verificado", "ZAP AFTER headers PASS"],
+            ["INC-06", "Grave", "Fuga err.message", "Skarlett", "Verificado", "CP-17 · EV56-20"],
+            ["INC-13", "Grave", "Descarga sin auditoría", "Nicolás", "Verificado", "Nicolas/INC-13"],
+            ["INC-14", "Grave", "POST /auditoria abierto", "Nicolás", "Verificado", "Nicolas/INC-14"],
         ],
         size=8,
     )
@@ -288,11 +288,11 @@ def gen_inventario_kpis():
         doc,
         ["INC", "Tema breve", "Estado"],
         [
-            ["INC-09", "Borrado / baja lógica", "Abierto"],
-            ["INC-10", "Política de clave / registro", "Abierto / parcial"],
-            ["INC-15", "Rechazo DOC/PPT incompleto o UI", "Abierto"],
-            ["INC-16", "Documentos en bytea / cifrado reposo", "Abierto"],
-            ["INC-17", "Disponibilidad / réplica", "Abierto"],
+            ["INC-09", "Borrado / baja lógica", "Residual / sin retest dedicado"],
+            ["INC-10", "Política de clave / registro", "Residual (seeds lab; mitiga lockout)"],
+            ["INC-15", "Rechazo DOC/PPT incompleto o UI", "Residual / sin retest dedicado"],
+            ["INC-16", "Documentos / cifrado reposo", "Residual / reserva CP-16 (15-dic)"],
+            ["INC-17", "Disponibilidad / réplica", "Residual / sin medición 99,5 %"],
         ],
         size=9,
     )
@@ -302,25 +302,25 @@ def gen_inventario_kpis():
         doc,
         ["Métrica", "Valor ahora", "Meta salida"],
         [
-            ["INC P0 mínimo (01,02,03,04,07)", "1 en remediación (04); 4 abiertos", "≥5 Verificados"],
-            ["Críticos abiertos", "1 (INC-01)", "0 para Certificado con reservas"],
-            ["% P0 mitigados con retest", "0 % Verificado (04 medido)", "100 % del mínimo"],
+            ["INC P0 mínimo (01,02,03,04,07)", "5 / 5 Verificados", "≥5 Verificados"],
+            ["Críticos abiertos", "0", "0 para Certificado con reservas"],
+            ["% P0 mitigados con retest", "100 %", "100 % del mínimo"],
+            ["Ampliación 05/06/13/14", "4 / 4 Verificados", "recomendado"],
         ],
         size=9,
     )
     add_body(
         doc,
-        "Regla: ≥1 crítico abierto → **No certificado**. "
-        "P0 cerrados + reservas explícitas (TLS, techo 5000 VU, etc.) → **Certificado con reservas**. "
-        "El dictamen debe coincidir con la matriz y con §6.",
+        "Regla aplicada: críticos abiertos = 0 → habilita **Certificado con reservas**. "
+        "P0 cerrados + reservas explícitas (TLS, reposo, backup, ZAP auth parcial, Sonar New Code, techo 5000 VU) → dictamen del informe §6.4.",
         size=10,
     )
 
-    add_heading(doc, "2. Plantilla de KPIs (G1–G6)", level=1)
+    add_heading(doc, "2. KPIs (G1–G6) — congelados 30-11-2026", level=1)
     add_body(
         doc,
-        "Archivo de datos reproducible. Completar con handoffs del viernes 27. "
-        "Insertar los gráficos en el Word del informe (no solo enlazar). "
+        "Fuente MD: Ninna/Planillas/EV56-22-KPIs.md. "
+        "Insertar los gráficos en el Word del informe. "
         "Cada gráfico lleva: título · fuente (path + fecha + autor) · 1–2 frases de lectura.",
         size=10,
     )
@@ -328,20 +328,20 @@ def gen_inventario_kpis():
     add_heading(doc, "G1 — Resultado de CP: EV2 vs EV5-6", level=2)
     fill_table(
         doc,
-        ["Estado", "EV2 (cierre 27-10-2026)", "EV5-6 (pendiente)"],
+        ["Estado", "EV2 (cierre 27-10-2026)", "EV5-6 (30-11-2026)"],
         [
-            ["Aprobado", "10 códigos ERS", ""],
-            ["Parcial", "10", ""],
-            ["Fallido", "20", ""],
-            ["No ejecutado / sin resultado", "0", ""],
+            ["Aprobado", "10 códigos ERS", "18"],
+            ["Parcial / paso con observaciones", "10", "11"],
+            ["Fallido (incluye fallido con reserva)", "20", "7"],
+            ["Sin retest en este ciclo", "0", "4"],
             ["Total", "40", "40"],
         ],
         size=9,
     )
     add_body(
         doc,
-        "Lectura (borrador): En EV2 la cobertura de diseño fue 40/40, pero 20 códigos fallaron. "
-        "El ciclo EV5-6 debe mostrar el desplazamiento Fallido → Aprobado en los CP ligados a INC P0.",
+        "Lectura: el ciclo MITIGAR desplaza fallos P0 hacia Aprobado o Parcial. "
+        "Persisten fallos/reservas en TLS (CP-14), reposo (CP-16), backup (CP-18) y códigos sin retest dedicado.",
         size=10,
     )
 
@@ -350,10 +350,9 @@ def gen_inventario_kpis():
         doc,
         ["Severidad", "Abiertos", "Verificados", "Residual"],
         [
-            ["Crítico", "1 (INC-01)", "0", ""],
-            ["Grave", "(completar)", "", ""],
-            ["Moderado", "", "", ""],
-            ["Leve", "", "", ""],
+            ["Crítico", "0", "1 (INC-01)", "0"],
+            ["Grave (P0+ampliación)", "0", "8 (02,03,04,05*,06,07,13,14)", "0 en P0 mínimo"],
+            ["Moderado / otros", "varios P2", "lockout EV56-10", "CP-14/16/18 + Sonar BLOCKER"],
         ],
         size=9,
     )
@@ -363,19 +362,19 @@ def gen_inventario_kpis():
         doc,
         ["Métrica", "Valor", "Fuente"],
         [
-            ["Casos totales", "", "Nicolas/.../report.json"],
-            ["Passed", "", ""],
-            ["Failed", "", ""],
-            ["Pass rate %", "", ""],
-            ["Duración total", "", ""],
-            ["Flaky", "", ""],
-            ["Fecha ejecución", "", ""],
+            ["Casos totales", "17", "Nicolas/.../EV56-11-report.json"],
+            ["Passed", "17", "ídem"],
+            ["Failed", "0", "ídem"],
+            ["Pass rate %", "100 %", "ídem"],
+            ["Duración total", "2,38 min (~143 s)", "suite-output / handoff Nico"],
+            ["Flaky", "0", "reporte"],
+            ["Fecha ejecución", "29-11-2026", "Handoff Nicolás"],
         ],
         size=9,
     )
     add_body(
         doc,
-        "Baseline EV2 (referencia, no sustituye el post-fix): suite 11/11 en EV2 Entrega/Nicolas/Evidencias/Selenium/.",
+        "Baseline EV2 (referencia): suite 11/11. Post-mitigación: 17/17 verde (AUTH/RBAC/PAC/EXA/RES).",
         size=10,
     )
 
@@ -384,34 +383,53 @@ def gen_inventario_kpis():
         doc,
         ["VU", "Samples", "Avg (ms)", "p90", "p95", "Max", "Error %", "Notas"],
         [
-            ["1 (humo post-delay)", "", "~30 (API GET)", "", "", "", "0", "Ari EV56-04 after"],
-            ["100", "", "", "", "", "", "", "Pendiente"],
-            ["1000", "", "", "", "", "", "", "Pendiente"],
-            ["2500", "", "", "", "", "", "", "Pendiente"],
-            ["5000", "", "", "", "", "", "", "Pendiente; documentar techo HW"],
+            ["1 (humo post-delay)", "—", "~30", "—", "—", "—", "0", "Ari EV56-04 after"],
+            ["100", "52433", "201", "246", "259", "593", "0", "Cumple p95 < 300 ms"],
+            ["500", "77576", "970", "1279", "1319", "2380", "0", "Capacidad"],
+            ["1000", "70631", "1929", "3166", "3239", "4671", "0", "Capacidad"],
+            ["2500", "70528", "4368", "6736", "6772", "12929", "0", "Capacidad"],
+            ["5000", "127371", "10831", "13706", "13735", "30862", "0", "Límite del host"],
         ],
         size=8,
     )
 
     add_heading(doc, "G5 — JMeter: error % vs VU", level=2)
+    fill_table(
+        doc,
+        ["VU", "Error %"],
+        [
+            ["1", "0"],
+            ["100", "0"],
+            ["500", "0"],
+            ["1000", "0"],
+            ["2500", "0"],
+            ["5000", "0"],
+        ],
+        size=9,
+    )
     add_body(
         doc,
-        "Misma tabla de fases que G4; eje Y = error %. Incluir el punto 5000 aunque sea intento fallido por hardware.",
+        "Lectura: el techo no es HTTP 5xx; es latencia (capacidad). Wireshark E con errores TCP a mitad de prueba y 0 % error HTTP (Ari/EV56-17).",
         size=10,
     )
 
     add_heading(doc, "G6 — SonarQube: bugs / vulnerabilidades antes vs después", level=2)
     fill_table(
         doc,
-        ["Métrica", "Backend EV2", "Backend EV5-6", "Frontend EV2", "Frontend EV5-6"],
+        ["Métrica", "BE EV2", "BE 27-nov", "BE 29-nov", "FE EV2", "FE EV5-6"],
         [
-            ["Bugs", "", "", "", ""],
-            ["Vulnerabilidades", "", "", "", ""],
-            ["Code smells", "", "", "", ""],
-            ["Coverage %", "", "", "", ""],
-            ["Fecha / path", "", "", "", ""],
+            ["Bugs", "0", "0", "0", "14", "14"],
+            ["Vulnerabilities", "4", "2", "2", "0", "0"],
+            ["Code smells", "2", "2", "2", "3", "3"],
+            ["Security rating", "E", "E", "E", "A", "A"],
+            ["Quality Gate", "—", "Passed", "Failed (New Code)", "—", "Passed"],
         ],
         size=8,
+    )
+    add_body(
+        doc,
+        "Lectura: vulns BE 4→2. Rating E residual (BLOCKER db.js). QG Failed del 29-nov = umbral New Code, no empeoramiento Overall.",
+        size=10,
     )
 
     out = CONTEXTO / "01-Inventario-INC-y-KPIs.docx"
@@ -434,7 +452,7 @@ def gen_matriz():
         doc,
         "Sección 4 / anexo del informe EP5 · Cuidarte+ (Caso B) · "
         "Integrantes: Ari Araya, Nicolás Barra, Giannina Guerrero, Skarlett Tropan · "
-        "Borrador 25 de noviembre de 2026",
+        "Congelado 30 de noviembre de 2026",
     )
 
     add_heading(doc, "Criterio de construcción", level=1)
@@ -450,8 +468,9 @@ def gen_matriz():
     )
     add_body(
         doc,
-        "Al 25-11-2026, Resultado EV5-6 está en **Pendiente handoff** salvo filas tocadas por INC-04 "
-        "(delay retirado; JMeter 5000 pendiente). No se inventan resultados de Selenium, Sonar, ZAP ni John.",
+        "Al 30-11-2026 la matriz está congelada con handoffs reales: 18 aprobados, 11 parciales, "
+        "7 fallidos (incluye fallido con reserva) y 4 sin retest. "
+        "G1 del informe y EV56-22-KPIs.md deben coincidir con este conteo.",
         size=10,
     )
 
@@ -805,11 +824,11 @@ def gen_guion():
     for name in ["Ari Araya", "Nicolás Barra", "Giannina Guerrero", "Skarlett Tropan"]:
         center(name, 11, space_after=0)
     center(
-        "Guion cerrado: sábado 28-11-2026 · Grabación objetivo: domingo 29-11-2026",
+        "Guion cerrado: 30-11-2026 · Dictamen: Certificado con reservas",
         10,
         space_after=6,
     )
-    center("(Outline — frases finales al congelar números)", 10, space_after=14)
+    center("(Frases alineadas a §5–§6.4 del informe y al deck HTML)", 10, space_after=14)
 
     add_heading(doc, "Tiempos", level=1)
     add_body(
@@ -858,98 +877,107 @@ def gen_guion():
             "Portada · Caso B Cuidarte+",
             "Ninna",
             "Logo / puertos Docker",
-            "Buenas tardes. Presentamos la verificación de calidad, seguridad y cumplimiento normativo de Cuidarte+, "
-            "sistema de exámenes médicos (Caso B). Arquitectura React + Express + PostgreSQL en Docker "
-            "(FE 3333 / API 4444). Los integrantes son Ari, Nicolás, Skarlett y Giannina.",
+            "Buenas tardes. Presentamos el ciclo MITIGAR de Cuidarte+, Caso B: remediación, retest con evidencia "
+            "before/after, Selenium, JMeter hasta 5000 usuarios y dictamen actualizado. "
+            "Arquitectura React + Express + PostgreSQL en Docker (FE 3333 / API 4444). "
+            "Los integrantes son Ari, Nicolás, Skarlett y Giannina.",
         ),
         (
             "02",
             "Del dictamen EV2 «No certificado» al ciclo MITIGAR",
             "Ninna",
             "Inventario INC",
-            "En EV2 diseñamos 40/40 requisitos y el dictamen fue No certificado por críticos y graves abiertos. "
-            "Este ciclo mitiga, retestea con before/after y actualiza el dictamen. "
-            "Regla: si INC-01 (crítico) sigue abierto, no certificamos.",
+            "En EV2 diseñamos 40/40 requisitos y el dictamen fue No certificado (INC-01 crítico abierto). "
+            "Este ciclo mitiga ≥5 INC con ≥1 crítico, retestea con before/after, Selenium obligatorio y JMeter 5000. "
+            "Hoy INC-01 está verificado: dictaminamos Certificado con reservas.",
         ),
         (
             "03",
             "Estrategia por riesgo + cadena requisito→INC→retest→dictamen",
             "Ninna",
             "Matriz 40",
-            "Estrategia mixta basada en riesgos. Cada requisito de la matriz tiene Resultado EV2 y Resultado EV5-6. "
-            "La cadena es: requisito → incidente → remediación → retest con evidencia → dictamen.",
+            "Estrategia mixta basada en riesgos. Cada requisito tiene Resultado EV2 y Resultado EV5-6. "
+            "Cadena: requisito → incidente → remediación → retest con evidencia → dictamen. "
+            "Matriz: 18 aprobados · 11 parciales · 7 fallidos · 4 sin retest.",
         ),
         (
             "04",
             "Mitigaciones auth: INC-01 bcrypt, INC-02 JWT, INC-03 logout",
             "Nicolás",
-            "Before/after + Postman",
-            "«Pendiente frase final con evidencia». Cubrir hash de contraseñas, secreto JWT fuera del repo y revocación en logout.",
+            "John AFTER + CP-07",
+            "Cerramos autenticación y sesión: bcrypt costo 10 (INC-01), JWT solo por entorno con fail-fast (INC-02) "
+            "y logout que revoca el token (INC-03 / CP-07 → 401). John AFTER del 30-nov carga tres hashes bcrypt.",
         ),
         (
             "05",
             "RBAC: INC-07 /roles + IDOR paciente",
             "Nicolás",
             "curl 401/403/2xx",
-            "«Pendiente frase final». Mostrar 401 sin token, 403 rol insuficiente y 2xx con rol correcto.",
+            "INC-07 cerrado: sin token en /roles → 401; médico → 403; admin → 2xx. "
+            "IDOR de paciente y /usuarios con médico también en 403, confirmado en Selenium.",
         ),
         (
             "06",
             "Selenium obligatorio: pass rate post-fix",
             "Nicolás",
-            "report.html/json",
-            "«Pendiente frase final». Baseline EV2 11/11; reportar pass rate post-mitigación.",
+            "report.html/json · 17/17",
+            "Suite Selenium Gherkin post-mitigación: 17/17 en ~143 s (100 %). "
+            "Report HTML y JSON en Nicolas/Evidencias/Selenium.",
         ),
         (
             "07",
             "INC-04 delay + JMeter ramp a 5000 VU",
             "Ari",
-            "EV56-04 + jtl",
-            "Ya medido: delay before ~5,03 s → after ~0,03 s. Completar con ramp 100→5000 y techo de hardware si aplica.",
+            "EV56-04 + JMeter A–E",
+            "Delay artificial retirado: before ~5,03 s → after ~0,03 s. "
+            "JMeter A–E hasta 5000 VU con 0 % error HTTP; solo 100 VU cumple p95 ≤ 300 ms (reserva de capacidad).",
         ),
         (
             "08",
-            "ZAP / John / fuerza bruta (lo que exista)",
+            "ZAP / John / fuerza bruta",
             "Ari",
-            "Reportes",
-            "«Pendiente frase final». Solo mostrar lo que tenga path de evidencia.",
+            "EV56-15 · EV56-14 · EV56-10",
+            "ZAP AFTER: headers INC-05 en PASS; residual CSP. John AFTER: tres hashes bcrypt (INC-01 cerrado). "
+            "Lockout: cinco fallos 401 y el sexto 429 (EV56-10).",
         ),
         (
             "09",
             "Sonar delta + errores INC-06 + norma",
             "Skarlett",
-            "Capturas Sonar",
-            "«Pendiente frase final». Bugs/vulnerabilidades before/after y relación con 20.584 / DS 41 / 19.628.",
+            "Sonar final + tabla normativa",
+            "Sonar: vulnerabilidades backend 4→2; rating E residual. INC-06 cerrado en CP-17. "
+            "Norma: DS 41, 19.628, 20.584; Ley 21.719 horizonte 15-oct-2027. CP-14/16/18 con reserva fechada.",
         ),
         (
             "10",
             "Diagrama CI/CD con controles de seguridad",
             "Skarlett (+ Ninna)",
-            "Diagrama",
-            "Commit → build → unitarias → Sonar Quality Gate → imagen Docker → deploy lab → Selenium → (opcional) ZAP.",
+            "EV56-21 PNG",
+            "Hoy Sonar, Selenium, ZAP y JMeter se corren a mano. El diagrama es propuesta IE7: "
+            "PR → build → SAST → deploy lab → Selenium → ZAP nocturno opcional. Fail fast si falla gate o Selenium.",
         ),
         (
             "11",
             "KPIs G1–G6 (1 lámina resumen)",
             "Ninna",
-            "Gráficos",
-            "Resumen de desplazamiento Fallido→Aprobado, INC por severidad, Selenium, JMeter y Sonar. "
-            "Números congelados el 28.",
+            "Planillas G1–G6",
+            "KPIs congelados 30-11: aprobados 10→18; Selenium 17/17; JMeter solo 100 VU cumple 300 ms; "
+            "Sonar vulns BE 4→2; P0 mínimo 5/5 verificados.",
         ),
         (
             "12",
             "Dictamen + reservas + mantenimiento",
             "Ninna",
-            "§6",
-            "Dictamen provisional al 25-11: No certificado (INC-01 abierto). "
-            "Meta: Certificado con reservas si se verifican INC-01, 02, 03, 04 y 07.",
+            "§6.4",
+            "Dictamen al 30-11: Certificado con reservas. Cumplimos cinco INC con un crítico, Selenium 17/17 y JMeter 5000. "
+            "Reservas: TLS, reposo, backup, ZAP parcial, Sonar E/New Code y techo de capacidad. Plan 15 y 20-dic.",
         ),
         (
             "13",
             "Preguntas",
             "Todos",
             "—",
-            "Ensayar: ¿por qué no certifican si el delay bajó a 30 ms? Porque INC-01 crítico sigue abierto.",
+            "Ensayar: ¿por qué con reservas y no pleno? Porque TLS, reposo y backup siguen con plan fechado.",
         ),
     ]
 
@@ -974,19 +1002,22 @@ def gen_guion():
 
     add_heading(doc, "Preguntas probables (ensayar)", level=1)
     for q in [
-        "¿Por qué no certifican si el delay ya bajó a 30 ms? → Porque INC-01 crítico sigue abierto.",
-        "¿Qué es Certificado con reservas? → P0 cerrados + limitaciones explícitas (TLS lab, techo HW).",
-        "¿Dónde está la evidencia del requisito NFR-SEG-2? → Matriz → CP-15/CP-01 → INC-01 → path John.",
-        "¿Qué hace Selenium en el pipeline? → Regresión UI post-merge; no reemplaza DAST/SAST.",
+        "¿Por qué certifican con reservas y no pleno? → Quedan CP-14/16/18 y residuales Sonar/capacidad; no ocultamos limitaciones.",
+        "¿INC-01 está cerrado? → Sí: bcrypt + John AFTER (30-nov) carga hashes bcrypt.",
+        "¿Por qué el delay no basta solo? → Era uno de cinco P0; el crítico era INC-01.",
+        "¿Dónde está NFR-SEG-2? → Matriz → CP-15/CP-01 → INC-01 → Ari/Evidencias/EV56-14/.",
+        "¿Selenium reemplaza ZAP/Sonar? → No; es regresión UI (IE5). SAST/DAST van aparte (IE1).",
+        "¿El Quality Gate rojo tumba el dictamen? → No: es New Code; Overall no empeoró; vulns BE 4→2.",
     ]:
         add_bullet(doc, q, size=11)
 
-    add_heading(doc, "Checklist de ensayo (domingo AM)", level=1)
+    add_heading(doc, "Checklist de ensayo", level=1)
     for item in [
         "Cronómetro ≤ 10 min.",
-        "Cada voz tiene 1 captura real.",
-        "Números iguales a §5 del informe.",
-        "Lista de reservas igual al dictamen.",
+        "Cada voz tiene ≥1 captura real post-fix (deck HTML listo).",
+        "Números iguales a §5 del informe / EV56-22-KPIs.md.",
+        "Lista de reservas igual al §6.4.",
+        "Video: grabación del equipo (fuera del paquete documental).",
     ]:
         add_bullet(doc, item, size=11)
 
