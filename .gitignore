@@ -11,3 +11,5 @@ FRONTEND/.env
 **/.pytest_cache/
 *.pyc
 .cursor/
+
+**/_anteriores/
