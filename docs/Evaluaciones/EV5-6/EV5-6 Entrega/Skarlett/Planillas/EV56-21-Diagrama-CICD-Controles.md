@@ -82,7 +82,7 @@ flowchart TB
 | C4 | Lab Docker | IaC reproducible; verificar TLS, headers, CORS y 500 genéricos | CP-14, INC-05, INC-06 / CP-17, INC-16 | 27001 A.8.24 / A.8.31; DS 41 art. 8 | Equipo |
 | C5 | ZAP | Hoy manual (Ari). En propuesta: bloquear ante alerta High | INC-07, INC-05, CP-04 | 27001 A.8.29; Ley 20.584 art. 13 | Ari |
 | C6 | Selenium / JMeter | Selenium post-merge (obligatorio examen, Nicolás). JMeter manual (Ari) | INC-04, CP-05, CP-19 | 27001 A.8.29; NFR-PERF-1 (p95 ≤ 300 ms) | Nicolás / Ari |
-| C7 | Gate | Si falla audit crítico, Quality Gate con *New Code*, Selenium o ZAP High: no promover | Cualquier P0 abierto | 27001 A.8.25 / A.8.32; Ley 21.719 art. 14 quinquies (horizonte 1-dic-2026) | Equipo |
+| C7 | Gate | Si falla audit crítico, Quality Gate con *New Code*, Selenium o ZAP High: no promover | Cualquier P0 abierto | 27001 A.8.25 / A.8.32; Ley 21.719 art. 14 quinquies (horizonte 15-oct-2027, postergada por Ley 21.855) | Equipo |
 | C8 | Evidencias | Prefijo `EV56-` + path en bitácora | Trazabilidad del informe | DS 41 arts. 9, 11 y 12; Ley 21.663 art. 9 | Ninna integra |
 
 ## Métricas objetivo (propuesta; no medidas de un CI real)
