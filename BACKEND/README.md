@@ -8,8 +8,11 @@ API en Node.js (Express) con PostgreSQL. Intencionalmente vulnerable para fines 
 
 ## Instalación
 ```bash
+cp .env.example .env
 npm install
 ```
+
+Completa `DATABASE_URL` y `JWT_SECRET` en `.env`. No hay contraseña ni secreto por defecto: si faltan, el proceso termina al arrancar. No versionar `.env`.
 
 ## Base de datos
 1. Crear base de datos local (si no existe):
@@ -21,8 +24,7 @@ npm install
    \c cuidarteplus
    \i sql/init.sql
    ```
-3. Conexión por defecto: `postgres://postgres:postgres@localhost:5432/cuidarteplus`
-   - Puedes cambiarla con `DATABASE_URL`.
+3. Define `DATABASE_URL` en `.env` con usuario, contraseña, host, puerto y base. La contraseña es obligatoria dentro de esa URL.
 
 ## Ejecutar
 ```bash

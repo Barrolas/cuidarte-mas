@@ -25,12 +25,13 @@ root
 	|package.json
 	|README.md
 ```
-En el archivo `.env` se definen las variables de entorno que utilizará docker al momento de crear las imágenes, por lo que puedes modificarlas en el caso de tener otros servicios corriendo en tu equipo que utilicen los mismos puertos.
+Las variables de entorno no se versionan. Copia el ejemplo y completa los secretos en local:
 
-1. JWT_SECRET: `0d1d8132f0fde5beabb417b434ff10f1cae8635a461686b0f46ac9c2bbfbd0e8` Llave utilizada para cifrar y generar los tokens de sesión
-2. PORT_POSTGRES: `15442` Puerto expuesto que utilizará tu equipo para permitir acceder a la conexión a la base de datos
-3. PORT_BACKEND: `4444` Puerto expuesto que utilizará tu equipo para acceder a la API
-4. PORT_FRONTEND: `3333` Puerto expuesto que utilizará tu equipo para acceder al cliente - frontend
+```bash
+cp .env.example .env
+```
+
+`JWT_SECRET` y `POSTGRES_PASSWORD` son obligatorios: Docker Compose no trae un valor por defecto y la API no arranca si falta el secreto JWT o la contraseña de la base. No pegues esos valores en el repositorio, en commits ni en la documentación. El archivo `.env.example` lista el resto de variables (puertos de Postgres, API y frontend) para que puedas cambiarlos si ya tienes otros servicios en esos puertos. El backend y el frontend se configuran aparte: copia `BACKEND/.env.example` y `FRONTEND/.env.example` a `.env` en cada carpeta.
 
 ## Inicialización con Docker
 Abre la terminal y situate en la raíz del proyecto y ejecuta el comando:
@@ -40,10 +41,10 @@ Abre la terminal y situate en la raíz del proyecto y ejecuta el comando:
 3. El backend estará disponible en `http://localhost:4444` (o el puerto configurado en .env)
 4. La base de datos estará disponible para conectarse mediante:
 	4.1 Host: `localhost`
-	4.2 Port: `15442 `(o el configurado en .env)
-	4.3 Database: `cuidarteplus`
-	4.4 Nombre de usuario: `postgres`
-	4.5 Contraseña: `postgres`
+	4.2 Port: el valor de `PORT_POSTGRES` en `.env` (en el ejemplo, `15442`)
+	4.3 Database: el valor de `POSTGRES_DB` en `.env` (en el ejemplo, `cuidarteplus`)
+	4.4 Nombre de usuario: el valor de `POSTGRES_USER` en `.env` (en el ejemplo, `postgres`)
+	4.5 Contraseña: el valor de `POSTGRES_PASSWORD` en tu `.env` (obligatorio; no hay clave por defecto)
 
 ### Credenciales de laboratorio
 El dump (`BACKEND/sql/dump-cuidarteplus.sql`) ya trae contraseñas con bcrypt. Login UI/API:
