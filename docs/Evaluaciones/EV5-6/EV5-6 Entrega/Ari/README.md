@@ -6,10 +6,14 @@
 |-----------|-----|
 | [BACKLOG.md](./BACKLOG.md) | Checklist y DoD de tus ítems |
 | [Bitacora_Ejecucion.md](./Bitacora_Ejecucion.md) | Qué corriste, cuándo, resultado |
+| [CAMBIOS.md](./CAMBIOS.md) | Registro de cambios de código e incidentes (30-nov) |
+| [Handoff_Ninna.md](./Handoff_Ninna.md) | KPIs y estado INC para Ninna |
 | [Evidencias/](./Evidencias/README.md) | PNG, TXT, JMeter, ZAP, pcap |
 
-Arranque del ciclo: Docker Compose (`cuidarte-frontend` :3333, `cuidarte-api` :4444, `cuidarte-db` :15442).
+Arranque del ciclo: Docker Compose (`cuidarteplus-frontend-ev` :3333, `cuidarteplus-backend-ev` :4444, `cuidarteplus-postgres-ev` :15442).
 
-**Lab cerrado (no merge a `main`):** EV56-04 INC-04 · EV56-08 INC-05 · EV56-13 JMeter 5000 · EV56-17 Wireshark · EV56-15 ZAP baseline AFTER (no autenticado).  
-**Ejecutado, INC abierto:** EV56-14 John → CP-15 **Falla** (`No password hashes loaded`).  
-**Pendiente:** EV56-10 lockout con Nico · handoff KPIs a Ninna · (opcional) ZAP con Bearer.
+**Cerrado (evidencia 25–30 nov):** EV56-04 INC-04 · EV56-08 INC-05 · EV56-10 lockout · EV56-13 JMeter 5000 · EV56-14 John AFTER (bcrypt) · EV56-15 ZAP baseline AFTER (no autenticado) · EV56-17 Wireshark.
+
+**Código post-merge:** rama `fix/merge-pr10` (requireRole async + catch logout con `sendInternalError`). Ver [CAMBIOS.md](./CAMBIOS.md).
+
+**Pendiente operativo:** PR/merge + evidencias · handoff KPIs a Ninna · Sonar (Skarlett) · (limitación) ZAP autenticado.
