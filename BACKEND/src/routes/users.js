@@ -1,4 +1,5 @@
 const express = require("express");
+const bcrypt = require("bcrypt");
 const { pool } = require("../db");
 const validate = require("../middleware/validate");
 const { createUserSchema, updateUserSchema } = require("../validations/users");
@@ -6,6 +7,7 @@ const { getUserFromAuthHeader } = require("../middleware/authenticate");
 const { sendInternalError } = require("../utils/httpErrors");
 
 const router = express.Router();
+const BCRYPT_ROUNDS = 10;
 
 router.post("/", validate(createUserSchema), async (req, res) => {
   const { nombre_usuario, contrasena_hash, correo, rol_id } = req.body;
@@ -18,10 +20,12 @@ router.post("/", validate(createUserSchema), async (req, res) => {
       });
     }
 
+    const hashedPassword = await bcrypt.hash(contrasena_hash, BCRYPT_ROUNDS);
+
     // Crear usuario
     const result = await pool.query(
       "INSERT INTO usuarios (nombre_usuario, contrasena, correo) VALUES ($1, $2, $3) RETURNING id, nombre_usuario, correo, created_at",
-      [nombre_usuario, contrasena_hash, correo]
+      [nombre_usuario, hashedPassword, correo]
     );
     const newUser = result.rows[0];
 
@@ -335,7 +339,7 @@ async function updateUsuarioEmpresa(
     }
     if (contrasena_hash !== undefined) {
       updateFields.push(`contrasena=$${paramIndex++}`);
-      updateValues.push(contrasena_hash);
+      updateValues.push(await bcrypt.hash(contrasena_hash, BCRYPT_ROUNDS));
     }
     if (correo !== undefined) {
       updateFields.push(`correo=$${paramIndex++}`);
@@ -466,7 +470,7 @@ async function updateUsuarioSistemaMedico(
     }
     if (contrasena_hash !== undefined) {
       updateFields.push(`contrasena=$${paramIndex++}`);
-      updateValues.push(contrasena_hash);
+      updateValues.push(await bcrypt.hash(contrasena_hash, BCRYPT_ROUNDS));
     }
     if (correo !== undefined) {
       updateFields.push(`correo=$${paramIndex++}`);

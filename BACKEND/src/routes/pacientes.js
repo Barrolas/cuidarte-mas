@@ -1,8 +1,7 @@
 const express = require("express");
 const { pool } = require("../db");
 const validate = require("../middleware/validate");
-const delayMiddleware = require("../middleware/delay");
-const { authenticateJWT, authorizeRoles, getUserFromAuthHeader, getUserRoles } = require("../middleware/authenticate");
+const { getUserFromAuthHeader, getUserRoles } = require("../middleware/authenticate");
 const { pacienteSchema, updatePacienteSchema } = require("../validations/pacientes");
 const { normalizeRut } = require("../utils/rut");
 const { sendInternalError } = require("../utils/httpErrors");

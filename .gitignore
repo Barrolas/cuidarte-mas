@@ -1,7 +1,11 @@
 ﻿BACKEND/node_modules
 FRONTEND/node_modules
+# Secretos locales. Versionar solo los .env.example
 .env
+BACKEND/.env
+FRONTEND/.env
 **/.env
+!**/.env.example
 **/.venv/
 **/__pycache__/
 **/.pytest_cache/
