@@ -194,11 +194,7 @@ router.post("/logout", authenticateJWT, async (req, res) => {
     );
     res.json({ message: "Sesi?n cerrada correctamente" });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({
-      error: "Error en logout",
-      glosa: err.message || err.toString(),
-    });
+    sendInternalError(res, err, "Error al cerrar sesión");
   }
 });
 
