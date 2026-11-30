@@ -106,8 +106,8 @@ npm run start
 
 ## Notas
 - Los documentos de contratos se almacenan en DB (`documentos_contrato.document`) y se sirven desde `GET /contratos/:id/file`.
-- Contraseñas en texto plano a propósito (campo `contrasena_hash` no usa hash real).
-- Sin mitigaciones de seguridad (XSS/SQLi, etc.).
+- Contraseñas de laboratorio: el dump y el login usan **bcrypt** (cost ≥10). Seeds: `admin`/`admin`, `medico`/`medico`, `paciente`/`paciente`.
+- Script opcional en la imagen Docker: `node scripts/hash-lab-seeds.js` (rehash de seeds si el volumen Postgres quedó en texto plano).
 - La mayoría de los endpoints requieren autenticación mediante token Bearer en el header `Authorization`.
 - Los endpoints filtran datos por empresa según el `empresaId` contenido en el token JWT.
 - Todos los errores retornan formato: `{ error: "mensaje", glosa: "detalle del error" }`.

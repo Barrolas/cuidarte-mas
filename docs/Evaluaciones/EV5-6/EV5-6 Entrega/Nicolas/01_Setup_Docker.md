@@ -13,6 +13,23 @@ Comprueba:
 - http://localhost:3333/login  
 - http://localhost:4444/docs  
 
+Login lab: `medico` / `medico` (también `admin`/`admin`, `paciente`/`paciente`). El dump ya incluye hashes bcrypt.
+
+### Seeds bcrypt y `hash-lab-seeds.js`
+
+El `BACKEND/Dockerfile` copia `scripts/` a la imagen. Si el volumen Postgres quedó con seeds en texto plano (volumen previo a EV56-01), rehashea:
+
+```powershell
+docker compose exec cuidarteplus-backend-ev node scripts/hash-lab-seeds.js
+```
+
+O reinicia el volumen para cargar el dump hasheado:
+
+```powershell
+docker compose down -v
+docker compose up -d --build
+```
+
 **Baseline (EV56-00):** guarda en `Evidencias/Baseline/`:
 
 1. Login médico OK  

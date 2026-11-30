@@ -11,6 +11,8 @@ RUN npm ci --only=production
 # Copiar código de la aplicación
 COPY src/ ./src/
 COPY sql/ ./sql/
+# Scripts de laboratorio (p. ej. hash-lab-seeds.js para rehashear seeds)
+COPY scripts/ ./scripts/
 
 # Crear directorio para uploads (persistido vía volumen en docker-compose)
 RUN mkdir -p uploads/documentos

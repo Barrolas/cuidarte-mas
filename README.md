@@ -35,7 +35,7 @@ En el archivo `.env` se definen las variables de entorno que utilizará docker a
 ## Inicialización con Docker
 Abre la terminal y situate en la raíz del proyecto y ejecuta el comando:
 
-1. Ejecuta `docker-compose up -d` para levantar todos los servicios
+1. Ejecuta `docker compose up -d --build` para levantar todos los servicios
 2. El frontend estará disponible en `http://localhost:3333` (o el puerto configurado en .env)
 3. El backend estará disponible en `http://localhost:4444` (o el puerto configurado en .env)
 4. La base de datos estará disponible para conectarse mediante:
@@ -44,3 +44,31 @@ Abre la terminal y situate en la raíz del proyecto y ejecuta el comando:
 	4.3 Database: `cuidarteplus`
 	4.4 Nombre de usuario: `postgres`
 	4.5 Contraseña: `postgres`
+
+### Credenciales de laboratorio
+El dump (`BACKEND/sql/dump-cuidarteplus.sql`) ya trae contraseñas con bcrypt. Login UI/API:
+
+| Usuario | Contraseña |
+|---------|------------|
+| `admin` | `admin` |
+| `medico` | `medico` |
+| `paciente` | `paciente` |
+
+Si levantas el stack sobre un volumen Postgres **antiguo** (seeds en texto plano), rehashea desde el contenedor backend (el script va en la imagen):
+
+```bash
+docker compose exec cuidarteplus-backend-ev node scripts/hash-lab-seeds.js
+```
+
+Desde el host (con `DATABASE_URL` apuntando a Postgres):
+
+```bash
+node BACKEND/scripts/hash-lab-seeds.js
+```
+
+Volumen limpio (reimporta el dump hasheado):
+
+```bash
+docker compose down -v
+docker compose up -d --build
+```
