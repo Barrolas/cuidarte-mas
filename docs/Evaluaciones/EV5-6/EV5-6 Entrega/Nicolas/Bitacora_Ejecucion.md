@@ -19,6 +19,7 @@
 | 29-11-2026 | INC-14 | API | Verificado | Evidencias/INC-14/ | EV56-06 | POST /auditoria solo admin. |
 | 29-11-2026 | INC-13 / CP-03 | ambas | Verificado | Evidencias/INC-13/ | EV56-07 | DOCUMENTOS_DESCARGAR en auditoría. |
 | 29-11-2026 | EV56-11 Selenium | UI auto | Verificado | Evidencias/Selenium/EV56-11-* | EV56-11 | Suite Gherkin 17/17. |
+| 30-11-2026 | EV56-11 Selenium retest | UI auto | Verificado | Evidencias/Selenium/EV56-11-retest-final-* | EV56-11 | Retest sobre `9da03b4` (post PR #14 Skarlett); 17/17 en 2m24s. |
 | 29-11-2026 | EV56-12 SQLMap | API | Verificado | Evidencias/SQLMap/ | CP-04 | No inyectable. |
 | 29-11-2026 | EV56-16 Wireshark | red | Verificado | Evidencias/Wireshark/ | CP-14 apoyo | Sin tshark: nota EV56-16-nota.txt (captura GUI pendiente opcional). |
 

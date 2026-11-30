@@ -1,0 +1,20 @@
+EV56-11 Selenium retest final
+START=2026-11-30 13:12:40 -03:00
+COMMIT=9da03b4
+RESULT=17 passed in 144.04s (0:02:24)
+EXIT=0
+END=2026-11-30 13:15:07 -03:00
+
+Escenarios PASSED:
+- AUTH-01, AUTH-02, AUTH-03, AUTH-05 (medico/admin/paciente)
+- EXA-01, EXA-02, EXA-04
+- PAC-01, PAC-02, PAC-03
+- RBAC-01, RBAC-02, RBAC-03
+- REG-01
+- RES-01
+
+Artefactos:
+- EV56-11-retest-final-meta.txt
+- EV56-11-REPORTE_DETALLADO.md
+- INFORME_SELENIUM_AUTO.html
+- Informe_Seccion5_2_Selenium_Gherkin.md (actualizado)

@@ -8,7 +8,7 @@
 | Responsable | Nicolás Barra |
 | Evaluación | EV5-6 (MITIGAR) · tarea EV56-11 |
 | Tecnología | Gherkin (pytest-bdd) + Selenium 4 + POM |
-| Fecha y hora (local) | 29-11-2026 12:09 |
+| Fecha y hora (local) | 30-11-2026 13:15 |
 | URL frontend | http://localhost:3333 |
 
 ## 2. Resumen ejecutivo
@@ -22,7 +22,7 @@ Este reporte resume la ejecución automatizada de escenarios Gherkin sobre la in
 | Fallidos | 0 | Requieren corrección o INC abierto |
 | Omitidos | 0 | No ejecutados en esta corrida |
 | Tasa de éxito | **100.0%** | KPI para §5 del informe EP5 |
-| Duración total | **2.38 min** | Tiempo sumado de escenarios |
+| Duración total | **1.24 min** | Tiempo sumado de escenarios |
 
 ### 2.1 Conclusión general de los resultados
 
@@ -32,23 +32,23 @@ Se ejecutaron **17** escenarios sobre la interfaz web. **17** finalizaron **APRO
 
 | ID | Título | CP | Estado ejecución | Resultado esperado (resumen) | Resultado obtenido (resumen) | ms | Captura |
 |----|--------|-----|------------------|------------------------------|------------------------------|-----|---------|
-| AUTH-01 | Rechazo de credenciales inválidas | CP-01 | APROBADO | URL contiene /login; mensaje visible con texto de credenciales inválid… | La pantalla respondió como se esperaba en este caso de prueba.… | 968 | `AUTH-01-passed.png` |
-| AUTH-02 | Login médico exitoso (humo) | CP-01 | APROBADO | Redirección a /home; etiqueta de rol compatible con «Médico».… | La pantalla respondió como se esperaba en este caso de prueba.… | 1895 | `AUTH-02-passed.png` |
-| AUTH-03 | Cierre de sesión desde la UI | CP-07 | APROBADO | Tras logout, URL contiene /login; menú de sesión médico ya no aplica.… | La pantalla respondió como se esperaba en este caso de prueba.… | 4307 | `AUTH-03-passed.png` |
-| AUTH-05 | Humo de login por rol (admin, médico, paciente) | CP-01 | APROBADO | Para cada fila del esquema: /home y rol Admin, Médico o Paciente según… | La pantalla respondió como se esperaba en este caso de prueba.… | 1909 | `AUTH-05-passed.png` |
-| AUTH-05 | Humo de login por rol (admin, médico, paciente) | CP-01 | APROBADO | Para cada fila del esquema: /home y rol Admin, Médico o Paciente según… | La pantalla respondió como se esperaba en este caso de prueba.… | 1968 | `AUTH-05-passed.png` |
-| AUTH-05 | Humo de login por rol (admin, médico, paciente) | CP-01 | APROBADO | Para cada fila del esquema: /home y rol Admin, Médico o Paciente según… | La pantalla respondió como se esperaba en este caso de prueba.… | 2121 | `AUTH-05-passed.png` |
-| EXA-01 | Listado de exámenes y apertura de edición | CP-02 / CP-11 | APROBADO | Listado listo; formulario de edición de examen abierto.… | La pantalla respondió como se esperaba en este caso de prueba.… | 13548 | `EXA-01-passed.png` |
-| EXA-02 | Editar observaciones y guardar | CP-11 | APROBADO | Toast/listado confirma guardado o texto «Selenium CP-11 auto Gherkin» … | La pantalla respondió como se esperaba en este caso de prueba.… | 15100 | `EXA-02-passed.png` |
-| EXA-04 | Eliminar examen con confirmación | CP-11 | APROBADO | Diálogo Confirmar eliminación; examen ya no en listado.… | La pantalla respondió como se esperaba en este caso de prueba.… | 47103 | `EXA-04-passed.png` |
-| PAC-01 | Listado de pacientes cargado | CP-10 | APROBADO | Tabla de pacientes visible; ≥1 botón editar.… | La pantalla respondió como se esperaba en este caso de prueba.… | 7680 | `PAC-01-passed.png` |
-| PAC-02 | Abrir edición de paciente y volver | CP-10 | APROBADO | Formulario de edición visible; regreso al listado o cancelación OK.… | La pantalla respondió como se esperaba en este caso de prueba.… | 14351 | `PAC-02-passed.png` |
-| PAC-03 | Registrar paciente sintético (CP-10 completo) | CP-10 | APROBADO | Toast de éxito; fila con marcador CP10 Selenium visible.… | La pantalla respondió como se esperaba en este caso de prueba.… | 16417 | `PAC-03-passed.png` |
-| RBAC-01 | Médico no ve panel admin de usuarios | CP-08 | APROBADO | No aparece «Gestión de Usuarios» + LISTAR USUARIOS como panel admin.… | La pantalla respondió como se esperaba en este caso de prueba.… | 2826 | `RBAC-01-passed.png` |
-| RBAC-02 | Admin lista usuarios del seed | CP-08 | APROBADO | Vista con gestión de usuarios y nombres admin, medico y/o paciente en … | La pantalla respondió como se esperaba en este caso de prueba.… | 3821 | `RBAC-02-passed.png` |
-| RBAC-03 | Paciente: Mis Resultados sin menú admin | CP-12 | APROBADO | «Mis Resultados» o equivalente visible; sin Auditoría ni Gestión de Us… | La pantalla respondió como se esperaba en este caso de prueba.… | 1823 | `RBAC-03-passed.png` |
-| REG-01 | Registro de paciente e inicio de sesión | CP-09 | APROBADO | —… | La pantalla respondió como se esperaba en este caso de prueba.… | 3814 | `test_reg01_registro_exitoso_e_inicio_de_sesión-passed.png` |
-| RES-01 | Vista Mis Resultados del paciente | CP-12 | APROBADO | Vista de resultados del paciente renderizada (datos o estado vacío vál… | La pantalla respondió como se esperaba en este caso de prueba.… | 3061 | `RES-01-passed.png` |
+| AUTH-01 | Rechazo de credenciales inválidas | CP-01 | APROBADO | URL contiene /login; mensaje visible con texto de credenciales inválid… | La pantalla respondió como se esperaba en este caso de prueba.… | 1103 | `AUTH-01-passed.png` |
+| AUTH-02 | Login médico exitoso (humo) | CP-01 | APROBADO | Redirección a /home; etiqueta de rol compatible con «Médico».… | La pantalla respondió como se esperaba en este caso de prueba.… | 2037 | `AUTH-02-passed.png` |
+| AUTH-03 | Cierre de sesión desde la UI | CP-07 | APROBADO | Tras logout, URL contiene /login; menú de sesión médico ya no aplica.… | La pantalla respondió como se esperaba en este caso de prueba.… | 4551 | `AUTH-03-passed.png` |
+| AUTH-05 | Humo de login por rol (admin, médico, paciente) | CP-01 | APROBADO | Para cada fila del esquema: /home y rol Admin, Médico o Paciente según… | La pantalla respondió como se esperaba en este caso de prueba.… | 2158 | `AUTH-05-passed.png` |
+| AUTH-05 | Humo de login por rol (admin, médico, paciente) | CP-01 | APROBADO | Para cada fila del esquema: /home y rol Admin, Médico o Paciente según… | La pantalla respondió como se esperaba en este caso de prueba.… | 1941 | `AUTH-05-passed.png` |
+| AUTH-05 | Humo de login por rol (admin, médico, paciente) | CP-01 | APROBADO | Para cada fila del esquema: /home y rol Admin, Médico o Paciente según… | La pantalla respondió como se esperaba en este caso de prueba.… | 1978 | `AUTH-05-passed.png` |
+| EXA-01 | Listado de exámenes y apertura de edición | CP-02 / CP-11 | APROBADO | Listado listo; formulario de edición de examen abierto.… | La pantalla respondió como se esperaba en este caso de prueba.… | 4457 | `EXA-01-passed.png` |
+| EXA-02 | Editar observaciones y guardar | CP-11 | APROBADO | Toast/listado confirma guardado o texto «Selenium CP-11 auto Gherkin» … | La pantalla respondió como se esperaba en este caso de prueba.… | 6406 | `EXA-02-passed.png` |
+| EXA-04 | Eliminar examen con confirmación | CP-11 | APROBADO | Diálogo Confirmar eliminación; examen ya no en listado.… | La pantalla respondió como se esperaba en este caso de prueba.… | 18237 | `EXA-04-passed.png` |
+| PAC-01 | Listado de pacientes cargado | CP-10 | APROBADO | Tabla de pacientes visible; ≥1 botón editar.… | La pantalla respondió como se esperaba en este caso de prueba.… | 2705 | `PAC-01-passed.png` |
+| PAC-02 | Abrir edición de paciente y volver | CP-10 | APROBADO | Formulario de edición visible; regreso al listado o cancelación OK.… | La pantalla respondió como se esperaba en este caso de prueba.… | 4175 | `PAC-02-passed.png` |
+| PAC-03 | Registrar paciente sintético (CP-10 completo) | CP-10 | APROBADO | Toast de éxito; fila con marcador CP10 Selenium visible.… | La pantalla respondió como se esperaba en este caso de prueba.… | 8279 | `PAC-03-passed.png` |
+| RBAC-01 | Médico no ve panel admin de usuarios | CP-08 | APROBADO | No aparece «Gestión de Usuarios» + LISTAR USUARIOS como panel admin.… | La pantalla respondió como se esperaba en este caso de prueba.… | 3004 | `RBAC-01-passed.png` |
+| RBAC-02 | Admin lista usuarios del seed | CP-08 | APROBADO | Vista con gestión de usuarios y nombres admin, medico y/o paciente en … | La pantalla respondió como se esperaba en este caso de prueba.… | 4131 | `RBAC-02-passed.png` |
+| RBAC-03 | Paciente: Mis Resultados sin menú admin | CP-12 | APROBADO | «Mis Resultados» o equivalente visible; sin Auditoría ni Gestión de Us… | La pantalla respondió como se esperaba en este caso de prueba.… | 1834 | `RBAC-03-passed.png` |
+| REG-01 | Registro de paciente e inicio de sesión | CP-09 | APROBADO | Cuenta creada; redirección a login o mensaje de éxito; home con rol Pa… | La pantalla respondió como se esperaba en este caso de prueba.… | 4285 | `REG-01-passed.png` |
+| RES-01 | Vista Mis Resultados del paciente | CP-12 | APROBADO | Vista de resultados del paciente renderizada (datos o estado vacío vál… | La pantalla respondió como se esperaba en este caso de prueba.… | 3110 | `RES-01-passed.png` |
 
 ## 4. Resumen de resultados (lenguaje natural)
 
@@ -87,7 +87,7 @@ Síntesis de lo que se observó en la interfaz en esta corrida. El detalle técn
 - **Resultado esperado:** URL contiene /login; mensaje visible con texto de credenciales inválidas; no se crea sesión válida en el cliente.
 - **Resultado obtenido:** La pantalla respondió como se esperaba en este caso de prueba.
 - **Criterio de aprobación:** Aserciones Gherkin en pantalla de login sin redirección a /home.
-- **Duración:** 968 ms
+- **Duración:** 1103 ms
 - **Secuencia registrada:**
   1. aplicación disponible (hook @before abre URL base)
   2. intentar login usuarioinvalido
@@ -107,7 +107,7 @@ Síntesis de lo que se observó en la interfaz en esta corrida. El detalle técn
 - **Resultado esperado:** Redirección a /home; etiqueta de rol compatible con «Médico».
 - **Resultado obtenido:** La pantalla respondió como se esperaba en este caso de prueba.
 - **Criterio de aprobación:** URL /home y rol visible en layout.
-- **Duración:** 1895 ms
+- **Duración:** 2037 ms
 - **Secuencia registrada:**
   1. aplicación disponible (hook @before abre URL base)
   2. login esperando home medico
@@ -128,7 +128,7 @@ Síntesis de lo que se observó en la interfaz en esta corrida. El detalle técn
 - **Resultado obtenido:** La pantalla respondió como se esperaba en este caso de prueba.
 - **Criterio de aprobación:** assert URL /login tras cerrar sesión en UI.
 - **Observación:** No valida revocación JWT (ver REPORTE_CP07_API.md).
-- **Duración:** 4307 ms
+- **Duración:** 4551 ms
 - **Secuencia registrada:**
   1. aplicación disponible (hook @before abre URL base)
   2. login medico
@@ -148,7 +148,7 @@ Síntesis de lo que se observó en la interfaz en esta corrida. El detalle técn
 - **Resultado esperado:** Para cada fila del esquema: /home y rol Admin, Médico o Paciente según usuario.
 - **Resultado obtenido:** La pantalla respondió como se esperaba en este caso de prueba.
 - **Criterio de aprobación:** Tres ejecuciones del esquema BDD (Examples) en verde.
-- **Duración:** 1909 ms
+- **Duración:** 2158 ms
 - **Secuencia registrada:**
   1. aplicación disponible (hook @before abre URL base)
   2. login esperando home medico
@@ -168,7 +168,7 @@ Síntesis de lo que se observó en la interfaz en esta corrida. El detalle técn
 - **Resultado esperado:** Para cada fila del esquema: /home y rol Admin, Médico o Paciente según usuario.
 - **Resultado obtenido:** La pantalla respondió como se esperaba en este caso de prueba.
 - **Criterio de aprobación:** Tres ejecuciones del esquema BDD (Examples) en verde.
-- **Duración:** 1968 ms
+- **Duración:** 1941 ms
 - **Secuencia registrada:**
   1. aplicación disponible (hook @before abre URL base)
   2. login esperando home admin
@@ -188,7 +188,7 @@ Síntesis de lo que se observó en la interfaz en esta corrida. El detalle técn
 - **Resultado esperado:** Para cada fila del esquema: /home y rol Admin, Médico o Paciente según usuario.
 - **Resultado obtenido:** La pantalla respondió como se esperaba en este caso de prueba.
 - **Criterio de aprobación:** Tres ejecuciones del esquema BDD (Examples) en verde.
-- **Duración:** 2121 ms
+- **Duración:** 1978 ms
 - **Secuencia registrada:**
   1. aplicación disponible (hook @before abre URL base)
   2. login esperando home paciente
@@ -208,7 +208,7 @@ Síntesis de lo que se observó en la interfaz en esta corrida. El detalle técn
 - **Resultado esperado:** Listado listo; formulario de edición de examen abierto.
 - **Resultado obtenido:** La pantalla respondió como se esperaba en este caso de prueba.
 - **Criterio de aprobación:** assert_list_ready y assert_edit_form.
-- **Duración:** 13548 ms
+- **Duración:** 4457 ms
 - **Secuencia registrada:**
   1. aplicación disponible (hook @before abre URL base)
   2. login medico
@@ -230,7 +230,7 @@ Síntesis de lo que se observó en la interfaz en esta corrida. El detalle técn
 - **Resultado esperado:** Toast/listado confirma guardado o texto «Selenium CP-11 auto Gherkin» persistido.
 - **Resultado obtenido:** La pantalla respondió como se esperaba en este caso de prueba.
 - **Criterio de aprobación:** Mensaje de éxito o retorno a listado tras guardar.
-- **Duración:** 15100 ms
+- **Duración:** 6406 ms
 - **Secuencia registrada:**
   1. aplicación disponible (hook @before abre URL base)
   2. login medico
@@ -253,17 +253,17 @@ Síntesis de lo que se observó en la interfaz en esta corrida. El detalle técn
 - **Resultado esperado:** Diálogo Confirmar eliminación; examen ya no en listado.
 - **Resultado obtenido:** La pantalla respondió como se esperaba en este caso de prueba.
 - **Criterio de aprobación:** EXA-04 en verde; solo admin ve eliminar.
-- **Duración:** 47103 ms
+- **Duración:** 18237 ms
 - **Secuencia registrada:**
   1. aplicación disponible (hook @before abre URL base)
   2. login admin
   3. /examenes
   4. tab nuevo examen
-  5. crear examen SELENIUM-EXA-04-4881707
+  5. crear examen SELENIUM-EXA-04-5230371
   6. listar examenes
-  7. eliminar solicitud SELENIUM-EXA-04-4881707
+  7. eliminar solicitud SELENIUM-EXA-04-5230371
   8. confirmar eliminación
-  9. assert sin SELENIUM-EXA-04-4881707
+  9. assert sin SELENIUM-EXA-04-5230371
 - **Evidencia gráfica:** `Evidencias/Selenium/EXA-04-passed.png`
 - **Capturas intermedias:** 9 imágenes en `Evidencias/Selenium/steps/` (una por paso Gherkin).
 
@@ -278,7 +278,7 @@ Síntesis de lo que se observó en la interfaz en esta corrida. El detalle técn
 - **Resultado esperado:** Tabla de pacientes visible; ≥1 botón editar.
 - **Resultado obtenido:** La pantalla respondió como se esperaba en este caso de prueba.
 - **Criterio de aprobación:** assert_table_ready y count_edit_buttons ≥ 1.
-- **Duración:** 7680 ms
+- **Duración:** 2705 ms
 - **Secuencia registrada:**
   1. aplicación disponible (hook @before abre URL base)
   2. login medico
@@ -298,7 +298,7 @@ Síntesis de lo que se observó en la interfaz en esta corrida. El detalle técn
 - **Resultado esperado:** Formulario de edición visible; regreso al listado o cancelación OK.
 - **Resultado obtenido:** La pantalla respondió como se esperaba en este caso de prueba.
 - **Criterio de aprobación:** Formulario visible y acción volver/cancelar ejecutada.
-- **Duración:** 14351 ms
+- **Duración:** 4175 ms
 - **Secuencia registrada:**
   1. aplicación disponible (hook @before abre URL base)
   2. login medico
@@ -320,7 +320,7 @@ Síntesis de lo que se observó en la interfaz en esta corrida. El detalle técn
 - **Resultado esperado:** Toast de éxito; fila con marcador CP10 Selenium visible.
 - **Resultado obtenido:** La pantalla respondió como se esperaba en este caso de prueba.
 - **Criterio de aprobación:** PAC-03 aprobado con datos únicos.
-- **Duración:** 16417 ms
+- **Duración:** 8279 ms
 - **Secuencia registrada:**
   1. aplicación disponible (hook @before abre URL base)
   2. login medico
@@ -344,7 +344,7 @@ Síntesis de lo que se observó en la interfaz en esta corrida. El detalle técn
 - **Resultado esperado:** No aparece «Gestión de Usuarios» + LISTAR USUARIOS como panel admin.
 - **Resultado obtenido:** La pantalla respondió como se esperaba en este caso de prueba.
 - **Criterio de aprobación:** Contenido de página sin panel de administración de usuarios.
-- **Duración:** 2826 ms
+- **Duración:** 3004 ms
 - **Secuencia registrada:**
   1. aplicación disponible (hook @before abre URL base)
   2. login medico
@@ -364,7 +364,7 @@ Síntesis de lo que se observó en la interfaz en esta corrida. El detalle técn
 - **Resultado esperado:** Vista con gestión de usuarios y nombres admin, medico y/o paciente en tabla.
 - **Resultado obtenido:** La pantalla respondió como se esperaba en este caso de prueba.
 - **Criterio de aprobación:** Texto de página incluye gestión de usuarios y filas seed.
-- **Duración:** 3821 ms
+- **Duración:** 4131 ms
 - **Secuencia registrada:**
   1. aplicación disponible (hook @before abre URL base)
   2. login admin
@@ -384,7 +384,7 @@ Síntesis de lo que se observó en la interfaz en esta corrida. El detalle técn
 - **Resultado esperado:** «Mis Resultados» o equivalente visible; sin Auditoría ni Gestión de Usuarios.
 - **Resultado obtenido:** La pantalla respondió como se esperaba en este caso de prueba.
 - **Criterio de aprobación:** Navegación acotada al rol paciente.
-- **Duración:** 1823 ms
+- **Duración:** 1834 ms
 - **Secuencia registrada:**
   1. aplicación disponible (hook @before abre URL base)
   2. login paciente
@@ -397,22 +397,22 @@ Síntesis de lo que se observó en la interfaz en esta corrida. El detalle técn
 - **Estado:** APROBADO
 - **Caso de prueba:** CP-09
 - **Feature:** `registro.feature`
-- **Precondición:** 
-- **Objetivo / qué valida:** —
-- **Datos de prueba:** —
-- **Resultado esperado:** —
+- **Precondición:** API registro disponible; sin sesión previa.
+- **Objetivo / qué valida:** Flujo /registro con datos sintéticos y login posterior como paciente.
+- **Datos de prueba:** usuario/correo generados en test_data.registro_sintetico()
+- **Resultado esperado:** Cuenta creada; redirección a login o mensaje de éxito; home con rol Paciente.
 - **Resultado obtenido:** La pantalla respondió como se esperaba en este caso de prueba.
-- **Criterio de aprobación:** —
-- **Duración:** 3814 ms
+- **Criterio de aprobación:** REG-01 en verde; usuario único por corrida.
+- **Duración:** 4285 ms
 - **Secuencia registrada:**
   1. aplicación disponible (hook @before abre URL base)
   2. /registro
-  3. registro usuario paciente.selenium.4981487
+  3. registro usuario paciente.selenium.5294360
   4. assert registro OK
-  5. login post-registro paciente.selenium.4981487
+  5. login post-registro paciente.selenium.5294360
   6. assert /home
   7. assert rol Paciente
-- **Evidencia gráfica:** `Evidencias/Selenium/test_reg01_registro_exitoso_e_inicio_de_sesión-passed.png`
+- **Evidencia gráfica:** `Evidencias/Selenium/REG-01-passed.png`
 - **Capturas intermedias:** 7 imágenes en `Evidencias/Selenium/steps/` (una por paso Gherkin).
 
 ### RES-01 — Vista Mis Resultados del paciente
@@ -426,7 +426,7 @@ Síntesis de lo que se observó en la interfaz en esta corrida. El detalle técn
 - **Resultado esperado:** Vista de resultados del paciente renderizada (datos o estado vacío válido).
 - **Resultado obtenido:** La pantalla respondió como se esperaba en este caso de prueba.
 - **Criterio de aprobación:** assert_patient_results_view sin error.
-- **Duración:** 3061 ms
+- **Duración:** 3110 ms
 - **Secuencia registrada:**
   1. aplicación disponible (hook @before abre URL base)
   2. login paciente
