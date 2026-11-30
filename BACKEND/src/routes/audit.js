@@ -2,7 +2,7 @@ const express = require("express");
 
 const { pool } = require("../db");
 const { authenticateJWT, authorizeRoles, getUserRoles } = require("../middleware/authenticate");
-
+const jwt = require("jsonwebtoken");
 const { sendInternalError } = require("../utils/httpErrors");
 
 const router = express.Router();

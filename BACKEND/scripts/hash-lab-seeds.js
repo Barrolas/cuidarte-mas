@@ -1,3 +1,13 @@
+/**
+ * Rehashea seeds de laboratorio (admin/medico/paciente) con bcrypt cost 10.
+ * Uso en Docker (imagen incluye scripts/):
+ *   docker compose exec cuidarteplus-backend-ev node scripts/hash-lab-seeds.js
+ * Uso en host (DATABASE_URL hacia Postgres):
+ *   node BACKEND/scripts/hash-lab-seeds.js
+ *
+ * Nota: un volumen limpio con dump-cuidarteplus.sql ya trae hashes; este script
+ * sirve para volúmenes antiguos con contraseñas en texto plano.
+ */
 const bcrypt = require("bcrypt");
 const { pool } = require("../src/db");
 

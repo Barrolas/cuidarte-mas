@@ -128,3 +128,37 @@ Formato: fecha · ítem · resultado · evidencia.
 - **Residual (HTML):** CSP 10055 Medium ×2; Permissions-Policy 10063 Low ×2; cache 10049 Info ×3.
 - **Evidencia:** `Evidencias/EV56-15/Zap-1.png`, `Zap-2.png`, `EV56-15-zap-baseline-after.html` (Generated Sat, 28 Nov 2026 20:02:56), `zap.yaml`, `EV56-15-zap-resumen.txt`. Índice: [`Evidencias/EV56-15/README.md`](./Evidencias/EV56-15/README.md).
 - **Siguiente:** EV56-10 lockout con Nico; ping Ninna (JMeter + ZAP + John + headers). Scan autenticado opcional. No merge a `main`.
+
+---
+
+## 2026-11-30 — Merge PR #10 + fixes post-merge (`fix/merge-pr10`)
+
+- **Qué:** resolución de conflictos (app.js, catch con sendInternalError, documentos sin delay, roles sin JWT inseguro, users imports) y dos bugs post-merge: `requireRole` duplicado en `documentos.js` (se dejó la versión async) y catch de logout en `auth.js` → `sendInternalError`.
+- **Pruebas:** hash-lab-seeds (docker cp + node); `POST /documentos` → 201 (examen 2, paciente 10); logout 200 y mismo token → 401.
+- **Evidencia:** capturas de prueba en sesión local; detalle en `CAMBIOS.md`.
+- **Siguiente:** commit/PR de la rama; Sonar (Skarlett).
+
+---
+
+## 2026-11-30 — EV56-14 John AFTER (INC-01)
+
+- **Qué:** export de hashes bcrypt + `docker run ghcr.io/openwall/john --format=bcrypt --max-run-time=60`.
+- **Resultado:** Loaded 3 password hashes, 3 salts, bcrypt cost 1024. INC-01 cerrado a nivel almacenamiento.
+- **Riesgo residual:** una clave de seed débil (usuario = password) fue crackeada; falta política de contraseñas; mitiga el lockout.
+- **Evidencia:** `Evidencias/EV56-14/` (captura Loaded 3…; sin mostrar líneas crackeadas). `hashes.txt` y `john.pot` eliminados localmente (no versionar).
+
+---
+
+## 2026-11-30 — EV56-10 lockout / fuerza bruta
+
+- **Qué:** 6 POST `/autenticacion/login` con usuario `medico` y password incorrecta.
+- **Resultado:** intentos 1–5 → **401**; intento 6 → **429**. Segundo run dentro de la ventana → todos **429** (bloqueo vigente ~15 min).
+- **Evidencia:** `Evidencias/EV56-10/` (secuencia 401→429 + captura de ventana bloqueada).
+- **Siguiente:** handoff KPIs a Ninna; PR con evidencias.
+
+---
+
+## 2026-11-30 — Documentación
+
+- Se agregó `CAMBIOS.md` (registro de incidentes, merge y post-fix).
+- Se actualizaron `README.md` y checklist de `BACKLOG.md`.

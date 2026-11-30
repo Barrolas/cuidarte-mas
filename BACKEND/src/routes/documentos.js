@@ -1,10 +1,19 @@
+const path = require("path");
 const express = require("express");
 const multer = require("multer");
 const { pool } = require("../db");
 const { getUserFromAuthHeader, getUserRoles } = require("../middleware/authenticate");
 const { sendInternalError } = require("../utils/httpErrors");
-
 const router = express.Router();
+
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const ALLOWED_MIME = new Set([
+  "application/pdf",
+  "image/jpeg",
+  "image/jpg",
+  "image/png",
+]);
+const ALLOWED_EXT = new Set([".pdf", ".png", ".jpg", ".jpeg"]);
 
 async function requireRole(req, allowedRoles) {
   const authUser = await getUserFromAuthHeader(req);
@@ -24,26 +33,41 @@ async function requireRole(req, allowedRoles) {
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: {
-    fileSize: 10 * 1024 * 1024, // 10MB
+    fileSize: MAX_FILE_BYTES,
   },
   fileFilter: (req, file, cb) => {
-    const allowedMimes = [
-      "application/pdf",
-      "image/jpeg",
-      "image/jpg",
-      "image/png"
-    ];
-    if (allowedMimes.includes(file.mimetype)) {
+    const ext = path.extname(file.originalname || "").toLowerCase();
+    if (ALLOWED_MIME.has(file.mimetype) && ALLOWED_EXT.has(ext)) {
       cb(null, true);
-    } else {
-      cb(new Error("Solo se permiten archivos PDF, JPG o PNG"), false);
+      return;
     }
+    const err = new Error("Tipo de archivo no permitido");
+    err.code = "LIMIT_FILE_TYPE";
+    cb(err);
   },
 });
 
-// Subir documento de examen (medico y admin)
+function uploadDocumento(req, res, next) {
+  upload.single("documento")(req, res, (err) => {
+    if (!err) return next();
+    if (err.code === "LIMIT_FILE_SIZE") {
+      return res.status(413).json({
+        error: "Archivo demasiado grande",
+        glosa: "El archivo supera el tamaño máximo permitido (5 MB)",
+      });
+    }
+    if (err.code === "LIMIT_FILE_TYPE") {
+      return res.status(400).json({
+        error: "Tipo de archivo no permitido",
+        glosa: "Solo se permiten archivos PDF, PNG, JPG o JPEG",
+      });
+    }
+    return sendInternalError(res, err, "Error al subir documentos");
+  });
+}
 
-router.post("/", upload.single("documento"), async (req, res) => {
+// Subir documento de examen (médico y admin)
+router.post("/", uploadDocumento, async (req, res) => {
   try {
     const authCheck = await requireRole(req, ["medico", "admin"]);
     if (authCheck.error) {

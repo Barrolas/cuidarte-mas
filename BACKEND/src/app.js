@@ -1,5 +1,3 @@
-const path = require("path");
-const fs = require("fs");
 const express = require("express");
 const cors = require("cors");
 const morgan = require("morgan");
@@ -45,9 +43,6 @@ app.use((req, res, next) => {
 app.use(express.json());
 app.use(morgan("dev"));
 
-const uploadsDir = path.join(__dirname, "..", "uploads", "documentos");
-fs.mkdirSync(uploadsDir, { recursive: true });
-
 app.use("/autenticacion", authRoutes);
 app.use("/usuarios", userRoutes);
 app.use("/pacientes", pacientesRoutes);
@@ -62,8 +57,6 @@ app.use("/docs", swaggerUi.serve, swaggerUi.setup(openapi));
 app.get("/openapi.json", (req, res) => {
   res.json(openapi);
 });
-
-app.use("/files/documentos", express.static(uploadsDir));
 
 app.get("/", (req, res) => {
   res.json({ name: "cuidarteplus", status: "ok" });

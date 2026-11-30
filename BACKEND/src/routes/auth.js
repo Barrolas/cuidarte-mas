@@ -3,8 +3,6 @@ const bcrypt = require("bcrypt");
 const crypto = require("crypto");
 const jwt = require("jsonwebtoken");
 
-const { sendInternalError } = require("../utils/httpErrors");
-
 const { pool } = require("../db");
 const { getJwtSecret } = require("../config/jwt");
 const {
@@ -22,6 +20,7 @@ const validate = require("../middleware/validate");
 const { loginSchema, registerSchema } = require("../validations/auth");
 const { normalizeRut } = require("../utils/rut");
 
+const { sendInternalError } = require("../utils/httpErrors");
 const router = express.Router();
 
 router.post("/login", loginRateLimit, validate(loginSchema), async (req, res) => {
@@ -33,14 +32,14 @@ router.post("/login", loginRateLimit, validate(loginSchema), async (req, res) =>
     );
     if (result.rows.length === 0) {
       registerLoginFailure(req.loginRateLimitKey);
-      return res.status(401).json({ error: "Credenciales inv?lidas" });
+      return res.status(401).json({ error: "Credenciales inválidas" });
     }
 
     const user = result.rows[0];
     const isValid = await bcrypt.compare(password, user.contrasena);
     if (!isValid) {
       registerLoginFailure(req.loginRateLimitKey);
-      return res.status(401).json({ error: "Credenciales inv?lidas" });
+      return res.status(401).json({ error: "Credenciales inválidas" });
     }
     registerLoginSuccess(req.loginRateLimitKey);
 
@@ -80,7 +79,7 @@ router.post("/login", loginRateLimit, validate(loginSchema), async (req, res) =>
 
     await pool.query(
       "INSERT INTO auditoria (usuario_id, accion) VALUES ($1, $2)",
-      [user.id, "LOGIN: usuario inici? sesi?n"]
+      [user.id, "LOGIN: usuario inició sesión"]
     );
 
     res.json({ token });
@@ -118,7 +117,7 @@ router.post("/registro", validate(registerSchema), async (req, res) => {
     if (usuarioCheck.rows.length > 0) {
       return res.status(400).json({
         error: "Usuario o correo duplicado",
-        glosa: "El nombre de usuario o correo electr?nico ya est? en uso",
+        glosa: "El nombre de usuario o correo electrónico ya está en uso",
       });
     }
 
@@ -164,7 +163,6 @@ router.post("/registro", validate(registerSchema), async (req, res) => {
       usuario: user,
     });
   } catch (err) {
-    console.error(err);
     if (err.code === "23505") {
       return res.status(400).json({
         error: "Error al registrar",
@@ -192,11 +190,11 @@ router.post("/logout", authenticateJWT, async (req, res) => {
     );
     await pool.query(
       "INSERT INTO auditoria (usuario_id, accion) VALUES ($1, $2)",
-      [decoded?.usuarioId || null, "LOGOUT: usuario cerr? sesi?n"]
+      [decoded?.usuarioId || null, "LOGOUT: usuario cerró sesión"]
     );
-    res.json({ message: "Sesi?n cerrada correctamente" });
+    res.json({ message: "Sesión cerrada correctamente" });
   } catch (err) {
-    sendInternalError(res, err, "Error en logout");
+    sendInternalError(res, err, "Error al cerrar sesión");
   }
 });
 

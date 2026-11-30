@@ -1,10 +1,9 @@
 const express = require("express");
 const { pool } = require("../db");
 const validate = require("../middleware/validate");
-const { authenticateJWT, authorizeRoles, getUserFromAuthHeader, getUserRoles } = require("../middleware/authenticate");
-const { sendInternalError } = require("../utils/httpErrors");
-
+const { getUserFromAuthHeader, getUserRoles } = require("../middleware/authenticate");
 const { examenMedicoSchema, updateExamenMedicoSchema } = require("../validations/examenes");
+const { sendInternalError } = require("../utils/httpErrors");
 const router = express.Router();
 
 async function requireRole(req, allowedRoles) {

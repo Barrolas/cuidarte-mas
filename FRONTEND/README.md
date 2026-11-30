@@ -1,5 +1,9 @@
 # React + Vite
 
+## Variables de entorno
+
+Copia `.env.example` a `.env` y ajusta `VITE_API_URL` si la API no está en `http://localhost:4444`. No versionar `.env`.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

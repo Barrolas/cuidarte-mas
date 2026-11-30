@@ -1,0 +1,3 @@
+# Postgres corre init-db.sh en Linux. core.autocrlf en Windows lo deja
+# con CRLF y el contenedor falla: /bin/bash^M: bad interpreter.
+*.sh text eol=lf

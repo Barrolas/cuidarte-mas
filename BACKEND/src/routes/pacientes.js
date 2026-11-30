@@ -1,11 +1,10 @@
 const express = require("express");
 const { pool } = require("../db");
 const validate = require("../middleware/validate");
-const { authenticateJWT, authorizeRoles, getUserFromAuthHeader, getUserRoles } = require("../middleware/authenticate");
-const { sendInternalError } = require("../utils/httpErrors");
-
+const { getUserFromAuthHeader, getUserRoles } = require("../middleware/authenticate");
 const { pacienteSchema, updatePacienteSchema } = require("../validations/pacientes");
 const { normalizeRut } = require("../utils/rut");
+const { sendInternalError } = require("../utils/httpErrors");
 const router = express.Router();
 
 async function requireRole(req, allowedRoles) {
@@ -105,7 +104,6 @@ router.post("/", validate(pacienteSchema), async (req, res) => {
 
     res.status(201).json(result.rows[0]);
   } catch (err) {
-    console.error(err);
     if (err.code === "23505") {
       return res.status(400).json({
         error: "Error al crear paciente",

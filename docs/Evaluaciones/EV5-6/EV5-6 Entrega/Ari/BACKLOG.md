@@ -12,12 +12,12 @@ Estándares: **25010** (desempeño, seguridad), **27001** (hardening), **29119**
 
 - [x] EV56-04 INC-04 quitar delay *(before/after + humo FE 2026-11-25; Nico avisado)*  
 - [x] EV56-08 INC-05 CORS + headers *(curl + humo FE + /docs 2026-11-27)*  
-- [ ] EV56-10 Fuerza bruta / lockout (evidencia + sync Nico)  
+- [x] EV56-10 Fuerza bruta / lockout *(5×401 → 429 + ventana 15 min; 2026-11-30)*  
 - [x] EV56-13 JMeter → 5000 VU *(A–E 2026-11-27; E = 5000 logins, error HTTP 0 %)*  
-- [x] EV56-14 John retest *(2026-11-28; INC-01 **sigue abierto** — No password hashes loaded)*  
+- [x] EV56-14 John retest *(before 2026-11-28 abierto; AFTER 2026-11-30: 3 hashes bcrypt cost 1024 → INC-01 cerrado)*  
 - [x] EV56-15 ZAP baseline AFTER *(2026-11-28; no autenticado; INC-05 PASS; residual CSP/Permissions-Policy/cache)*  
 - [x] EV56-17 Wireshark carga *(pcap + I/O Graph D 2500 y E 5000)*  
-- [ ] Handoff KPIs a Ninna  
+- [x] Handoff KPIs a Ninna *(tabla + rutas + estado INC; borrador 2026-11-30)*  
 
 ---
 
@@ -49,14 +49,12 @@ Estándares: **25010** (desempeño, seguridad), **27001** (hardening), **29119**
 ## EV56-10 — Fuerza bruta (pizarrón)
 
 1. **Antes:** N intentos fallidos de login sin bloqueo (captura/conteo).  
-2. Definir con Nicolás mitigación (rate-limit / lockout temporal / captcha de lab).  
-3. **Después:** mismo ataque controlado → bloqueo o 429.  
+2. Mitigación: `loginRateLimit` (5 fallos → 429, ventana ~15 min).  
+3. **Después (2026-11-30):** 5× 401 + 6.º 429; reintento en ventana → 429.  
 4. Relacionar con ISO 25010 (seguridad) y REC lockout de EV2.  
-5. Entregar before/after a Ninna.
+5. Entregar evidencia a Ninna — carpeta [`Evidencias/EV56-10/`](./Evidencias/EV56-10/).
 
-**DoD:** caso SEG documentado; si no hay código aún, dejar evidencia del fallo + requisito de mitigación (pero el examen pide mitigar: priorizar fix).
-
----
+**DoD:** caso SEG documentado con 401→429. **Cumplido** 2026-11-30.
 
 ## EV56-13 — JMeter 5000 usuarios (obligatorio)
 
@@ -75,14 +73,12 @@ Estándares: **25010** (desempeño, seguridad), **27001** (hardening), **29119**
 
 ## EV56-14 — John retest (post-bcrypt)
 
-1. Esperar EV56-01 de Nicolás. **Pendiente** — bcrypt no está en esta BD.  
-2. Extraer hashes a archivo de laboratorio. **Hecho** (montado en el contenedor; `hashes.txt` no versionado).  
-3. Ejecutar John: debe reconocer bcrypt (no “No password hashes loaded” por plain). **Ejecutado 2026-11-28** — John respondió **No password hashes loaded (see FAQ)**. Sigue texto plano.  
+1. Esperar EV56-01 / bcrypt en BD. **Hecho** (login con `bcrypt.compare` + `hash-lab-seeds.js`).  
+2. Extraer hashes a archivo de laboratorio. **Hecho** (`hashes.txt` no versionado; borrado tras la prueba).  
+3. Ejecutar John `--format=bcrypt`. **Before 2026-11-28:** No password hashes loaded. **After 2026-11-30:** Loaded 3 password hashes, 3 salts, cost 1024.  
 4. Evidencia terminal + conclusión CP-15. **Hecho** — [`Evidencias/EV56-14/`](./Evidencias/EV56-14/README.md).
 
-**DoD:** INC-01 verificado desde lado hashes. **No cumplido.** Retest hecho; INC-01 **abierto**. Repetir cuando Nico aplique EV56-01.
-
----
+**DoD:** INC-01 verificado desde lado hashes. **Cumplido** 2026-11-30. Riesgo residual: clave débil en seed (usuario = password); mitiga lockout; falta política de contraseñas.
 
 ## EV56-15 — ZAP autenticado
 
@@ -108,15 +104,14 @@ Estándares: **25010** (desempeño, seguridad), **27001** (hardening), **29119**
 
 ## Handoff a Ninna
 
-Insumos listos en evidencias (pendiente el ping):
+Insumos listos en evidencias (borrador 2026-11-30; ver también [`CAMBIOS.md`](./CAMBIOS.md)):
 
 1. Tabla fases JMeter — [`Evidencias/EV56-13/README.md`](./Evidencias/EV56-13/README.md).  
-2. Paths: ZAP [`EV56-15`](./Evidencias/EV56-15/README.md) · John [`EV56-14`](./Evidencias/EV56-14/README.md) · headers [`EV56-08`](./Evidencias/EV56-08/README.md) · Wireshark [`EV56-17`](./Evidencias/EV56-17/README.md).  
-3. CP-04 (delay) mitigado · CP-05 (headers) mitigado · CP-15 **Falla** (John: no hashes) · SEG fuerza bruta pendiente (EV56-10).  
-4. Remediación: INC-04 cerrado · INC-05 cerrado · INC-01 **abierto**.  
-5. Gráficos: latencia vs VU y error % en dashboards JMeter; before/after delay en EV56-04.
-
----
+2. Paths: ZAP [`EV56-15`](./Evidencias/EV56-15/README.md) · John [`EV56-14`](./Evidencias/EV56-14/README.md) · headers [`EV56-08`](./Evidencias/EV56-08/README.md) · Wireshark [`EV56-17`](./Evidencias/EV56-17/README.md) · lockout [`EV56-10`](./Evidencias/EV56-10/).  
+3. CP-04 (delay) mitigado · CP-05 (headers) mitigado · CP-15 **Pass** (John AFTER bcrypt) · SEG fuerza bruta **mitigado** (EV56-10).  
+4. Remediación: INC-01, INC-04, INC-05, INC-06 **cerrados**.  
+5. Gráficos: latencia vs VU y error % en dashboards JMeter; before/after delay en EV56-04.  
+6. Limitación: ZAP autenticado parcial.
 
 ## Orden sugerido
 

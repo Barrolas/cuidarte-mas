@@ -1,9 +1,8 @@
 const express = require("express");
+const { sendInternalError } = require("../utils/httpErrors");
 
 const { pool } = require("../db");
 const { authenticateJWT, authorizeRoles } = require("../middleware/authenticate");
-
-const { sendInternalError } = require("../utils/httpErrors");
 
 const router = express.Router();
 
@@ -22,7 +21,7 @@ router.post("/", authenticateJWT, authorizeRoles(["admin"]), async (req, res) =>
 
     res.status(201).json(result.rows[0]);
   } catch (err) {
-    sendInternalError(res, err, "Error al crear rol");
+    sendInternalError(res, err, 'Error al crear rol');
   }
 });
 
@@ -31,7 +30,7 @@ router.get("/", authenticateJWT, authorizeRoles(["admin"]), async (req, res) => 
     const result = await pool.query("SELECT * FROM roles ORDER BY id DESC");
     res.json(result.rows);
   } catch (err) {
-    sendInternalError(res, err, "Error al listar roles");
+    sendInternalError(res, err, 'Error al listar roles');
   }
 });
 
@@ -41,7 +40,7 @@ router.get("/:id", authenticateJWT, authorizeRoles(["admin"]), async (req, res) 
     if (result.rows.length === 0) return res.status(404).json({ error: "No encontrado" });
     res.json(result.rows[0]);
   } catch (err) {
-    sendInternalError(res, err, "Error al obtener rol");
+    sendInternalError(res, err, 'Error al obtener rol');
   }
 });
 
@@ -61,7 +60,7 @@ router.put("/:id", authenticateJWT, authorizeRoles(["admin"]), async (req, res) 
 
     res.json(result.rows[0]);
   } catch (err) {
-    sendInternalError(res, err, "Error al actualizar rol");
+    sendInternalError(res, err, 'Error al actualizar rol');
   }
 });
 
@@ -77,7 +76,7 @@ router.delete("/:id", authenticateJWT, authorizeRoles(["admin"]), async (req, re
 
     res.json({ deleted: true });
   } catch (err) {
-    sendInternalError(res, err, "Error al eliminar rol");
+    sendInternalError(res, err, 'Error al eliminar rol');
   }
 });
 
