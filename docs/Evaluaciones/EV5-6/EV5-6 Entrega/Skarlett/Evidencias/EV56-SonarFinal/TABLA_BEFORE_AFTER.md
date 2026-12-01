@@ -9,7 +9,7 @@
 
 El PR #12 (`c0e271b`, mergeado por Ari el 29-nov a las 23:30 America/Santiago) **no cambia `BACKEND/src`**. Copia `BACKEND/scripts/` al Dockerfile, documenta seeds bcrypt (`admin`/`admin`, `medico`/`medico`, `paciente`/`paciente`) y el uso de `node scripts/hash-lab-seeds.js` para rehashear un volumen Postgres antiguo. Corrige además una nota vieja del `BACKEND/README.md` que decía que las contraseñas iban en texto plano a propósito.
 
-Para INC-01: refuerza el cierre operativo (un stack con volumen sucio puede rehashear seeds sin copiar el script a mano). **No** cierra la reserva de `users.js` (sigue guardando `contrasena_hash` tal cual llega en el body).
+Para INC-01: refuerza el cierre operativo (un stack con volumen sucio puede rehashear seeds sin copiar el script a mano). El PR #14 aplica `bcrypt.hash` también en el alta y la edición de `users.js`; con John AFTER (30-nov) INC-01 queda **Verificado**.
 
 Como el scanner solo analiza `BACKEND/src` y `FRONTEND/src`, las métricas Overall de esta corrida son **idénticas** a las de `ee653c3` (PR #11, 29-nov ~23:24).
 

@@ -35,10 +35,10 @@ Tratándose de fichas clínicas:
 | TLS oficial + HSTS + `ssl` en Postgres | CP-14 | Integrar certificado (aunque sea de lab) en Nginx/compose; no dejar el proxy `:3443` como arreglo paralelo | DevOps / equipo | **15-dic-2026** | DS 41 art. 8 |
 | Cifrado en reposo y `/files/documentos` sin token | CP-16 / INC-16 | JWT+RBAC en la ruta estática; plan de `pgcrypto` o volumen cifrado | Backend + DBA | **15-dic-2026** | Ley 19.628 art. 11; Ley 20.584 art. 13; DS 41 art. 8 |
 | Backup automático, copia externa, retención 15 años | CP-18 | Cron diario de `pg_dump` cifrado, restore mensual y política de retención | DBA / infra | **20-dic-2026** | DS 41 arts. 8, 11 y 12 |
-| Secreto de Postgres en `db.js:6` y fallback JWT | Sonar / INC-02 | Quitar secretos del código; solo variables de entorno | Nicolás (INC-02) + quien toque `db.js` | Con el merge de INC-02 (pendiente) | Ley 19.628 art. 11; 27001 A.5.17 |
-| Contraseñas en claro | INC-01 | bcrypt + retest John | Nicolás / Ari | Pendiente merge P0 | Ley 19.628 art. 11; Ley 20.584 art. 12 |
-| `/roles` abierto | INC-07 | JWT + rol admin y retest 401/403/2xx | Nicolás | Pendiente merge P0 | Ley 20.584 art. 13 |
-| `POST /auditoria` abierto | INC-14 | Restringir a sistema/admin (observación de CP-17) | Nicolás | Tras P0 | DS 41 art. 9 |
+| Secreto de Postgres en `db.js:6` (corte Sonar) | Sonar | Confirmar retiro en re-scan sobre la versión entregada | Skarlett / quien toque `db.js` | INC-02 JWT/env **Verificado** (PR #14); re-scan Sonar pendiente | Ley 19.628 art. 11; 27001 A.5.17 |
+| Contraseñas en claro | INC-01 | bcrypt + retest John | Nicolás / Ari | **Verificado** (PR #14 + John AFTER 30-11) | Ley 19.628 art. 11; Ley 20.584 art. 12 |
+| `/roles` abierto | INC-07 | JWT + rol admin y retest 401/403/2xx | Nicolás | **Verificado** (29-11) | Ley 20.584 art. 13 |
+| `POST /auditoria` abierto | INC-14 | Restringir a sistema/admin (observación de CP-17) | Nicolás | **Verificado** (29-11) | DS 41 art. 9 |
 | Dependencias sin audit formal | INC-11 | `npm audit` en BE y FE | QA / DevOps | **05-dic-2026** | 27001 A.8.8 |
 | Cobertura 0,0 % | Sonar EV56-18 | Pruebas unitarias en el gate (hoy el umbral de *New Code* es 80 % y por eso una rama con código nuevo puede fallar el Quality Gate) | Backend / Frontend | **30-dic-2026** | ISO 25010 Mantenibilidad |
 

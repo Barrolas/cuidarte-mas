@@ -1,0 +1,5 @@
+﻿id=405 | user=2 | DOCUMENTOS_DESCARGAR: descargo documento "ev56-inc13-evidencia.pdf" (ID 8)
+id=404 | user=2 | DOCUMENTOS_CREAR: subió documento "ev56-inc13-evidencia.pdf" para examen ID 13
+id=352 | user=2 | DOCUMENTOS_DESCARGAR: descargo documento "ev56-doc.pdf" (ID 7)
+id=351 | user=2 | DOCUMENTOS_CREAR: subió documento "ev56-doc.pdf" para examen ID 10
+id=121 | user=2 | DOCUMENTOS_CREAR: subió documento "info.png" para examen ID 2

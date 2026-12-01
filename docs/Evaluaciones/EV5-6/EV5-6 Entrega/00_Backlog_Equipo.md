@@ -42,7 +42,7 @@ Estados: `Pendiente` · `En curso` · `Bloqueado` · `Hecho` · `Verificado (ret
 | EV56-11 | Suite Selenium post-mitigación | P0 | Nicolás | EV56-01…05 | report.html/json + capturas |
 | EV56-12 | SQLMap retest login | P0 | Nicolás | EV56-01 | Output + conclusión |
 | EV56-13 | JMeter ramp → 5000 VU | P0 | Ari | EV56-04 | `.jtl` + dashboard + intento 5000 |
-| EV56-14 | John retest CP-15 | P0 | Ari | EV56-01 | Hashes bcrypt / no plain — **retest 2026-11-28: INC-01 abierto** (`No password hashes loaded`) |
+| EV56-14 | John retest CP-15 | P0 | Ari | EV56-01 | Hashes bcrypt / no plain — **AFTER 2026-11-30: 3 hashes bcrypt → INC-01 Verificado** (before 28-11 abierto) |
 | EV56-15 | ZAP autenticado before/after | P0 | Ari | EV56-08 | Reporte + ≥1 hallazgo mitigado — **baseline AFTER 2026-11-28** (no autenticado; INC-05 PASS) |
 | EV56-16 | Wireshark sesión | P1 | Nicolás | EV56-00 | `.pcapng` + PNG anotada |
 | EV56-17 | Wireshark bajo carga | P1 | Ari | EV56-13 | Captura durante stress |

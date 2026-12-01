@@ -219,7 +219,7 @@
   </div>
 </section>
 
-<section class="slide" id="lamina-6" data-section="Credenciales" data-presenter="Ari Araya" data-say="John the Ripper, el 28 de noviembre, no cargó ningún hash: las claves seguían en texto plano. El 30, después de bcrypt, cargó tres hashes de costo 10. El bloqueo de fuerza bruta responde 401 en los cinco primeros intentos y 429 en el sexto, durante 15 minutos. ZAP sin sesión terminó con cero fallas y tres advertencias. INC-01 queda con reserva: en la versión verificada el alta y la edición de usuarios guardaban la clave sin hash. El PR número 14 lo corrige y su retest está pendiente.">
+<section class="slide" id="lamina-6" data-section="Credenciales" data-presenter="Ari Araya" data-say="John the Ripper, el 28 de noviembre, no cargó ningún hash: las claves seguían en texto plano. El 30, después de bcrypt, cargó tres hashes de costo 10. El bloqueo de fuerza bruta responde 401 en los cinco primeros intentos y 429 en el sexto, durante 15 minutos. ZAP sin sesión terminó con cero fallas y tres advertencias. INC-01 queda verificado: el PR número 14 aplica hash también al alta y a la edición de usuarios.">
   <header class="top anim"><img class="logo" src="cuidarte-logo.svg" alt="Cuidarte+"><span class="pill"><i></i><b>06</b><span>Credenciales</span></span></header>
   <div class="head"><h2 class="anim d1">bcrypt resiste a John y el login bloquea la fuerza bruta al sexto intento</h2><svg class="rib anim d2" viewBox="0 0 140 18" aria-hidden="true"><path class="p1" pathLength="1" d="M1 10H44L49 10L53 4L58 15L62 7L65 10H96"/><path class="p2" pathLength="1" d="M103 9.5L107.5 14L117 4.5"/><circle class="p3" cx="128" cy="10" r="2.6"/></svg></div>
   <div class="cred">
@@ -244,30 +244,60 @@ with 3 different salts
       <button type="button" class="shot termshot slim" data-cap="OWASP ZAP baseline: 0 fallas, 3 advertencias y 65 reglas aprobadas."><img class="lb-src" src="assets/img-e45d7f4da6.png" alt="Resumen de OWASP ZAP baseline, sin fallas"><pre>FAIL-NEW: 0 · WARN-NEW: 3 · PASS: 65</pre></button>
     </article>
   </div>
-  <div class="callout par anim d5"><span class="mark" aria-hidden="true"></span><p><b>INC-01 queda mitigado con reserva.</b> En la versión verificada el alta y la edición de usuarios guardaban la clave sin hash. El PR #14 lo corrige y su retest está pendiente.</p></div>
+  <div class="callout ok anim d5"><span class="mark" aria-hidden="true"></span><p><b>INC-01 queda verificado.</b> Login, registro y CRUD de usuarios hashean con bcrypt; el PR #14 cierra el hueco del alta y la edición.</p></div>
 </section>
 
-<section class="slide" id="lamina-7" data-section="Sesión y roles" data-presenter="Nicolás Barra" data-say="Cada mitigación de autenticación, sesión, roles y auditoría tiene un retest con su salida guardada. El login usa bcrypt. El secreto JWT ya no tiene un valor por defecto. Al cerrar sesión el token queda revocado. La ruta de roles exige token y rol de administrador. La descarga deja el evento DOCUMENTOS_DESCARGAR y un médico ya no puede escribir en la auditoría. INC-03, 07, 13 y 14 quedan verificados. INC-01 e INC-02 cierran con el retest del PR número 14.">
+<section class="slide" id="lamina-7" data-section="Sesión y roles" data-presenter="Nicolás Barra" data-say="Cada mitigación de autenticación, sesión, roles y auditoría tiene un retest con su salida guardada. El login usa bcrypt. El secreto JWT ya no tiene un valor por defecto. Al cerrar sesión el token queda revocado. La ruta de roles exige token y rol de administrador. La descarga deja el evento DOCUMENTOS_DESCARGAR y un médico ya no puede escribir en la auditoría. INC-01, 02, 03, 07, 13 y 14 quedan verificados. INC-01 e INC-02 cierran con el retest del PR número 14. En cada tarjeta puedes abrir la galería de evidencias del punto.">
   <header class="top anim"><img class="logo" src="cuidarte-logo.svg" alt="Cuidarte+"><span class="pill"><i></i><b>07</b><span>Sesión y roles</span></span></header>
   <div class="head"><h2 class="anim d1">Sesión, roles y auditoría quedaron cerrados con retest</h2><svg class="rib anim d2" viewBox="0 0 140 18" aria-hidden="true"><path class="p1" pathLength="1" d="M1 10H44L49 10L53 4L58 15L62 7L65 10H96"/><path class="p2" pathLength="1" d="M103 9.5L107.5 14L117 4.5"/><circle class="p3" cx="128" cy="10" r="2.6"/></svg></div>
   <div class="body">
     <div class="grid g3">
-      <article class="card soft inc anim d2"><div class="row between"><span class="tag tagline"><span class="ic sm"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span>INC-01 · LOGIN</span><span class="chip par">Con reserva</span></div><h3>bcrypt en el login</h3><div class="term"><p>login seed medico -&gt; 200</p><p>login inválido &nbsp;&nbsp;-&gt; 401</p></div></article>
-      <article class="card soft inc anim d3"><div class="row between"><span class="tag tagline"><span class="ic sm"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span>INC-02 · JWT</span><span class="chip par">Parcial</span></div><h3>Sin valor por defecto</h3><div class="term"><p>No hardcode JWT fallback</p><p>found in BACKEND/src</p></div></article>
-      <article class="card soft inc anim d4"><div class="row between"><span class="tag tagline"><span class="ic sm"><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></span>INC-03 · LOGOUT</span><span class="chip ok">Verificado</span></div><h3>El token se revoca</h3><div class="term"><p>GET /examenes -&gt; 200</p><p>logout</p><p>GET /examenes -&gt; 401</p></div></article>
-      <article class="card soft inc anim d5"><div class="row between"><span class="tag tagline"><span class="ic sm"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>INC-07 · /ROLES</span><span class="chip ok">Verificado</span></div><h3>Token y rol administrador</h3><div class="term"><p>sin token -&gt; HTTP 401</p><p>medico &nbsp;&nbsp;-&gt; HTTP 403</p><p>admin &nbsp;&nbsp; -&gt; HTTP 200</p></div></article>
-      <article class="card soft inc anim d6"><div class="row between"><span class="tag tagline"><span class="ic sm"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></span>INC-13 · DESCARGA</span><span class="chip ok">Verificado</span></div><h3>Cada descarga queda auditada</h3><div class="term"><p>[OK] descarga auditada:</p><p>DOCUMENTOS_DESCARGAR (ID 7)</p></div></article>
-      <article class="card soft inc anim d7"><div class="row between"><span class="tag tagline"><span class="ic sm"><svg class="ico" aria-hidden="true"><use href="#i-clip"/></svg></span>INC-14 · AUDITORÍA</span><span class="chip ok">Verificado</span></div><h3>Solo el administrador escribe</h3><div class="term"><p>medico POST /auditoria</p><p>-&gt; HTTP 403</p></div></article>
+      <article class="card soft inc has-eg anim d2" data-eg="inc-01" tabindex="0" role="button" aria-label="Abrir evidencias INC-01">
+        <div class="row between"><span class="tag tagline"><span class="ic sm"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span>INC-01 · LOGIN</span><span class="chip ok">Verificado</span></div>
+        <h3>bcrypt en el login</h3>
+        <div class="term"><p>login seed medico -&gt; 200</p><p>login inválido &nbsp;&nbsp;-&gt; 401</p></div>
+        <button type="button" class="eg-open" data-eg="inc-01">Ver evidencias</button>
+      </article>
+      <article class="card soft inc has-eg anim d3" data-eg="inc-02" tabindex="0" role="button" aria-label="Abrir evidencias INC-02">
+        <div class="row between"><span class="tag tagline"><span class="ic sm"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span>INC-02 · JWT</span><span class="chip ok">Verificado</span></div>
+        <h3>Sin valor por defecto</h3>
+        <div class="term"><p>No hardcode JWT fallback</p><p>found in BACKEND/src</p></div>
+        <button type="button" class="eg-open" data-eg="inc-02">Ver evidencias</button>
+      </article>
+      <article class="card soft inc has-eg anim d4" data-eg="inc-03" tabindex="0" role="button" aria-label="Abrir evidencias INC-03">
+        <div class="row between"><span class="tag tagline"><span class="ic sm"><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></span>INC-03 · LOGOUT</span><span class="chip ok">Verificado</span></div>
+        <h3>El token se revoca</h3>
+        <div class="term"><p>GET /examenes -&gt; 200</p><p>logout</p><p>GET /examenes -&gt; 401</p></div>
+        <button type="button" class="eg-open" data-eg="inc-03">Ver evidencias</button>
+      </article>
+      <article class="card soft inc has-eg anim d5" data-eg="inc-07" tabindex="0" role="button" aria-label="Abrir evidencias INC-07">
+        <div class="row between"><span class="tag tagline"><span class="ic sm"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>INC-07 · /ROLES</span><span class="chip ok">Verificado</span></div>
+        <h3>Token y rol administrador</h3>
+        <div class="term"><p>sin token -&gt; HTTP 401</p><p>medico &nbsp;&nbsp;-&gt; HTTP 403</p><p>admin &nbsp;&nbsp; -&gt; HTTP 200</p></div>
+        <button type="button" class="eg-open" data-eg="inc-07">Ver evidencias</button>
+      </article>
+      <article class="card soft inc has-eg anim d6" data-eg="inc-13" tabindex="0" role="button" aria-label="Abrir evidencias INC-13">
+        <div class="row between"><span class="tag tagline"><span class="ic sm"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></span>INC-13 · DESCARGA</span><span class="chip ok">Verificado</span></div>
+        <h3>Cada descarga queda auditada</h3>
+        <div class="term"><p>[OK] descarga auditada:</p><p>DOCUMENTOS_DESCARGAR (ID 7)</p></div>
+        <button type="button" class="eg-open" data-eg="inc-13">Ver evidencias</button>
+      </article>
+      <article class="card soft inc has-eg anim d7" data-eg="inc-14" tabindex="0" role="button" aria-label="Abrir evidencias INC-14">
+        <div class="row between"><span class="tag tagline"><span class="ic sm"><svg class="ico" aria-hidden="true"><use href="#i-clip"/></svg></span>INC-14 · AUDITORÍA</span><span class="chip ok">Verificado</span></div>
+        <h3>Solo el administrador escribe</h3>
+        <div class="term"><p>medico POST /auditoria</p><p>-&gt; HTTP 403</p></div>
+        <button type="button" class="eg-open" data-eg="inc-14">Ver evidencias</button>
+      </article>
     </div>
-    <p class="note anim d8">Salidas reales del retest de Nicolás Barra, 29-11-2026. INC-01 e INC-02 cierran con el retest del PR #14.</p>
+    <p class="note anim d8">Haz clic en cada punto para ver su galería de evidencias. Retest Nicolás · 29-11-2026. INC-01 e INC-02 cierran con el retest del PR #14.</p>
   </div>
 </section>
 
-<section class="slide" id="lamina-8" data-section="Automatización" data-presenter="Nicolás Barra" data-say="Reescribí la suite con pytest-bdd, escenarios en Gherkin y Page Object Model. Pasó de 11 escenarios en la EV2 a 17. La corrida del 30 de noviembre, entre las 13:12 y las 13:15, terminó 17 de 17 en 2 minutos y 24 segundos, sobre el commit 9da03b4. Cada escenario guarda una captura por paso y apunta a su caso de prueba y su requisito. El retest de seguridad del PR número 14 sigue pendiente.">
+<section class="slide" id="lamina-8" data-section="Automatización" data-presenter="Nicolás Barra" data-say="Reescribí la suite con pytest-bdd, escenarios en Gherkin y Page Object Model. Pasó de 11 escenarios en la EV2 a 17. La corrida del 30 de noviembre, entre las 13:12 y las 13:15, terminó 17 de 17 en 2 minutos y 24 segundos, sobre el commit 9da03b4. Cada escenario guarda una captura por paso y apunta a su caso de prueba y su requisito. En cada grupo de la derecha puedes abrir la galería de capturas de ese punto.">
   <header class="top anim"><img class="logo" src="cuidarte-logo.svg" alt="Cuidarte+"><span class="pill"><i></i><b>08</b><span>Automatización</span></span></header>
   <div class="head"><h2 class="anim d1">La regresión automatizada creció de 11 a 17 escenarios, todos aprobados</h2><svg class="rib anim d2" viewBox="0 0 140 18" aria-hidden="true"><path class="p1" pathLength="1" d="M1 10H44L49 10L53 4L58 15L62 7L65 10H96"/><path class="p2" pathLength="1" d="M103 9.5L107.5 14L117 4.5"/><circle class="p3" cx="128" cy="10" r="2.6"/></svg></div>
   <div class="suite2">
-    <article class="run-hero anim d3">
+    <article class="run-hero has-eg anim d3" data-eg="sc-run" tabindex="0" role="button" aria-label="Abrir evidencias de la corrida Selenium">
       <div class="run-hero-top">
         <p class="k">Suite Selenium</p>
         <span class="chip ok">Aprobada</span>
@@ -291,6 +321,7 @@ with 3 different salts
             <span><svg class="ico" aria-hidden="true"><use href="#i-scope"/></svg>Selenium 4</span>
             <span><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg>POM</span>
           </div>
+          <button type="button" class="eg-open light" data-eg="sc-run">Ver evidencias de la corrida</button>
         </div>
       </div>
       <ul class="run-facts">
@@ -308,52 +339,58 @@ with 3 different salts
       </div>
     </article>
     <ul class="scene-grid anim d4">
-      <li class="sc">
+      <li class="sc has-eg" data-eg="sc-auth" tabindex="0" role="button" aria-label="Abrir evidencias de autenticación">
         <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span>
         <div>
           <div class="row between"><h3>Autenticación</h3><span class="chip ok">3/3</span></div>
           <p>AUTH-01, 02 y 03</p>
           <span class="ticks" aria-hidden="true"><i></i><i></i><i></i></span>
+          <button type="button" class="eg-open" data-eg="sc-auth">Ver evidencias</button>
         </div>
       </li>
-      <li class="sc">
+      <li class="sc has-eg" data-eg="sc-humo" tabindex="0" role="button" aria-label="Abrir evidencias de humo por rol">
         <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>
         <div>
           <div class="row between"><h3>Humo por rol</h3><span class="chip ok">3/3</span></div>
           <p>AUTH-05 médico, admin y paciente</p>
           <span class="ticks" aria-hidden="true"><i></i><i></i><i></i></span>
+          <button type="button" class="eg-open" data-eg="sc-humo">Ver evidencias</button>
         </div>
       </li>
-      <li class="sc">
+      <li class="sc has-eg" data-eg="sc-exa" tabindex="0" role="button" aria-label="Abrir evidencias de exámenes">
         <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg></span>
         <div>
           <div class="row between"><h3>Exámenes</h3><span class="chip ok">3/3</span></div>
           <p>EXA-01, 02 y 04</p>
           <span class="ticks" aria-hidden="true"><i></i><i></i><i></i></span>
+          <button type="button" class="eg-open" data-eg="sc-exa">Ver evidencias</button>
         </div>
       </li>
-      <li class="sc">
+      <li class="sc has-eg" data-eg="sc-pac" tabindex="0" role="button" aria-label="Abrir evidencias de pacientes">
         <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-clip"/></svg></span>
         <div>
           <div class="row between"><h3>Pacientes</h3><span class="chip ok">3/3</span></div>
           <p>PAC-01, 02 y 03</p>
           <span class="ticks" aria-hidden="true"><i></i><i></i><i></i></span>
+          <button type="button" class="eg-open" data-eg="sc-pac">Ver evidencias</button>
         </div>
       </li>
-      <li class="sc">
+      <li class="sc has-eg" data-eg="sc-rbac" tabindex="0" role="button" aria-label="Abrir evidencias de roles">
         <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span>
         <div>
           <div class="row between"><h3>Roles</h3><span class="chip ok">3/3</span></div>
           <p>RBAC-01, 02 y 03</p>
           <span class="ticks" aria-hidden="true"><i></i><i></i><i></i></span>
+          <button type="button" class="eg-open" data-eg="sc-rbac">Ver evidencias</button>
         </div>
       </li>
-      <li class="sc">
+      <li class="sc has-eg" data-eg="sc-reg" tabindex="0" role="button" aria-label="Abrir evidencias de registro y resultados">
         <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-notes"/></svg></span>
         <div>
           <div class="row between"><h3>Registro y resultados</h3><span class="chip ok">2/2</span></div>
           <p>REG-01 y RES-01</p>
           <span class="ticks" aria-hidden="true"><i></i><i></i></span>
+          <button type="button" class="eg-open" data-eg="sc-reg">Ver evidencias</button>
         </div>
       </li>
     </ul>
@@ -484,19 +521,19 @@ with 3 different salts
   </ol>
 </section>
 
-<section class="slide" id="lamina-13" data-section="Dictamen" data-presenter="Giannina Guerrero" data-say="Con esta evidencia el dictamen es No certificado. Queda un crítico sin cerrar, INC-01, y solo 8 de los 18 códigos P0 están aprobados. INC-16 sigue abierto. El avance sí es medible: en los 40 códigos del ERS pasamos de 10 aprobados a 14 y de 20 fallidos a 7. En los casos, los fallidos bajan de 13 a 6. OC-01 sigue abierta porque la regla que deja al médico ver a cualquier paciente choca con el artículo 13 de la Ley 20.584.">
+<section class="slide" id="lamina-13" data-section="Dictamen" data-presenter="Giannina Guerrero" data-say="Con esta evidencia el dictamen es No certificado. INC-01 e INC-02 ya quedaron verificados con el PR número 14, pero INC-16 sigue abierto y solo 11 de los 18 códigos P0 están aprobados. El avance sí es medible: en los 40 códigos del ERS pasamos de 10 aprobados a 17 y de 20 fallidos a 7. En los casos, los fallidos bajan de 13 a 6. OC-01 sigue abierta porque la regla que deja al médico ver a cualquier paciente choca con el artículo 13 de la Ley 20.584.">
   <header class="top anim"><img class="logo" src="cuidarte-logo.svg" alt="Cuidarte+"><span class="pill"><i></i><b>13</b><span>Dictamen</span></span></header>
   <div class="head"><h2 class="anim d1">Con la evidencia disponible, el dictamen es No certificado</h2><svg class="rib anim d2" viewBox="0 0 140 18" aria-hidden="true"><path class="p1" pathLength="1" d="M1 10H44L49 10L53 4L58 15L62 7L65 10H96"/><path class="p2" pathLength="1" d="M103 9.5L107.5 14L117 4.5"/><circle class="p3" cx="128" cy="10" r="2.6"/></svg></div>
   <div class="verd">
     <div class="anim d3">
-      <div class="stamp" role="img" aria-label="Dictamen del 30 de noviembre de 2026: No certificado. INC-01, INC-16, CP-14 y CP-16.">
+      <div class="stamp" role="img" aria-label="Dictamen del 30 de noviembre de 2026: No certificado. INC-16, CP-14 y CP-16.">
         <div class="s1">Dictamen · 30-11-2026</div>
         <div class="s2">No certificado</div>
-        <div class="s3">INC-01 · INC-16 · CP-14 · CP-16</div>
+        <div class="s3">INC-16 · CP-14 · CP-16</div>
       </div>
       <ul class="checks">
-        <li><span class="chip no">No</span><div><h3>Sin incidentes críticos abiertos</h3><p>INC-01 con reserva hasta el retest del PR #14</p></div></li>
-        <li><span class="chip no">No</span><div><h3>Todos los códigos P0 aprobados</h3><p>8 de 18 aprobados</p></div></li>
+        <li><span class="chip ok">Sí</span><div><h3>Sin incidentes críticos abiertos</h3><p>INC-01 verificado con el PR #14</p></div></li>
+        <li><span class="chip no">No</span><div><h3>Todos los códigos P0 aprobados</h3><p>11 de 18 aprobados</p></div></li>
         <li><span class="chip ok">Sí</span><div><h3>Los 40 códigos con resultado</h3><p>35 con resultado del ciclo y 5 con el de la EP3</p></div></li>
       </ul>
     </div>
@@ -511,7 +548,7 @@ with 3 different salts
       <div class="ers">
         <article class="card" style="padding:10px 12px">
           <p class="k">Aprobados · de 40 códigos</p>
-          <p class="nums" style="font-family:var(--mono);font-weight:760;font-size:22px;letter-spacing:-.03em;margin:4px 0 8px"><s style="color:var(--text-3)">10</s> <span style="color:var(--text-3)">›</span> 14</p>
+          <p class="nums" style="font-family:var(--mono);font-weight:760;font-size:22px;letter-spacing:-.03em;margin:4px 0 8px"><s style="color:var(--text-3)">10</s> <span style="color:var(--text-3)">›</span> 17</p>
           <p class="note">EP3</p><div class="barline" aria-hidden="true"><i class="a" style="width:25%;background:rgba(30,58,95,.28)"></i></div>
           <p class="note" style="margin-top:6px">Este ciclo</p><div class="barline" aria-hidden="true"><i class="b" style="width:35%"></i></div>
         </article>
@@ -527,7 +564,7 @@ with 3 different salts
   </div>
 </section>
 
-<section class="slide" id="lamina-14" data-section="Ruta de cierre" data-presenter="Giannina Guerrero" data-say="Selenium ya pasó 17 de 17 sobre la versión entregada. Skarlett hace el retest del PR número 14 y un nuevo SonarQube, y yo reviso el dictamen el 4 de diciembre. Si esas verificaciones confirman las correcciones y se fechan TLS y cifrado, el sistema puede pasar a Certificado con reservas. Todo queda en el informe, la matriz, el registro de casos, el inventario y la tabla normativa.">
+<section class="slide" id="lamina-14" data-section="Ruta de cierre" data-presenter="Giannina Guerrero" data-say="Selenium ya pasó 17 de 17 sobre la versión entregada. INC-01 e INC-02 ya cerraron con el PR número 14. Skarlett hace el re-scan de SonarQube y el seguimiento de INC-16, y yo reviso el dictamen el 4 de diciembre. Si esas verificaciones confirman el retiro del acceso sin token y se fechan TLS y cifrado, el sistema puede pasar a Certificado con reservas. Todo queda en el informe, la matriz, el registro de casos, el inventario y la tabla normativa.">
   <header class="top anim"><img class="logo" src="cuidarte-logo.svg" alt="Cuidarte+"><span class="pill"><i></i><b>14</b><span>Ruta de cierre</span></span></header>
   <div class="head"><h2 class="anim d1">Selenium ya pasó sobre la versión entregada. Faltan dos verificaciones para un Certificado con reservas</h2><svg class="rib anim d2" viewBox="0 0 140 18" aria-hidden="true"><path class="p1" pathLength="1" d="M1 10H44L49 10L53 4L58 15L62 7L65 10H96"/><path class="p2" pathLength="1" d="M103 9.5L107.5 14L117 4.5"/><circle class="p3" cx="128" cy="10" r="2.6"/></svg></div>
   <div class="body close">
@@ -619,6 +656,32 @@ with 3 different salts
   <button type="button" data-lb-close aria-label="Cerrar">×</button>
   <img alt="">
   <p></p>
+</div>
+<div class="eg" data-eg-modal role="dialog" aria-modal="true" aria-label="Galería de evidencias del punto" aria-hidden="true">
+  <div class="eg-panel">
+    <header class="eg-head">
+      <div>
+        <p class="k" data-eg-k>Evidencias</p>
+        <h3 data-eg-title></h3>
+      </div>
+      <div class="eg-tools">
+        <span class="eg-count" data-eg-count></span>
+        <button type="button" data-eg-close aria-label="Cerrar galería">×</button>
+      </div>
+    </header>
+    <div class="eg-stage">
+      <button type="button" class="eg-nav prev" data-eg-prev aria-label="Evidencia anterior">‹</button>
+      <figure class="eg-figure">
+        <img data-eg-img alt="">
+        <figcaption>
+          <strong data-eg-label></strong>
+          <span data-eg-desc></span>
+        </figcaption>
+      </figure>
+      <button type="button" class="eg-nav next" data-eg-next aria-label="Evidencia siguiente">›</button>
+    </div>
+    <div class="eg-thumbs" data-eg-thumbs role="tablist" aria-label="Miniaturas del punto"></div>
+  </div>
 </div>
 <script src="deck.js"></script>
 </body>

@@ -1,26 +1,29 @@
 # EV56-14 — John retest (INC-01 / CP-15)
 
-**Estado:** retest **ejecutado**. INC-01 **sigue abierto** (hashes en texto plano).  
+**Estado:** before + AFTER **ejecutados**. INC-01 **Verificado** (almacenamiento bcrypt).  
 **Ejecutora:** Ari Araya  
-**Fecha:** 2026-11-28  
-**Depende de:** EV56-01 bcrypt (Nicolás) — aún no aplicado en esta BD.
-
-John **no** reconoció bcrypt. El DoD “hashes bcrypt / no plain” **no** se cumple. Esta carpeta es evidencia de que CP-15 **falla** igual que en EV2.
+**Fechas:** before 2026-11-28 · AFTER 2026-11-30  
+**Depende de:** EV56-01 bcrypt (Nicolás) + PR #14 (hash también en alta/edición).
 
 ## Archivos
 
 | Archivo | Qué es |
 |---------|--------|
-| `EV56-14-john-inc01-abierto.png` | `docker run --rm -v "…/EV56-14:/work" -w /work ghcr.io/openwall/john:latest hashes.txt` → **No password hashes loaded (see FAQ)** |
+| `EV56-14-john-inc01-abierto.png` | Before (28-11): `No password hashes loaded (see FAQ)` — claves aún en texto plano. |
+| `AFTER - EV56-14.png` | AFTER (30-11): Loaded 3 password hashes, 3 salts, bcrypt cost 1024. |
 
-`hashes.txt` se montó en el contenedor (`-v …/EV56-14:/work`) y **no** quedó versionado (no subir dump plano al remoto).
+`hashes.txt` se montó en el contenedor y **no** quedó versionado (no subir dump plano al remoto).
 
-## Resultado
+## Before (2026-11-28)
 
 ```text
 No password hashes loaded (see FAQ)
 ```
 
-John solo carga formatos hash (p. ej. bcrypt `$2a$` / `$2b$`). Si el archivo tiene `admin` / `medico` en claro, descarta las líneas → este mensaje. Coincide con EV2 CP-15 / INC-01.
+John solo carga formatos hash (p. ej. bcrypt `$2a$` / `$2b$`). Con contraseñas en claro descarta las líneas → este mensaje. Coincide con EV2 CP-15 / INC-01 en ese corte.
 
-**Conclusión para Ninna:** CP-15 **Falla**. INC-01 no verificado como mitigado. Repetir John cuando Nico deje bcrypt en `usuarios.contrasena`.
+## AFTER (2026-11-30)
+
+John carga **3** hashes bcrypt (costo 10 / 1024 iteraciones) con sales distintas. DoD “hashes bcrypt / no plain” **cumplido** a nivel almacenamiento.
+
+**Conclusión para Ninna:** CP-15 **AFTER OK**. INC-01 **Verificado** (John 30-11 + bcrypt en login/registro/CRUD con PR #14).

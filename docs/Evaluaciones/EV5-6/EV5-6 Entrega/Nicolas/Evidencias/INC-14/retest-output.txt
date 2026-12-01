@@ -1,1 +1,2 @@
 ﻿medico POST /auditoria -> HTTP 403
+admin POST /auditoria -> HTTP 201

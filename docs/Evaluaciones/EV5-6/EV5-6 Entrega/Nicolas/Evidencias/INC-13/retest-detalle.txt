@@ -1,0 +1,12 @@
+﻿fecha=2026-11-30 21:47:32
+API=http://localhost:4444
+[OK] login medico + admin
+GET /documentos/{id} sin token -> HTTP 401
+POST /examenes -> id=13
+POST /documentos -> id=8 nombre=ev56-inc13-evidencia.pdf
+GET /documentos/8 (medico) -> HTTP 200
+Content-Type: application/pdf
+Content-Disposition: attachment; filename="ev56-inc13-evidencia.pdf"
+bytes=14
+[OK] auditoria: DOCUMENTOS_DESCARGAR: descargo documento "ev56-inc13-evidencia.pdf" (ID 8)
+auditoria.id=405 usuario_id=2

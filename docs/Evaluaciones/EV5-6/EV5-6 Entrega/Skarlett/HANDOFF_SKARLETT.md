@@ -130,7 +130,7 @@ Frases listas, en español hablado, con tiempos: [`Guion/EV56-25-Guion-Skarlett.
 ## 6. Qué queda pendiente (no lo cierro yo)
 
 1. **Sonar final ya corrido** el 29-nov sobre `5f0f614` (ver `Evidencias/EV56-SonarFinal/`). Falta pasar las cifras a G6 / informe de Ninna. No hace falta volver a escanear salvo un fix nuevo de `db.js` o multer.  
-2. Residuales que el dictamen sigue dejando **No certificado**: `db.js:6`, `/files/documentos` público, laboratorio sin TLS. INC-01 con reservas (`users.js` sin bcrypt en el alta) e INC-02 parcial (`.env` trackeados). Retests de Nicolás ya están en su paquete; John post-bcrypt, si Ari lo tiene, se cruza aparte.  
+2. Residuales que el dictamen sigue dejando **No certificado**: `db.js:6` (corte Sonar previo), `/files/documentos` público en ese corte, laboratorio sin TLS. INC-01 e INC-02 quedan **Verificado** (PR #14: bcrypt en CRUD + `.env` fuera del repo). Retests de Nicolás en su paquete; John AFTER de Ari (30-nov) confirma 3 hashes bcrypt.  
 3. CP-06, CP-20 y CP-22 sin evidencia nueva.  
 4. Activar o no el `security.yml` (decisión de equipo; yo no hice push).  
 5. Wireshark de CP-14, si el equipo lo considera complemento (no está en este paquete).

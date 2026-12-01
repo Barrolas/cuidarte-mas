@@ -1,0 +1,8 @@
+﻿fecha=2026-11-30 21:49:38
+API=http://localhost:4444
+[OK] login medico + admin
+POST /auditoria sin token -> HTTP 401
+medico POST /auditoria -> HTTP 403
+admin POST /auditoria -> HTTP 201
+admin registro id=408 accion=EV56-INC14: intento escritura controlada
+medico GET /auditoria -> HTTP 403
